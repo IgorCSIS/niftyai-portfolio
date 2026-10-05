@@ -169,11 +169,11 @@ export const work = {
   label: "Selected work",
   title: "Things I built and shipped.",
   intro:
-    "Live work you can click. Four pieces that follow one contractor job from the first enquiry to the review at the end, plus a couple of side projects that show how I build.",
+    "Live work you can click. Five pieces that follow one contractor job from the first enquiry through to the numbers after it closes, plus a couple of side projects that show how I build.",
   // Said once, under the intro, so nobody has to guess which of these had a
   // paying client behind it. None of them did, and pretending otherwise is
   // the fastest way to lose the one person who checks.
-  note: "The contractor pieces are portfolio demos built for East County trades, not client case studies. Respond, follow up, win the job, ask for the review: each one is the step after the last. TrustLens and NiftyStats show other build patterns.",
+  note: "The contractor pieces are portfolio demos built for East County trades, not client case studies. Respond, follow up, win the job, ask for the review, check the books: each one is the step after the last. TrustLens and NiftyStats show other build patterns.",
   projects: [
     {
       name: "Instant Lead Response",
@@ -245,6 +245,24 @@ export const work = {
         { label: "Read the code", href: "https://github.com/IgorCSIS/review-ask", external: true },
       ],
       stack: ["No dependencies", "Review ask", "Static demo", "East County"],
+      featured: false,
+    },
+    {
+      name: "Job Cost Odd-One-Out",
+      tagline: "The closed-job cost check for trades",
+      status: "Demo",
+      tone: "demo",
+      problem:
+        "The job closed, the numbers got typed in, and nothing looks wrong until the quarter is over. Most small books record the same spend twice, once off the job sheet and once off the supplier invoice, so every column looks like it moves together and the one line that does not fit hides in plain sight.",
+      build:
+        "Two dozen made-up closed jobs with labor hours, materials, parts, permits and drive time. One button scales each column against its own middle, folds the pair that turns out to be one spend recorded twice, then points at the job sitting farthest from the pack and the line that put it there. The reason comes back in two plain sentences rather than a wall of formulas, and Run again builds a different book so the answer moves.",
+      result:
+        "The odd job and the reason for it inside half a minute on a phone. It is linear algebra on a table of two dozen rows, not a forecast: it can say a line does not match the others, and it does not pretend to know whether that is a typo, a real equipment run, or a permit from a second agency.",
+      links: [
+        { label: "Open the demo", href: "https://igorcsis.github.io/job-cost-odd-one-out/", external: true },
+        { label: "Read the code", href: "https://github.com/IgorCSIS/job-cost-odd-one-out", external: true },
+      ],
+      stack: ["TypeScript", "Vite", "Browser only", "East County"],
       featured: false,
     },
     {

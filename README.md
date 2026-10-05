@@ -41,11 +41,11 @@ The live site is the canonical list, rendered from `work.projects` in
 `src/data/site.ts`. Duplicating it here is how it went stale last time: this
 table listed two projects while the site showed five.
 
-Currently six cards. The first four follow one contractor job end to end:
-Instant Lead Response, Lead Follow-up, Ridgeview Remodeling, Review Ask.
-TrustLens and NiftyStats follow, showing other build patterns. Four of the
-six are portfolio demos rather than client work, which `work.note` states on
-the page itself. Smaller pieces sit in `work.also`.
+Currently seven cards. The first five follow one contractor job end to end:
+Instant Lead Response, Lead Follow-up, Ridgeview Remodeling, Review Ask, Job
+Cost Odd-One-Out. TrustLens and NiftyStats follow, showing other build
+patterns. None of the seven are client work, which `work.note` states on the
+page itself. Smaller pieces sit in `work.also`.
 
 See them at https://igorcsis.github.io/niftyai-portfolio/#work
 
