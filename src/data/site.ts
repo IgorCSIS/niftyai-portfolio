@@ -169,11 +169,11 @@ export const work = {
   label: "Selected work",
   title: "Things I built and shipped.",
   intro:
-    "Live work you can click. Contractor lead systems and automation tools, plus a couple of side projects that show how I build.",
+    "Live work you can click. Four pieces that follow one contractor job from the first enquiry to the review at the end, plus a couple of side projects that show how I build.",
   // Said once, under the intro, so nobody has to guess which of these had a
   // paying client behind it. None of them did, and pretending otherwise is
   // the fastest way to lose the one person who checks.
-  note: "The contractor pieces are portfolio demos built for East County trades, not client case studies. TrustLens and NiftyStats show other build patterns.",
+  note: "The contractor pieces are portfolio demos built for East County trades, not client case studies. Respond, follow up, win the job, ask for the review: each one is the step after the last. TrustLens and NiftyStats show other build patterns.",
   projects: [
     {
       name: "Instant Lead Response",
@@ -227,6 +227,24 @@ export const work = {
         { label: "Read the code", href: "https://github.com/IgorCSIS/ridgeview-remodeling-demo", external: true },
       ],
       stack: ["Astro", "Tailwind", "Lead capture", "Demo brand"],
+      featured: false,
+    },
+    {
+      name: "Review Ask",
+      tagline: "The after-job Google review ask for trades",
+      status: "Demo",
+      tone: "demo",
+      problem:
+        "The job is finished, the homeowner is happy, and nobody asks. The review that would have brought the next three customers never gets written, because asking is the one step that always falls off the end of the day.",
+      build:
+        "A click-through demo of the whole ask. One short message goes out by text or email, a gentle reminder follows only if the link was never tapped, and a thank-you goes out after it is. The homeowner lands on a small branded page with one button and nothing else on it. The wording is editable, and the editor refuses to save anything that offers a reward or asks only the happy customers.",
+      result:
+        "Every customer gets the same ask, and nothing is offered for a review, which is what keeps a real install on the right side of Google's rules. The page is labelled a demo in a header that never scrolls away, and it sends nothing.",
+      links: [
+        { label: "Open the demo", href: "https://igorcsis.github.io/review-ask/", external: true },
+        { label: "Read the code", href: "https://github.com/IgorCSIS/review-ask", external: true },
+      ],
+      stack: ["No dependencies", "Review ask", "Static demo", "East County"],
       featured: false,
     },
     {
