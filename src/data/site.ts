@@ -299,7 +299,7 @@ export const about = {
   title: "I ran stores before I wrote software. It shows.",
   paragraphs: [
     "I spent years operating mattress stores. Payroll, inventory, vendors, the daily reports, the month that goes sideways because one number was typed wrong on a Tuesday. I know what busywork costs a small business because I paid for it.",
-    "Now I build the software that removes it. Python for the automation, TypeScript and React when something needs a face, Supabase when it needs to remember, Claude and OpenAI APIs when the work needs judgment rather than rules. I study Applied AI at Grossmont and I am based in El Cajon.",
+    "Now I build the software that removes it. Python for the automation, TypeScript and React when something needs a face, Supabase when it needs to remember, hosted LLM APIs when the work needs judgment rather than rules. I study Applied AI at Grossmont and I am based in El Cajon.",
     "I work with people directly. No account manager, no handoff to a junior you never met. You talk to the person building it, which is why the quotes are fixed and the timelines are short.",
   ],
   facts: [
@@ -315,8 +315,7 @@ export const about = {
     "Astro",
     "Supabase",
     "Pandas",
-    "Claude API",
-    "OpenAI API",
+    "LLM APIs",
   ],
 } as const;
 
