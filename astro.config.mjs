@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -20,19 +19,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
  *   later (niftyai.dev or similar), set `site` to the apex and drop `base`.
  * - View Transitions are enabled per-page via the <ViewTransitions /> tag
  *   in Layout.astro, not here. Astro handles the rest.
- * - Tailwind is wired through the official integration so we get JIT and
- *   class purging for free at build time.
+ * - Tailwind 3 runs through PostCSS (postcss.config.mjs); Astro loads that
+ *   file itself, so there is no Tailwind integration here.
  */
 export default defineConfig({
   site: "https://igorcsis.github.io",
   base: "/niftyai-portfolio",
   integrations: [
-    tailwind({
-      // Inject the base Tailwind stylesheet ourselves in src/styles/global.css
-      // so we can add custom CSS layers alongside it. The integration's
-      // default behavior would inject its own and fight ours.
-      applyBaseStyles: false,
-    }),
     // Auto-generates sitemap-index.xml + sitemap-0.xml at build time using
     // the `site` and `base` config above. Search engines (Google, Bing,
     // DuckDuckGo) read this to discover and prioritize pages. robots.txt
