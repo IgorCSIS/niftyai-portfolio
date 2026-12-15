@@ -17,8 +17,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
  *   <user>.github.io/<repo>, the base path must match the repo name or
  *   internal links and asset URLs will 404. If we move to a custom domain
  *   later (niftyai.dev or similar), set `site` to the apex and drop `base`.
- * - View Transitions are enabled per-page via the <ViewTransitions /> tag
- *   in Layout.astro, not here. Astro handles the rest.
  * - Tailwind 3 runs through PostCSS (postcss.config.mjs); Astro loads that
  *   file itself, so there is no Tailwind integration here.
  */
