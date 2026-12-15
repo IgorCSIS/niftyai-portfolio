@@ -38,6 +38,12 @@ export default defineConfig({
     }),
   ],
   vite: {
+    build: {
+      // Keep min-width media queries. Without this, the CSS minifier in Astro 7
+      // rewrites them as (width>=...) range syntax, which Safari before 16.4
+      // ignores, so older iPhones would get the mobile layout at every width.
+      cssTarget: ["chrome87", "edge88", "firefox78", "safari14"],
+    },
     resolve: {
       // Mirror the path aliases in tsconfig.json so Vite resolves them at
       // build time. Without this, TypeScript would happily type-check
