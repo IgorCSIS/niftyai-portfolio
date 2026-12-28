@@ -2,61 +2,51 @@
 /**
  * Document shell for every page.
  *
- * Owns <head>, the sticky nav, the footer, and the two small client
- * scripts. Page content goes through the default slot.
- *
- * SEO posture:
- *  - Title leads with the name and the service plus both city names, since
- *    "python automation el cajon" and "python automation san diego" are
- *    two different searches and the second is the bigger one.
- *  - Description stays under 160 characters so Google shows it whole.
- *  - JSON-LD describes a Person and a ProfessionalService. Prices in the
- *    schema come from src/data/site.ts, so the structured data cannot
- *    drift away from what the page actually says.
+ * Owns head, sticky nav, footer, and client scripts. Canonical URLs
+ * always carry a trailing slash so they match the sitemap.
  */
 import "../styles/global.css";
 import Nav from "@components/Nav.astro";
 import Footer from "@components/Footer.astro";
 import MobileCta from "@components/MobileCta.astro";
-import { site, meta } from "../data/site";
+import { site, meta, faq, packages, automation } from "../data/site";
+import { canonicalHref, withBase } from "../lib/paths";
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  includeFaq?: boolean;
 }
 
-const { title = meta.title, description = meta.description, image } = Astro.props;
+const {
+  title = meta.title,
+  description = meta.description,
+  image,
+  includeFaq = false,
+} = Astro.props;
 
-/**
- * Join the GitHub Pages base path onto a site-relative asset path.
- * BASE_URL is "/niftyai-portfolio/" in production and "/" in dev, so the
- * naive template-literal version produces a double slash in one of them.
- */
-function withBase(path: string): string {
-  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-  return `${base}/${path.replace(/^\//, "")}`;
-}
-
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const canonicalUrl = canonicalHref(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(image ?? withBase("images/og-image.png"), Astro.site).href;
+const homeUrl = canonicalHref(withBase(), Astro.site);
 
 const personSchema = {
   "@type": "Person",
-  "@id": `${canonicalUrl}#person`,
+  "@id": `${homeUrl}#person`,
   name: site.name,
-  url: canonicalUrl,
+  url: homeUrl,
   image: ogImageUrl,
-  jobTitle: "Python Automation Developer",
+  jobTitle: "Brand designer, web developer, and automation engineer",
+  email: site.email,
   knowsLanguage: ["en", "pt", "es"],
   knowsAbout: [
+    "Brand Identity",
+    "Vector Logo Design",
+    "Interactive Websites",
+    "Local SEO",
+    "AI Search Optimization",
     "Python",
     "Business Process Automation",
-    "Data Pipelines",
-    "Internal Tools",
-    "Large Language Model APIs",
-    "TypeScript",
-    "React",
   ],
   address: {
     "@type": "PostalAddress",
@@ -69,13 +59,14 @@ const personSchema = {
 
 const businessSchema = {
   "@type": "ProfessionalService",
-  "@id": `${canonicalUrl}#business`,
-  name: `${site.name} (${site.studio})`,
-  url: canonicalUrl,
+  "@id": `${homeUrl}#business`,
+  name: `${site.studio} / ${site.name}`,
+  url: homeUrl,
   image: ogImageUrl,
   description: meta.description,
   priceRange: "$$",
-  founder: { "@id": `${canonicalUrl}#person` },
+  founder: { "@id": `${homeUrl}#person` },
+  email: site.email,
   address: {
     "@type": "PostalAddress",
     addressLocality: site.city,
@@ -84,24 +75,37 @@ const businessSchema = {
   },
   areaServed: [
     { "@type": "Place", name: site.serviceArea },
+    { "@type": "Place", name: site.eastCounty },
     { "@type": "AdministrativeArea", name: site.region },
     { "@type": "Country", name: "United States" },
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Automation services",
+    name: "Nifty Studio services",
     itemListElement: [
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Automation audit",
+          name: "Brand Identity",
           description:
-            "One week review of repetitive workflows with a ranked, fixed-price automation plan.",
+            "Vector-traced logo packs, favicon, social and Google Business Profile covers, and an extracted color and font guide.",
+          url: canonicalHref(withBase("branding/"), Astro.site),
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Interactive Websites",
+          description:
+            "Custom interactive Astro sites with lead forms, $0/mo hosting, and optional Before/After or quote estimators.",
+          url: canonicalHref(withBase("websites/"), Astro.site),
         },
         priceSpecification: {
           "@type": "PriceSpecification",
-          price: "500",
+          minPrice: "750",
+          maxPrice: "1000",
           priceCurrency: "USD",
         },
       },
@@ -109,19 +113,65 @@ const businessSchema = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Automation build",
+          name: "Local SEO and AI Search",
           description:
-            "Fixed-scope Python automation, data pipeline, or internal tool, delivered in two to four weeks.",
+            "Service and city pages, LocalBusiness schema, listing sync checklist, and a printable QR review card.",
         },
         priceSpecification: {
           "@type": "PriceSpecification",
-          minPrice: "2000",
+          minPrice: "1200",
+          maxPrice: "1800",
+          priceCurrency: "USD",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Workflow Automation",
+          description:
+            "Python and workflow automation starting with a $500 audit, then custom builds from $2,000 to $5,000.",
+        },
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: "500",
           maxPrice: "5000",
           priceCurrency: "USD",
         },
       },
     ],
   },
+  makesOffer: [
+    {
+      "@type": "Offer",
+      name: packages.items[0].name,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: "750",
+        maxPrice: "1000",
+        priceCurrency: "USD",
+      },
+    },
+    {
+      "@type": "Offer",
+      name: packages.items[1].name,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: "1200",
+        maxPrice: "1800",
+        priceCurrency: "USD",
+      },
+    },
+    {
+      "@type": "Offer",
+      name: automation.steps[0].name,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        price: "500",
+        priceCurrency: "USD",
+      },
+    },
+  ],
   availableLanguage: [
     { "@type": "Language", name: "English", alternateName: "en" },
     { "@type": "Language", name: "Portuguese", alternateName: "pt" },
@@ -130,16 +180,31 @@ const businessSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "Sales",
-    // Points at the form anchor rather than exposing a scrapable address.
-    url: `${canonicalUrl}#contact`,
+    email: site.email,
+    url: `${homeUrl}#contact`,
     availableLanguage: ["English", "Portuguese", "Spanish"],
     areaServed: ["US"],
   },
 };
 
+const faqSchema = includeFaq
+  ? {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      mainEntity: faq.items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    }
+  : null;
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [personSchema, businessSchema],
+  "@graph": [personSchema, businessSchema, ...(faqSchema ? [faqSchema] : [])],
 };
 ---
 
@@ -148,7 +213,7 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B1220" />
+    <meta name="theme-color" content="#0F0E0C" />
     <meta name="color-scheme" content="dark" />
 
     <title>{title}</title>
@@ -161,8 +226,6 @@ const jsonLd = {
       content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     />
 
-    <!-- Geo tags. Bing still reads these and they cost nothing. The pin is
-         the El Cajon city center, not a street address. -->
     <meta name="geo.region" content={site.regionCode} />
     <meta name="geo.placename" content={`${site.city}, ${site.region}`} />
     <meta name="geo.position" content="32.7948;-116.9625" />
@@ -174,14 +237,14 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content={`${site.name} / ${site.studio}`} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content={`${site.name}: Python automation for businesses in El Cajon and San Diego`}
+      content={`${site.name} of ${site.studio}: branding, interactive websites, local SEO, and automation in San Diego and East County`}
     />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -193,19 +256,12 @@ const jsonLd = {
 
     <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
 
-    <!-- Fonts: Inter Tight for display, Inter for body, JetBrains Mono for
-         the small uppercase labels. Weights are pinned to the four we
-         actually use so the request stays small. display=swap means text
-         paints in the fallback immediately. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
     />
-    <!-- Reveals start hidden in CSS so nothing flashes before the observer
-         runs. With scripting off that observer never runs, which would
-         leave the whole page invisible, so undo the hidden state here. -->
     <noscript>
       <style>
         .reveal {
@@ -220,7 +276,7 @@ const jsonLd = {
   <body class="relative antialiased">
     <a
       href="#main"
-      class="sr-only rounded-full focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-cyan-400 focus:px-5 focus:py-3 focus:font-semibold focus:text-navy-900"
+      class="sr-only rounded-full focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-signal-500 focus:px-5 focus:py-3 focus:font-semibold focus:text-ink-950"
     >
       Skip to content
     </a>
@@ -237,11 +293,19 @@ const jsonLd = {
     <script>
       import { initReveal } from "../scripts/reveal";
       import { initNav } from "../scripts/nav";
-      import { initContactForm } from "../scripts/form";
+      import { initContactForm, initNeedPrefill } from "../scripts/form";
+      import { initTransform } from "../scripts/transform";
+      import { initEstimator } from "../scripts/estimator";
+      import { initSandbox, initSpotlight } from "../scripts/sandbox";
 
       initReveal();
       initNav();
       initContactForm();
+      initNeedPrefill();
+      initTransform();
+      initSandbox();
+      initEstimator();
+      initSpotlight();
     </script>
   </body>
 </html>

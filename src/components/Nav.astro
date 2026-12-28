@@ -2,15 +2,17 @@
 /**
  * Sticky top navigation.
  *
- * Minimal on purpose: wordmark, four anchors, one button. The scrolled
- * state (denser background, hairline border) and the scrollspy that marks
- * the current section both live in src/scripts/nav.ts.
- *
- * Mobile collapses to a disclosure panel. The "Book audit" button stays
- * visible at every width because it is the only thing on this page that
- * actually needs to be clicked.
+ * Wordmark, section anchors, one button. Mobile collapses to a disclosure
+ * panel. Hash links resolve against the homepage so they still work from
+ * the branding and websites service pages.
  */
 import { nav, site } from "../data/site";
+import { homeHash, withBase } from "../lib/paths";
+import BrandMark from "./BrandMark.astro";
+
+const onHome = Astro.url.pathname.replace(/\/$/, "") === withBase().replace(/\/$/, "")
+  || Astro.url.pathname === withBase()
+  || Astro.url.pathname === withBase().replace(/\/$/, "");
 ---
 
 <header
@@ -21,33 +23,14 @@ import { nav, site } from "../data/site";
     class="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-6"
     aria-label="Primary"
   >
-    <!-- Wordmark. The cyan mark is a small automation glyph: two nodes and
-         the line that connects them. Reads at 20px, which a logotype with
-         more detail would not. -->
     <a
-      href="#top"
-      class="group flex items-center gap-2.5 font-display text-[0.98rem] font-semibold tracking-tight text-mist-50"
+      href={withBase()}
+      class="group flex items-center gap-3 font-display text-[1.02rem] font-bold tracking-tight text-bone-50"
     >
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 20 20"
-        fill="none"
-        aria-hidden="true"
-        class="text-cyan-400 transition-transform duration-500 group-hover:rotate-90"
-      >
-        <circle cx="4.5" cy="4.5" r="2.5" fill="currentColor" />
-        <circle cx="15.5" cy="15.5" r="2.5" fill="currentColor" opacity="0.5" />
-        <path
-          d="M4.5 7v5.5A3 3 0 0 0 7.5 15.5H13"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-        />
-      </svg>
+      <BrandMark size={34} class="text-signal-500 transition-transform duration-500 group-hover:rotate-6" />
       <span>{site.name}</span>
       <span
-        class="hidden border-l border-navy-600 pl-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-mist-300 sm:inline"
+        class="hidden border-l border-ink-600 pl-3 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-mist-300 sm:inline"
       >
         {site.studio}
       </span>
@@ -58,7 +41,7 @@ import { nav, site } from "../data/site";
         {
           nav.map((item) => (
             <li>
-              <a href={item.href} class="nav-link" data-nav-link>
+              <a href={onHome ? item.href : homeHash(item.href)} class="nav-link" data-nav-link>
                 {item.label}
               </a>
             </li>
@@ -66,8 +49,8 @@ import { nav, site } from "../data/site";
         }
       </ul>
 
-      <a href="#contact" class="btn btn-primary hidden !min-h-0 !px-5 !py-2.5 text-sm sm:inline-flex">
-        Book audit
+      <a href={onHome ? "#contact" : homeHash("contact")} class="btn btn-primary hidden !min-h-0 !px-5 !py-2.5 text-sm sm:inline-flex">
+        Start a project
       </a>
 
       <button
@@ -76,10 +59,8 @@ import { nav, site } from "../data/site";
         aria-controls="mobile-menu"
         aria-expanded="false"
         aria-label="Open menu"
-        class="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-mist-50 md:hidden"
+        class="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-bone-50 md:hidden"
       >
-        <!-- Two bars that cross into an X when open. The transform targets
-             live in nav.ts via the data-bar attributes. -->
         <span class="relative block h-4 w-5">
           <span
             data-bar="top"
@@ -94,21 +75,17 @@ import { nav, site } from "../data/site";
     </div>
   </nav>
 
-  <!-- Mobile panel. max-height animates (height: auto cannot). The fill is
-       fully opaque rather than a tint: the header sits over the hero at
-       scroll zero, and a translucent panel let the headline read straight
-       through the menu items. -->
   <div
     id="mobile-menu"
-    class="max-h-0 overflow-hidden border-t border-navy-700 bg-navy-950 transition-[max-height] duration-300 ease-out md:hidden"
+    class="max-h-0 overflow-hidden border-t border-ink-700 bg-ink-950 transition-[max-height] duration-300 ease-out md:hidden"
   >
     <ul class="flex flex-col px-5 py-3">
       {
         nav.map((item) => (
-          <li class="border-b border-navy-700/60 last:border-0">
+          <li class="border-b border-ink-700/60 last:border-0">
             <a
-              href={item.href}
-              class="block py-3.5 text-mist-200 transition-colors hover:text-cyan-300"
+              href={onHome ? item.href : homeHash(item.href)}
+              class="block py-3.5 text-mist-200 transition-colors hover:text-signal-300"
               data-mobile-link
             >
               {item.label}
@@ -116,19 +93,23 @@ import { nav, site } from "../data/site";
           </li>
         ))
       }
+      <li class="border-b border-ink-700/60">
+        <a href={withBase("branding/")} class="block py-3.5 text-mist-200 transition-colors hover:text-signal-300" data-mobile-link>
+          Branding
+        </a>
+      </li>
+      <li class="border-b border-ink-700/60">
+        <a href={withBase("websites/")} class="block py-3.5 text-mist-200 transition-colors hover:text-signal-300" data-mobile-link>
+          Websites
+        </a>
+      </li>
       <li class="py-4">
-        <a
-          href="#contact"
-          class="btn btn-primary w-full"
-          data-mobile-link
-        >
-          Book the $500 audit
+        <a href={onHome ? "#contact" : homeHash("contact")} class="btn btn-primary w-full" data-mobile-link>
+          Start a project
         </a>
       </li>
     </ul>
   </div>
 </header>
 
-<!-- Anchor target for the wordmark. Sits above the header spacer so the
-     smooth scroll lands at the true top. -->
 <span id="top" class="block h-0"></span>

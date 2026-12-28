@@ -1,0 +1,53 @@
+---
+import { packages } from "../data/site";
+---
+
+<section id="packages" class="relative py-section lg:py-section-lg">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="reveal label">{packages.label}</p>
+      <h2 class="reveal t-h2 mt-5 text-bone-50" data-reveal-delay="60">{packages.title}</h2>
+      <p class="reveal t-lead mt-5" data-reveal-delay="120">{packages.intro}</p>
+    </div>
+
+    <ol class="relative mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-5">
+      {
+        packages.items.map((item, i) => (
+          <li
+            class:list={[
+              "reveal surface relative flex flex-col p-7 sm:p-8",
+              item.featured
+                ? "border-signal-500/40 bg-ink-800/80 shadow-[0_0_0_1px_rgba(255,77,26,0.12),0_30px_60px_-40px_rgba(255,77,26,0.45)]"
+                : "surface-hover",
+            ]}
+            data-reveal-delay={90 * i}
+          >
+            {item.badge && (
+              <span class="absolute -top-3 left-7 rounded-full bg-signal-500 px-3 py-1 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-ink-950">
+                {item.badge}
+              </span>
+            )}
+
+            <p class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mist-300">{item.duration}</p>
+            <h3 class="mt-5 font-display text-2xl font-bold tracking-tight text-bone-50">{item.name}</h3>
+            <p class="mt-2 font-display text-xl font-bold tracking-tight text-signal-400">{item.price}</p>
+            <p class="mt-5 text-[0.95rem] leading-relaxed text-mist-200">{item.body}</p>
+
+            <ul class="mt-6 flex-1 space-y-2.5 border-t border-ink-700 pt-6">
+              {item.bullets.map((bullet) => (
+                <li class="flex items-start gap-2.5 text-sm text-mist-200">
+                  <span class="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-signal-500" aria-hidden="true" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a href="#contact" class:list={["btn mt-8", item.featured ? "btn-primary" : "btn-ghost"]} data-need={item.need}>
+              Ask about this package
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

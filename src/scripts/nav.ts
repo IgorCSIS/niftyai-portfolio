@@ -23,7 +23,7 @@ function initMobileMenu(): void {
     if (open) header?.classList.add("is-scrolled");
     // max-height animates; height:auto does not. 26rem clears four links
     // plus the CTA with room to spare.
-    menu.style.maxHeight = open ? "26rem" : "0px";
+    menu.style.maxHeight = open ? "36rem" : "0px";
 
     bars.forEach((bar) => {
       const isTop = bar.dataset.bar === "top";
@@ -135,8 +135,8 @@ function initScrollState(): void {
 
     // Mobile CTA: show once the hero is behind us, hide again over the
     // contact section where the form is already on screen.
-    if (mobileCta && hero) {
-      const pastHero = y > hero.offsetHeight * 0.75;
+    if (mobileCta) {
+      const pastHero = hero ? y > hero.offsetHeight * 0.75 : y > 120;
       const atContact = contact ? y + window.innerHeight > contact.offsetTop + 200 : false;
       const shouldShow = pastHero && !atContact;
       if (shouldShow !== ctaVisible) {

@@ -49,11 +49,6 @@ jobs:
 
       - name: Build Astro site
         run: npm run build
-        env:
-          # If you set this as a repo secret, the contact form's endpoint
-          # gets baked into the production build. Without it, the form
-          # falls back to the placeholder in Contact.astro.
-          PUBLIC_FORMSPREE_ENDPOINT: ${{ secrets.PUBLIC_FORMSPREE_ENDPOINT }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3

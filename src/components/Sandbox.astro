@@ -1,0 +1,446 @@
+---
+/**
+ * Live brand sandbox.
+ *
+ * A 10-second concept preview. Name, preset, and vibe changes update CSS
+ * custom properties and text nodes in place. The CTA carries a structured
+ * sales brief into the contact form.
+ */
+import { sandbox } from "../data/site";
+
+const first = sandbox.presets[0];
+const firstVibe = sandbox.vibes[0];
+---
+
+<section id="sandbox" class="relative overflow-x-clip py-section lg:py-section-lg">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="reveal label">{sandbox.label}</p>
+      <h2 class="reveal t-h2 mt-5 text-bone-50" data-reveal-delay="60">{sandbox.title}</h2>
+      <p class="reveal t-lead mt-5" data-reveal-delay="120">{sandbox.intro}</p>
+    </div>
+
+    <div
+      class="reveal mt-10 grid min-w-0 gap-5 lg:mt-14 lg:grid-cols-12"
+      data-sandbox
+      data-reveal-delay="160"
+      style={`--sb-ink:${firstVibe.colors.ink};--sb-paper:${firstVibe.colors.paper};--sb-accent:${firstVibe.colors.accent};--sb-mute:${firstVibe.colors.mute};--sb-on-accent:${firstVibe.onAccent};--sb-display:${firstVibe.display};--sb-body:${firstVibe.body};`}
+    >
+      <div class="surface min-w-0 p-6 sm:p-7 lg:col-span-5">
+        <label class="field-label" for="sandbox-name">{sandbox.nameLabel}</label>
+        <input
+          id="sandbox-name"
+          class="field"
+          type="text"
+          maxlength="42"
+          value={sandbox.defaultName}
+          placeholder={sandbox.namePlaceholder}
+          autocomplete="organization"
+          data-sandbox-name
+        />
+
+        <p class="field-label mt-6">Trade presets</p>
+        <div class="flex flex-wrap gap-2" data-sandbox-presets>
+          {
+            sandbox.presets.map((preset, i) => (
+              <button
+                type="button"
+                class:list={["sandbox-chip", i === 0 && "is-active"]}
+                data-preset={preset.id}
+                data-preset-name={preset.name}
+                data-preset-vibe={preset.vibe}
+                data-preset-kicker={preset.kicker}
+                data-preset-headline={preset.headline}
+                data-preset-services={preset.services.join("|")}
+                data-preset-motif={preset.motif}
+              >
+                {preset.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <p class="field-label mt-6">Brand vibe</p>
+        <div class="grid grid-cols-2 gap-2" data-sandbox-vibes>
+          {
+            sandbox.vibes.map((vibe, i) => (
+              <button
+                type="button"
+                class:list={["sandbox-vibe", i === 0 && "is-active"]}
+                data-vibe={vibe.id}
+                data-vibe-label={vibe.label}
+                data-vibe-ink={vibe.colors.ink}
+                data-vibe-paper={vibe.colors.paper}
+                data-vibe-accent={vibe.colors.accent}
+                data-vibe-mute={vibe.colors.mute}
+                data-vibe-on-accent={vibe.onAccent}
+                data-vibe-display={vibe.display}
+                data-vibe-body={vibe.body}
+                aria-pressed={i === 0 ? "true" : "false"}
+              >
+                <span class="sandbox-vibe-dots" aria-hidden="true">
+                  <span style={`background:${vibe.colors.ink}`}></span>
+                  <span style={`background:${vibe.colors.accent}`}></span>
+                  <span style={`background:${vibe.colors.paper}`}></span>
+                </span>
+                {vibe.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <p class="mt-6 text-sm leading-relaxed text-mist-300">{sandbox.contrast}</p>
+      </div>
+
+      <div class="min-w-0 lg:col-span-7">
+        <div class="sandbox-stage" data-sandbox-stage>
+          <div class="sandbox-preview" data-sandbox-preview>
+            <div class="sandbox-preview-nav">
+              <div class="sandbox-lockup">
+                <svg class="sandbox-mark" viewBox="0 0 64 64" aria-hidden="true" data-sandbox-mark>
+                  <rect class="mark-frame" x="4.5" y="4.5" width="55" height="55" rx="12"></rect>
+                  <circle class="mark-node" cx="12" cy="12" r="1.7"></circle>
+                  <circle class="mark-node" cx="52" cy="12" r="1.7"></circle>
+                  <circle class="mark-node" cx="12" cy="52" r="1.7"></circle>
+                  <circle class="mark-node" cx="52" cy="52" r="1.7"></circle>
+                  <path class="mark-motif" data-sandbox-motif d={first.motif} fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <text class="mark-letters" x="32" y="48" text-anchor="middle" data-sandbox-letters>MR</text>
+                </svg>
+                <span data-sandbox-wordmark>{sandbox.defaultName}</span>
+              </div>
+              <span class="sandbox-nav-links" aria-hidden="true">Services &nbsp; Work &nbsp; About</span>
+              <span class="sandbox-preview-cta">Get a quote</span>
+            </div>
+            <div class="sandbox-preview-hero">
+              <p class="sandbox-kicker" data-sandbox-kicker>{first.kicker}</p>
+              <h3 data-sandbox-headline>{first.headline}</h3>
+              <p data-sandbox-sub>
+                Written ranges, a clear process, and a quote button that stays in reach on a phone.
+              </p>
+              <ul class="sandbox-services" data-sandbox-services>
+                {first.services.map((service) => <li>{service}</li>)}
+              </ul>
+              <div class="sandbox-hero-actions">
+                <span class="sandbox-hero-primary">Get a quote</span>
+                <span class="sandbox-hero-ghost">See recent work</span>
+              </div>
+            </div>
+            <div class="sandbox-mobile-bar">
+              <span data-sandbox-bar-label>{first.kicker}</span>
+              <span class="sandbox-mobile-cta">Call or request a quote</span>
+            </div>
+            <div class="sandbox-preview-cta-row">
+              <p class="sandbox-preview-note">10-second concept preview. Not the finished brand.</p>
+              <button type="button" class="btn btn-primary w-full" data-sandbox-build>
+                {sandbox.ctaPrefix} {sandbox.defaultName}
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 grid min-w-0 gap-3 sm:grid-cols-2">
+            <div class="surface min-w-0 p-4">
+              <p class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-mist-300">Palette</p>
+              <ul class="mt-3 grid grid-cols-4 gap-2" data-sandbox-swatches>
+                <li class="min-w-0">
+                  <span class="sandbox-swatch" data-swatch="ink"></span>
+                  <span class="mt-2 block text-xs text-mist-200">Ink</span>
+                  <span class="font-mono text-[0.65rem] text-mist-300" data-hex="ink">{firstVibe.colors.ink}</span>
+                </li>
+                <li class="min-w-0">
+                  <span class="sandbox-swatch" data-swatch="paper"></span>
+                  <span class="mt-2 block text-xs text-mist-200">Paper</span>
+                  <span class="font-mono text-[0.65rem] text-mist-300" data-hex="paper">{firstVibe.colors.paper}</span>
+                </li>
+                <li class="min-w-0">
+                  <span class="sandbox-swatch" data-swatch="accent"></span>
+                  <span class="mt-2 block text-xs text-mist-200">Accent</span>
+                  <span class="font-mono text-[0.65rem] text-mist-300" data-hex="accent">{firstVibe.colors.accent}</span>
+                </li>
+                <li class="min-w-0">
+                  <span class="sandbox-swatch" data-swatch="mute"></span>
+                  <span class="mt-2 block text-xs text-mist-200">Mute</span>
+                  <span class="font-mono text-[0.65rem] text-mist-300" data-hex="mute">{firstVibe.colors.mute}</span>
+                </li>
+              </ul>
+            </div>
+            <div class="surface min-w-0 p-4">
+              <p class="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-mist-300">Type pairing</p>
+              <p class="mt-3 text-2xl font-bold tracking-tight text-bone-50" data-sandbox-display>
+                {firstVibe.display}
+              </p>
+              <p class="mt-1 text-sm text-mist-200" data-sandbox-body>{firstVibe.body} for the work of reading.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sandbox-chip,
+  .sandbox-vibe {
+    min-height: 3rem;
+    border-radius: 999px;
+    border: 1px solid theme("colors.ink.600");
+    background: rgba(9, 8, 7, 0.45);
+    padding: 0.55rem 0.95rem;
+    color: theme("colors.bone.50");
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .sandbox-vibe {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 1rem;
+    justify-content: flex-start;
+  }
+
+  .sandbox-chip.is-active,
+  .sandbox-vibe.is-active,
+  .sandbox-vibe[aria-pressed="true"] {
+    border-color: theme("colors.signal.500");
+    background: rgba(255, 77, 26, 0.12);
+  }
+
+  .sandbox-vibe-dots {
+    display: inline-flex;
+    gap: 0.2rem;
+  }
+
+  .sandbox-vibe-dots span {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(247, 243, 235, 0.18);
+  }
+
+  .sandbox-preview {
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 1.4rem;
+    border: 1px solid theme("colors.ink.600");
+    background: var(--sb-paper);
+    color: var(--sb-ink);
+    box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+  }
+
+  .sandbox-preview-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.95rem 1.1rem;
+    background: var(--sb-ink);
+    color: var(--sb-paper);
+    border-bottom: 1px solid color-mix(in srgb, var(--sb-paper) 12%, transparent);
+  }
+
+  .sandbox-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+    font-weight: 700;
+    font-family: var(--sb-display), sans-serif;
+  }
+
+  .sandbox-mark {
+    width: 3.15rem;
+    height: 3.15rem;
+    flex: none;
+  }
+
+  .mark-frame {
+    fill: color-mix(in srgb, var(--sb-ink) 70%, black);
+    stroke: var(--sb-accent);
+    stroke-width: 2.4;
+  }
+
+  .mark-node {
+    fill: var(--sb-ink);
+    stroke: var(--sb-accent);
+    stroke-width: 1.3;
+  }
+
+  .mark-motif {
+    stroke: var(--sb-accent);
+  }
+
+  .mark-letters {
+    fill: var(--sb-paper);
+    font-size: 14px;
+    font-family: var(--sb-display), sans-serif;
+    font-weight: 800;
+  }
+
+  .sandbox-lockup span[data-sandbox-wordmark] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sandbox-nav-links {
+    display: none;
+    font-size: 0.75rem;
+    opacity: 0.72;
+    letter-spacing: 0.02em;
+  }
+
+  .sandbox-preview-cta,
+  .sandbox-hero-primary,
+  .sandbox-mobile-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border-radius: 999px;
+    background: var(--sb-accent);
+    color: var(--sb-on-accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.45rem 0.8rem;
+  }
+
+  .sandbox-preview-hero {
+    padding: 1.6rem 1.2rem 1.4rem;
+    background: var(--sb-paper);
+    color: var(--sb-ink);
+  }
+
+  .sandbox-kicker {
+    font-family: theme("fontFamily.mono");
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sb-mute);
+  }
+
+  .sandbox-preview-hero h3 {
+    margin-top: 0.7rem;
+    font-family: var(--sb-display), sans-serif;
+    font-size: clamp(1.45rem, 3vw, 2.05rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: var(--sb-ink);
+  }
+
+  .sandbox-preview-hero p[data-sandbox-sub] {
+    margin-top: 0.8rem;
+    max-width: 32rem;
+    font-family: var(--sb-body), sans-serif;
+    color: color-mix(in srgb, var(--sb-ink) 78%, var(--sb-mute));
+    line-height: 1.55;
+  }
+
+  .sandbox-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1rem;
+  }
+
+  .sandbox-services li {
+    border: 1px solid color-mix(in srgb, var(--sb-ink) 16%, transparent);
+    border-radius: 999px;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.75rem;
+    color: var(--sb-ink);
+  }
+
+  .sandbox-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+  }
+
+  .sandbox-hero-ghost {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--sb-ink) 22%, transparent);
+    padding: 0.45rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--sb-ink);
+  }
+
+  .sandbox-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    border-top: 1px solid color-mix(in srgb, var(--sb-ink) 10%, transparent);
+    background: color-mix(in srgb, var(--sb-paper) 88%, var(--sb-ink));
+    color: var(--sb-ink);
+    font-size: 0.78rem;
+  }
+
+  .sandbox-mobile-bar span[data-sandbox-bar-label] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.72;
+  }
+
+  .sandbox-preview-cta-row {
+    padding: 1rem 1.1rem 1.15rem;
+    border-top: 1px solid theme("colors.ink.600");
+    background: theme("colors.ink.950");
+    color: theme("colors.bone.50");
+  }
+
+  .sandbox-preview-note {
+    margin-bottom: 0.75rem;
+    font-size: 0.78rem;
+    color: theme("colors.mist.300");
+  }
+
+  [data-sandbox-build] {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .sandbox-swatch {
+    display: block;
+    height: 2rem;
+    border-radius: 0.5rem;
+    border: 1px solid theme("colors.ink.600");
+  }
+
+  [data-swatch="ink"] { background: var(--sb-ink); }
+  [data-swatch="paper"] { background: var(--sb-paper); }
+  [data-swatch="accent"] { background: var(--sb-accent); }
+  [data-swatch="mute"] { background: var(--sb-mute); }
+
+  [data-sandbox-display] {
+    font-family: var(--sb-display), sans-serif;
+  }
+
+  @media (min-width: 640px) {
+    .sandbox-nav-links {
+      display: inline;
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .sandbox-vibe {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+      min-height: 3.4rem;
+      font-size: 0.82rem;
+    }
+  }
+</style>

@@ -1,0 +1,472 @@
+---
+/**
+ * Interactive before / after brand transformation.
+ *
+ * Stage tabs swap the pair of panels. A range input plus pointer drag
+ * move the divider. Ridgeview is labeled as a studio showcase throughout.
+ */
+import { transform } from "../data/site";
+import { withBase } from "../lib/paths";
+---
+
+<section id="transform" class="relative py-section lg:py-section-lg">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="reveal label">{transform.label}</p>
+      <h2 class="reveal t-h2 mt-5 text-bone-50" data-reveal-delay="60">{transform.title}</h2>
+      <p class="reveal t-lead mt-5" data-reveal-delay="120">{transform.intro}</p>
+      <p class="reveal mt-4 text-[0.92rem] text-mist-300" data-reveal-delay="160">{transform.note}</p>
+    </div>
+
+    <div class="reveal mt-10" data-reveal-delay="180" data-transform>
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Transformation stages">
+        {
+          transform.stages.map((stage, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`stage-tab-${stage.id}`}
+              aria-controls={`stage-panel-${stage.id}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              data-stage-tab={stage.id}
+              class:list={["stage-tab", i === 0 && "is-active"]}
+            >
+              <span class="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-mist-300">0{i + 1}</span>
+              <span>{stage.label}</span>
+              <span class="text-signal-400">to {stage.afterLabel}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        transform.stages.map((stage, i) => (
+          <div
+            id={`stage-panel-${stage.id}`}
+            role="tabpanel"
+            aria-labelledby={`stage-tab-${stage.id}`}
+            data-stage-panel={stage.id}
+            hidden={i !== 0}
+            class="mt-6"
+          >
+            <div class="ba" data-ba>
+              <div class="ba-layer ba-after">
+                {stage.id === "logo" && (
+                  <div class="ba-canvas ba-canvas-after">
+                    <p class="ba-kicker">After / vector SVG</p>
+                    <svg viewBox="0 0 320 180" class="ba-logo" role="img" aria-label="Vector-traced Ridgeview Remodeling mark">
+                      <path fill="#F7F3EB" d="M70 92 L160 38 L250 92 L250 118 L160 64 L70 118 Z" />
+                      <path fill="#F7F3EB" d="M152 78 H168 V118 H152 Z" />
+                      <path fill="#FF4D1A" d="M96 142 L160 104 L224 142 L224 158 L160 120 L96 158 Z" />
+                    </svg>
+                    <p class="ba-word">RIDGEVIEW</p>
+                    <p class="ba-sub">REMODELING</p>
+                  </div>
+                )}
+                {stage.id === "system" && (
+                  <div class="ba-canvas ba-canvas-after">
+                    <p class="ba-kicker">After / palette and type</p>
+                    <div class="ba-swatches">
+                      <span style="background:#0F1C2E"></span>
+                      <span style="background:#C2410C"></span>
+                      <span style="background:#FAF7F2"></span>
+                      <span style="background:#1F2937"></span>
+                    </div>
+                    <p class="ba-type-display">Remodels that finish on schedule</p>
+                    <p class="ba-type-body">Fraunces for headlines. Manrope for the work of reading. Ink, clay, and paper.</p>
+                    <ul class="ba-hex">
+                      <li>#0F1C2E Ink</li>
+                      <li>#C2410C Clay</li>
+                      <li>#FAF7F2 Paper</li>
+                    </ul>
+                  </div>
+                )}
+                {stage.id === "site" && (
+                  <div class="ba-site">
+                    <img
+                      src={withBase("images/work/ridgeview.webp")}
+                      alt="After: Ridgeview Remodeling interactive website, a studio showcase"
+                      width="1280"
+                      height="800"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div class="ba-layer ba-before" data-ba-before>
+                {stage.id === "logo" && (
+                  <div class="ba-canvas ba-canvas-before">
+                    <p class="ba-kicker">Before / raw logo</p>
+                    <div class="raw-logo" aria-hidden="true">
+                      <span class="raw-house"></span>
+                      <span class="raw-name">Ridgeview<br />Remodeling!!!</span>
+                    </div>
+                    <p class="ba-note">Fuzzy edges, mixed fonts, no clear space.</p>
+                  </div>
+                )}
+                {stage.id === "system" && (
+                  <div class="ba-canvas ba-canvas-before">
+                    <p class="ba-kicker">Before / no system</p>
+                    <div class="raw-swatches" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                    <p class="raw-type">WELCOME TO OUR WEBSITE</p>
+                    <p class="ba-note">Default blues, three competing fonts, no guide.</p>
+                  </div>
+                )}
+                {stage.id === "site" && (
+                  <div class="ba-old-site" aria-hidden="true">
+                    <div class="old-bar">HOME | SERVICES | CONTACT US TODAY!!!!</div>
+                    <div class="old-hero">
+                      <p>Welcome to Ridgeview Remodeling</p>
+                      <p>We do kitchens bathrooms and more. Call for pricing.</p>
+                      <span>CLICK HERE</span>
+                    </div>
+                    <div class="old-cols">
+                      <div>Under construction</div>
+                      <div>Best contractor in town!!!</div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div class="ba-handle" data-ba-handle aria-hidden="true">
+                <span></span>
+              </div>
+
+              <label class="sr-only" for={`ba-range-${stage.id}`}>Drag to compare before and after</label>
+              <input
+                id={`ba-range-${stage.id}`}
+                class="ba-range"
+                type="range"
+                min="0"
+                max="100"
+                value="52"
+                data-ba-range
+              />
+            </div>
+            <p class="mt-4 text-sm text-mist-300">{stage.caption}</p>
+          </div>
+        ))
+      }
+
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href={transform.liveHref} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Open the live Ridgeview demo
+        </a>
+        <p class="text-sm text-mist-300">Studio showcase. Fictional company. Built by Igor Lima.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage-tab {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.7rem;
+    min-height: 3rem;
+    border-radius: 999px;
+    border: 1px solid theme("colors.ink.600");
+    background: rgba(23, 21, 18, 0.7);
+    padding: 0.55rem 1rem;
+    color: theme("colors.bone.50");
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: border-color 0.3s var(--ease-soft), background-color 0.3s var(--ease-soft);
+  }
+
+  .stage-tab.is-active,
+  .stage-tab[aria-selected="true"] {
+    border-color: theme("colors.signal.500");
+    background: rgba(255, 77, 26, 0.12);
+  }
+
+  .ba {
+    position: relative;
+    overflow: hidden;
+    min-height: 22rem;
+    border-radius: 1.4rem;
+    border: 1px solid theme("colors.ink.600");
+    background: theme("colors.ink.950");
+    touch-action: none;
+    user-select: none;
+  }
+
+  .ba-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ba-before {
+    clip-path: inset(0 48% 0 0);
+  }
+
+  .ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 52%;
+    width: 2px;
+    background: theme("colors.signal.500");
+    transform: translateX(-1px);
+    pointer-events: none;
+  }
+
+  .ba-handle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 999px;
+    border: 2px solid theme("colors.signal.500");
+    background: theme("colors.ink.900");
+    transform: translate(-50%, -50%);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+  }
+
+  .ba-handle span::before,
+  .ba-handle span::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    transform: translateY(-50%);
+  }
+
+  .ba-handle span::before {
+    left: 0.55rem;
+    border-width: 5px 6px 5px 0;
+    border-color: transparent theme("colors.signal.400") transparent transparent;
+  }
+
+  .ba-handle span::after {
+    right: 0.55rem;
+    border-width: 5px 0 5px 6px;
+    border-color: transparent transparent transparent theme("colors.signal.400");
+  }
+
+  .ba-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+
+  .ba-canvas,
+  .ba-site,
+  .ba-old-site {
+    height: 100%;
+    min-height: 22rem;
+  }
+
+  .ba-canvas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
+    text-align: center;
+  }
+
+  .ba-canvas-after {
+    background:
+      radial-gradient(28rem 18rem at 70% 0%, rgba(255, 77, 26, 0.16), transparent 70%),
+      #12110f;
+  }
+
+  .ba-canvas-before {
+    background: #d9d3c7;
+    color: #2b2b2b;
+  }
+
+  .ba-kicker {
+    font-family: theme("fontFamily.mono");
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: theme("colors.signal.400");
+  }
+
+  .ba-canvas-before .ba-kicker {
+    color: #7a3b12;
+  }
+
+  .ba-logo {
+    width: min(18rem, 70%);
+    margin-top: 1.2rem;
+  }
+
+  .ba-word {
+    margin-top: 0.6rem;
+    font-family: theme("fontFamily.display");
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+  }
+
+  .ba-sub {
+    font-family: theme("fontFamily.mono");
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    color: theme("colors.mist.300");
+  }
+
+  .raw-logo {
+    margin-top: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    filter: blur(0.4px) contrast(0.9);
+  }
+
+  .raw-house {
+    width: 3.4rem;
+    height: 3.4rem;
+    background:
+      linear-gradient(#3b82f6, #3b82f6) 50% 70% / 70% 8px no-repeat,
+      linear-gradient(135deg, transparent 48%, #ef4444 49% 62%, transparent 63%),
+      #93c5fd;
+    border-radius: 0.4rem;
+  }
+
+  .raw-name {
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    color: #1d4ed8;
+    text-align: left;
+  }
+
+  .ba-note {
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .ba-swatches,
+  .raw-swatches {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.3rem;
+  }
+
+  .ba-swatches span,
+  .raw-swatches span {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(247, 243, 235, 0.18);
+  }
+
+  .raw-swatches span:nth-child(1) { background: #2563eb; }
+  .raw-swatches span:nth-child(2) { background: #22c55e; }
+  .raw-swatches span:nth-child(3) { background: #eab308; }
+  .raw-swatches span:nth-child(4) { background: #a855f7; }
+
+  .ba-type-display {
+    margin-top: 1.2rem;
+    max-width: 22rem;
+    font-family: Georgia, serif;
+    font-size: 1.55rem;
+    line-height: 1.15;
+  }
+
+  .ba-type-body {
+    margin-top: 0.7rem;
+    max-width: 24rem;
+    color: theme("colors.mist.200");
+    font-size: 0.95rem;
+  }
+
+  .ba-hex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem 1rem;
+    margin-top: 1rem;
+    font-family: theme("fontFamily.mono");
+    font-size: 0.72rem;
+    color: theme("colors.mist.300");
+  }
+
+  .raw-type {
+    margin-top: 1.2rem;
+    font-family: Impact, Haettenschweiler, sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    color: #1e3a8a;
+  }
+
+  .ba-site img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .ba-old-site {
+    background: #ececec;
+    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .old-bar {
+    background: #1e3a8a;
+    color: #fff;
+    padding: 0.7rem 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .old-hero {
+    padding: 1.6rem 1.2rem;
+    background: #fff7cc;
+  }
+
+  .old-hero p:first-child {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #b91c1c;
+  }
+
+  .old-hero span {
+    display: inline-block;
+    margin-top: 0.8rem;
+    background: #16a34a;
+    color: #fff;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .old-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    padding: 1rem;
+  }
+
+  .old-cols div {
+    min-height: 5.5rem;
+    border: 2px dashed #9ca3af;
+    padding: 0.8rem;
+    background: #fff;
+    font-size: 0.85rem;
+  }
+
+  @media (min-width: 768px) {
+    .ba,
+    .ba-canvas,
+    .ba-site,
+    .ba-old-site {
+      min-height: 28rem;
+    }
+  }
+</style>

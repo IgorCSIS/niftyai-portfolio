@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Same two-node automation glyph as the header wordmark, on the site's
-       navy. Scaled up and thickened relative to the header version so it
-       still reads at 16px in a browser tab. -->
-  <rect width="32" height="32" rx="7" fill="#0B1220"/>
-  <circle cx="10" cy="10" r="3.6" fill="#22D3EE"/>
-  <circle cx="22" cy="22" r="3.6" fill="#22D3EE" opacity="0.55"/>
-  <path d="M10 14.5v3.6A4 4 0 0 0 14 22.1h4"
-        fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#0F0E0C"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="none" stroke="#FF4D1A" stroke-width="2.4"/>
+  <path d="M18 46V18h7.2L39.8 38.4V18H46v28h-7.1L24.2 25.6V46H18Z" fill="#FF4D1A"/>
 </svg>

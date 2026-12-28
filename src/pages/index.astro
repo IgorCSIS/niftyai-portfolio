@@ -2,38 +2,35 @@
 /**
  * Home page.
  *
- * One long landing page, eight sections, anchors in the nav. The order
- * follows the questions a stranger asks in sequence:
- *
- *   Hero          what is this and what do I do next
- *   TrustStrip    where are you and can I work with you
- *   Audiences     is this for a business like mine
- *   Process       what does it cost and what do I get
- *   Work          have you actually built anything
- *   About         who am I dealing with
- *   Faq           the objections that stop the booking
- *   Contact       the booking
- *
- * All copy lives in src/data/site.ts. These components are renderers, so
- * editing the page is editing that one file.
+ * Order follows the questions a stranger asks:
+ *   Hero, trust, transformation, lanes, work, estimator, packages,
+ *   automation, about, FAQ, contact.
  */
 import Layout from "@layouts/Layout.astro";
 import Hero from "@components/Hero.astro";
 import TrustStrip from "@components/TrustStrip.astro";
-import Audiences from "@components/Audiences.astro";
-import Process from "@components/Process.astro";
+import Transform from "@components/Transform.astro";
+import Sandbox from "@components/Sandbox.astro";
+import Lanes from "@components/Lanes.astro";
 import Work from "@components/Work.astro";
+import Estimator from "@components/Estimator.astro";
+import Packages from "@components/Packages.astro";
+import Automation from "@components/Automation.astro";
 import About from "@components/About.astro";
 import Faq from "@components/Faq.astro";
 import Contact from "@components/Contact.astro";
 ---
 
-<Layout>
+<Layout includeFaq={true}>
   <Hero />
   <TrustStrip />
-  <Audiences />
-  <Process />
+  <Transform />
+  <Sandbox />
+  <Lanes />
   <Work />
+  <Estimator />
+  <Packages />
+  <Automation />
   <About />
   <Faq />
   <Contact />

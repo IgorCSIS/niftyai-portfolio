@@ -1,131 +1,394 @@
 /**
  * Site content.
  *
- * Every word on the homepage that isn't structural lives here. Sections in
- * src/components are thin renderers over these objects, so changing copy,
- * reordering cards, or adding an FAQ is a one-line edit in this file with
- * no markup to touch.
+ * Every word on the site that isn't structural lives here. Components are
+ * thin renderers over these objects, so changing copy, reordering cards,
+ * or adding an FAQ is a one-line edit in this file.
  *
  * Rules that kept this honest and should keep it honest:
  *  - No testimonials, client names, logos, or revenue numbers that didn't
  *    actually happen. Qualitative results only until real ones exist.
+ *  - Demo brands are labeled as studio showcases.
  *  - Prices stated here are the prices stated on the page. If one changes,
  *    change it here and both the visible copy and the JSON-LD follow.
+ *  - No em dashes or en dashes in user-facing copy.
  */
 
 export const site = {
   name: "Igor Lima",
-  studio: "NiftyAi",
-  role: "Python automation for local businesses",
+  studio: "Nifty Studio",
+  role: "Branding, websites, and automation for local businesses",
   city: "El Cajon",
   metro: "San Diego",
   region: "California",
   regionCode: "US-CA",
   country: "USA",
   serviceArea: "San Diego County",
+  eastCounty: "East County San Diego",
   linkedin: "https://www.linkedin.com/in/mrigorlima",
   github: "https://github.com/IgorCSIS",
-  /**
-   * Public contact email, shown as the fallback when the form does not go
-   * through. Publishing it means scrapers will find it, which is the
-   * accepted trade for never losing a lead to a broken form. Set to null
-   * to pull it off the page entirely; the Contact section adapts.
-   */
   email: "niftystudiodesigns@gmail.com" as string | null,
+  /**
+   * Public Web3Forms access key. This is meant to live in the page: the
+   * form posts from the browser, and the key only routes mail to the
+   * studio inbox. It is already live on the Ridgeview demo.
+   */
+  web3formsKey: "ef3b7dc4-1daa-4e14-9b56-46037585436f",
+  web3formsEndpoint: "https://api.web3forms.com/submit",
 } as const;
 
 export const meta = {
-  title: "Igor Lima | Python Automation in El Cajon / San Diego",
+  title: "Igor Lima | Branding and Websites in San Diego / East County",
   description:
-    "Python automation for San Diego businesses. I find the repetitive work eating your team's week and build software that does it instead. Start with a $500 automation audit.",
+    "Custom branding, vector logos, and interactive websites for San Diego and East County. Local SEO, AI Search, and automation from Nifty Studio.",
   keywords: [
+    "branding San Diego",
+    "logo design East County",
+    "vector logo tracing",
+    "web design El Cajon",
+    "local SEO San Diego",
+    "AI Search optimization",
+    "interactive websites San Diego",
     "Python automation San Diego",
-    "business automation El Cajon",
-    "workflow automation San Diego",
-    "data pipeline consultant",
-    "internal tools developer",
-    "automation audit",
-    "contractor software automation",
-    "clinic workflow automation",
-    "bilingual developer San Diego",
+    "Nifty Studio",
+    "Igor Lima",
   ],
 } as const;
 
 export const nav = [
+  { label: "Try it", href: "#sandbox" },
   { label: "Work", href: "#work" },
-  { label: "How it works", href: "#how-it-works" },
+  { label: "Packages", href: "#packages" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
 export const hero = {
-  eyebrow: "Igor Lima · NiftyAi studio · El Cajon, CA",
-  // The line before the accent phrase and the phrase itself are split so
-  // the underline draw in Hero.astro can target just the phrase.
-  headlinePre: "Stop paying people to",
-  headlineAccent: "copy and paste.",
-  sub: "I am a Python developer in East County San Diego. I find the repetitive work eating your team's week, then build software that does it instead. Quotes, invoices, job reports, intake forms, the weekly spreadsheet nobody wants to touch.",
-  primaryCta: { label: "Book the $500 audit", href: "#contact" },
-  secondaryCta: { label: "See the work", href: "#work" },
-  // Small proof panel beside the headline. Deliberately factual.
+  eyebrow: "Igor Lima / Nifty Studio / El Cajon, CA",
+  headlinePre: "Brands and websites that",
+  headlineAccent: "win the first three seconds.",
+  sub: "Custom branding, vector logo craft, and interactive websites for San Diego and East County businesses that want to show up on Google and in AI Search. Python automation stays on the bench when the busywork is the real problem.",
+  primaryCta: { label: "Start a project", href: "#contact" },
+  secondaryCta: { label: "Try your brand live", href: "#sandbox" },
   panel: {
-    label: "Start here",
-    title: "The $500 automation audit",
+    label: "Studio showcase",
+    title: "Ridgeview Remodeling",
     lines: [
-      "One week, start to finish",
-      "A written map of what is costing you hours",
-      "A ranked plan with fixed prices",
-      "Credited toward your first build",
+      "Vector-traced mark and extracted palette",
+      "Interactive contractor site with a live quote form",
+      "Honest demo brand, labeled on the page",
+      "The same craft I bring to a real local business",
     ],
-    footnote: "No retainer, no lock-in, no meeting about a meeting.",
+    footnote: "Open the live demo. Then drag the before and after below.",
+    href: "https://igorcsis.github.io/ridgeview-remodeling-demo/",
+    image: "images/work/ridgeview.webp",
+    imageAlt: "Ridgeview Remodeling demo homepage, a studio showcase by Igor Lima",
   },
 } as const;
 
 export const trustStrip = [
   "El Cajon / San Diego",
-  "Python automation",
+  "Branding and vector logos",
+  "Interactive websites",
   "Fixed quotes",
   "EN / PT / ES",
 ] as const;
 
-export const audiences = {
-  label: "Who it is for",
-  title: "Built for the businesses that run on spreadsheets and paperwork.",
+export const lanes = {
+  label: "Two lanes",
+  title: "The public face of the business, and the work behind it.",
   intro:
-    "If a person on your payroll spends hours moving the same information between the same four places, that is the work I take off the table.",
-  cards: [
+    "Most local owners come for a brand and a site that win the search. Some already have that and need the office work to stop eating the week. Both lanes are mine. You talk to the person building it.",
+  primary: {
+    kicker: "Primary lane",
+    name: "Brand, site, and local search",
+    body: "A vector logo pack, a custom interactive Astro site, and the LocalBusiness markup Google and AI Search actually read. Built for contractors, clinics, shops, and professional firms across San Diego County.",
+    points: [
+      "Vector-traced logo kit: SVG, PNG, favicon, social and Google Business Profile cover",
+      "Custom interactive site on $0/mo hosting",
+      "Service and city pages, schema, and listing sync when you want Full Local Authority",
+    ],
+    href: "#packages",
+    cta: "See brand and site packages",
+  },
+  secondary: {
+    kicker: "Secondary lane",
+    name: "Python and workflow automation",
+    body: "I ran stores before I wrote software. Quotes, invoices, job reports, intake, the weekly spreadsheet nobody wants to touch. If a person on payroll is moving the same data between the same four places, that is the work I take off the table.",
+    points: [
+      "$500 automation audit, credited toward the first build",
+      "$2,000 to $5,000 custom automation builds",
+      "You own the code and the repository at handover",
+    ],
+    href: "#automation",
+    cta: "See the automation lane",
+  },
+} as const;
+
+export const transform = {
+  label: "Before and after",
+  title: "Drag the handle. Watch a local trade get a real brand.",
+  intro:
+    "Ridgeview Remodeling is a studio showcase, not a client. The raw mark, the traced vector, the palette, and the live site are all on this page so you can judge the craft yourself.",
+  note: "Demo brand. Built by Nifty Studio to show the transformation, not to imply a paying remodeler hired me.",
+  liveHref: "https://igorcsis.github.io/ridgeview-remodeling-demo/",
+  stages: [
     {
-      name: "Contractors and GCs",
-      body: "Bids, change orders, daily field reports, photo logs. Turn what your crew sends from the job site into the documents the office needs, without a night of retyping.",
-      tags: ["Field reports", "Quotes", "Job costing"],
+      id: "logo",
+      label: "Raw logo",
+      afterLabel: "Vector-traced SVG",
+      caption: "A fuzzy raster sketch becomes a clean vector mark that holds at favicon size and on a truck door.",
     },
     {
-      name: "Clinics and practices",
-      body: "Intake, scheduling, records reconciliation, recurring reports. We scope exactly what data leaves your systems before a line of code gets written.",
-      tags: ["Intake", "Scheduling", "Reporting"],
+      id: "system",
+      label: "Traced mark",
+      afterLabel: "Palette and type",
+      caption: "The traced mark locks a color system and a type pairing the rest of the brand can actually use.",
     },
     {
-      name: "Manufacturers and shops",
-      body: "Production logs, inventory counts, QC sheets, purchase orders. Near Gillespie Field a lot of this still lives on clipboards and one fragile workbook.",
-      tags: ["Inventory", "QC logs", "Purchasing"],
-    },
-    {
-      name: "Accountants and professional firms",
-      body: "Client document intake, reconciliation passes, the monthly reporting grind. Repetitive, rules-based, high volume. Exactly what software is good at.",
-      tags: ["Intake", "Reconciliation", "Monthly close"],
+      id: "site",
+      label: "Brand system",
+      afterLabel: "Interactive website",
+      caption: "The system becomes a live site with prices, process, and a quote form that delivers.",
     },
   ],
 } as const;
 
-export const process = {
-  label: "How it works",
-  title: "Three steps. You can stop after any of them.",
+export const sandbox = {
+  label: "10-second concept preview",
+  title: "See your business transformed.",
   intro:
-    "Most people start with the audit, do one build, and decide about the retainer later. That order exists so you find out whether I am any good before you spend real money.",
+    "Type a name, or tap a trade. Pick a vibe. This is a 10-second concept preview, not the finished brand. The real build is a hand-traced vector logo from your art, real job photos, local SEO and AI Search pages, and working lead capture.",
+  contrast:
+    "Concept preview only. Igor delivers the traced logo, the real photography, the search pages, and a lead form that actually lands in the inbox.",
+  nameLabel: "Business name",
+  namePlaceholder: "Your business name",
+  defaultName: "Mesa Remodeling",
+  ctaPrefix: "Request a Free Custom Preview for",
+  presets: [
+    {
+      id: "remodeling",
+      label: "Remodeling",
+      name: "Mesa Remodeling",
+      vibe: "clay",
+      kicker: "East County remodeling",
+      headline: "Kitchens, baths, and ADUs finished on a written schedule.",
+      services: ["Kitchens", "Baths", "ADUs"],
+      motif: "M18 26 L32 14 L46 26",
+    },
+    {
+      id: "detailing",
+      label: "Auto Detailing",
+      name: "Apex Auto Detail",
+      vibe: "signal",
+      kicker: "Mobile auto detailing",
+      headline: "Paint correction and ceramic coating, booked from the driveway.",
+      services: ["Correction", "Ceramic", "Interior"],
+      motif: "M23 22 A9 9 0 1 0 41 22 A9 9 0 1 0 23 22",
+    },
+    {
+      id: "landscaping",
+      label: "Landscaping",
+      name: "Canyon Landscape",
+      vibe: "grove",
+      kicker: "East County landscaping",
+      headline: "Yards designed, installed, and kept sharp through the dry season.",
+      services: ["Design", "Install", "Care"],
+      motif: "M32 13 L44 23 L32 33 L20 23 Z",
+    },
+    {
+      id: "roofing",
+      label: "Roofing",
+      name: "East County Roofing",
+      vibe: "clay",
+      kicker: "Residential roofing",
+      headline: "Repairs and replacements with a written scope before anyone climbs up.",
+      services: ["Repair", "Replace", "Inspect"],
+      motif: "M16 27 L32 14 L48 27 M22 27 L32 19 L42 27",
+    },
+    {
+      id: "salon",
+      label: "Salon",
+      name: "Lumen Salon",
+      vibe: "sun",
+      kicker: "Neighborhood salon",
+      headline: "Cuts, color, and bridal work with a book-now button that stays in reach.",
+      services: ["Cut", "Color", "Bridal"],
+      motif: "M20 28 C20 16 44 16 44 28",
+    },
+  ],
+  vibes: [
+    {
+      id: "clay",
+      label: "Ink and clay",
+      display: "Syne",
+      body: "Manrope",
+      colors: {
+        ink: "#121820",
+        paper: "#F6F1E8",
+        accent: "#C2410C",
+        mute: "#8A8175",
+      },
+      onAccent: "#F6F1E8",
+    },
+    {
+      id: "signal",
+      label: "Night signal",
+      display: "Syne",
+      body: "Manrope",
+      colors: {
+        ink: "#090807",
+        paper: "#F7F3EB",
+        accent: "#FF4D1A",
+        mute: "#A89F90",
+      },
+      onAccent: "#090807",
+    },
+    {
+      id: "grove",
+      label: "Grove",
+      display: "Fraunces",
+      body: "Manrope",
+      colors: {
+        ink: "#14211A",
+        paper: "#F3F0E6",
+        accent: "#3F6B4A",
+        mute: "#7C8A78",
+      },
+      onAccent: "#F3F0E6",
+    },
+    {
+      id: "sun",
+      label: "Sunlit trade",
+      display: "Fraunces",
+      body: "Manrope",
+      colors: {
+        ink: "#2A2118",
+        paper: "#FFF8EE",
+        accent: "#D97706",
+        mute: "#A89070",
+      },
+      onAccent: "#2A2118",
+    },
+  ],
+} as const;
+
+export const estimator = {
+  label: "Quote estimator",
+  title: "Tap what you need. See a range before you write.",
+  intro:
+    "These are the same ranges as the packages below. Nothing is hidden behind a call. Pick the pieces, then send the estimate with the form already filled in.",
+  cards: [
+    {
+      id: "brand",
+      name: "Brand + Vector Logo Kit",
+      blurb: "Traced SVG pack, favicon, social and Google Business Profile cover, color and font guide.",
+      min: 350,
+      max: 500,
+      timeline: "4 to 6 days",
+    },
+    {
+      id: "site",
+      name: "Interactive Flagship Site",
+      blurb: "Custom Astro site, $0/mo hosting, working lead form, and a Before/After or quote estimator.",
+      min: 400,
+      max: 550,
+      timeline: "5 to 8 days",
+    },
+    {
+      id: "seo",
+      name: "Local SEO + AI Search Setup",
+      blurb: "Service and city pages, LocalBusiness schema, listing sync checklist, printable QR review card.",
+      min: 450,
+      max: 800,
+      timeline: "4 to 7 days",
+    },
+    {
+      id: "automation",
+      name: "Workflow Automation",
+      blurb: "Starts with the $500 audit. Custom builds run $2,000 to $5,000 after the map is written.",
+      min: 500,
+      max: 5000,
+      timeline: "1 week audit, then 2 to 4 weeks",
+    },
+  ],
+  packages: {
+    brandSiteMin: 750,
+    brandSiteMax: 1000,
+    authorityMin: 1200,
+    authorityMax: 1800,
+    brandSiteTimeline: "About 10 to 14 days",
+    authorityTimeline: "About 2 to 3 weeks",
+  },
+} as const;
+
+export const packages = {
+  label: "Packages",
+  title: "Fixed ranges. You know the number before we start.",
+  intro:
+    "Brand and site work is the front door. Automation is the second lane. Care is optional. Nothing here is a retainer you cannot leave.",
+  items: [
+    {
+      id: "brand-site",
+      name: "Brand + Flagship Site",
+      price: "$750 to $1,000",
+      duration: "About 10 to 14 days",
+      featured: true,
+      badge: "Most local owners start here",
+      body: "The full public face: a vector logo pack, a brand guide, and a custom interactive site that can take a lead the same day it goes live.",
+      bullets: [
+        "Vector-traced logo pack: SVG, PNG, favicon, social and Google Business Profile cover",
+        "Extracted brand color and font guide",
+        "Custom interactive Astro site with $0/mo hosting",
+        "Interactive Before/After or live quote estimator",
+        "Working lead form with instant email alerts",
+      ],
+      need: "Brand + Flagship Site ($750 to $1,000)",
+    },
+    {
+      id: "authority",
+      name: "Full Local Authority",
+      price: "$1,200 to $1,800",
+      duration: "About 2 to 3 weeks",
+      featured: false,
+      badge: "",
+      body: "Everything in Brand + Flagship Site, plus the pages and markup that help a San Diego business get named on Google and in AI Search.",
+      bullets: [
+        "Everything in Brand + Flagship Site",
+        "Dedicated Service and City pages",
+        "LocalBusiness, Service, and FAQPage JSON-LD for Google and AI Search",
+        "Google Business Profile, Bing Places, and ChatGPT listing sync checklist",
+        "Printable QR review card",
+      ],
+      need: "Full Local Authority ($1,200 to $1,800)",
+    },
+    {
+      id: "care",
+      name: "Care Plan",
+      price: "$75 to $150/mo",
+      duration: "Month to month",
+      featured: false,
+      badge: "Optional",
+      body: "For owners who want the site and listings kept current after launch. Cancel whenever. Plenty of people never need this.",
+      bullets: [
+        "Monthly photo and review updates",
+        "Seasonal promos on the site",
+        "Ongoing listing upkeep",
+      ],
+      need: "Care Plan ($75 to $150/mo)",
+    },
+  ],
+} as const;
+
+export const automation = {
+  label: "Automation lane",
+  title: "When the brand is fine and the week is not.",
+  intro:
+    "Python and workflow automation stay available, priced in the open, without taking over the headline. Same person, same fixed quotes, same one-business-day reply.",
   steps: [
     {
       step: "01",
-      name: "Audit",
+      name: "Automation audit",
       price: "$500",
       duration: "About one week",
       body: "I sit with you and your team, watch how the work actually gets done, and write it down. You get a map of every repetitive workflow, an honest estimate of the hours it burns, and a ranked list of what to automate first with a fixed price on each item.",
@@ -134,99 +397,74 @@ export const process = {
         "Fixed prices on every recommendation",
         "Credited toward your first build",
       ],
-      featured: false,
+      need: "The $500 automation audit",
     },
     {
       step: "02",
-      name: "Build",
+      name: "Custom automation build",
       price: "$2,000 to $5,000",
       duration: "Usually two to four weeks",
-      body: "Pick an item off the audit and I build it. Fixed quote agreed before I start, so the number does not move. You see working software every week, not a status update. At handover you get the code, the documentation, and a walkthrough.",
+      body: "Pick an item off the audit and I build it. Fixed quote agreed before I start. You see working software every week. At handover you get the code, the documentation, and a walkthrough.",
       bullets: [
         "Fixed price agreed before work starts",
         "Working software demoed weekly",
         "You own the code and the repository",
       ],
-      featured: true,
-    },
-    {
-      step: "03",
-      name: "Retainer",
-      price: "Optional, monthly",
-      duration: "Month to month",
-      body: "Some clients want someone on call once automations are running the business. Monitoring, small changes, the next thing off the list. Priced per client after the first build, cancel whenever. Plenty of people never need this and that is fine.",
-      bullets: [
-        "Monitoring and fixes on what is already live",
-        "A steady queue for the next items",
-        "Month to month, cancel anytime",
-      ],
-      featured: false,
+      need: "A custom automation build",
     },
   ],
 } as const;
 
 export const work = {
   label: "Selected work",
-  title: "Things I built and shipped.",
+  title: "Live work you can open and judge.",
   intro:
-    "Live work you can click. Five pieces that follow one contractor job from the first enquiry through to the numbers after it closes, plus a couple of side projects that show how I build.",
-  // Said once, under the intro, so nobody has to guess which of these had a
-  // paying client behind it. None of them did, and pretending otherwise is
-  // the fastest way to lose the one person who checks.
-  note: "The contractor pieces are portfolio demos built for East County trades, not client case studies. Respond, follow up, win the job, ask for the review, check the books: each one is the step after the last. TrustLens and NiftyStats show other build patterns.",
+    "Sharp previews of the real projects, not a wall of text. The contractor pieces follow one East County job from the first enquiry through the books.",
+  note: "These are studio showcases and live tools, not client case studies. Ridgeview Remodeling is a demo brand. Instant Lead Response, Review Ask, and Job Cost Odd-One-Out are labeled demos on their own pages. Nothing here invents a testimonial or a revenue number.",
   projects: [
+    {
+      name: "Ridgeview Remodeling",
+      tagline: "Brand and lead-capture site for an East County remodeler",
+      status: "Demo brand",
+      tone: "demo",
+      summary:
+        "Vector mark, extracted palette, honest price ranges, and a quote form that actually delivers. The front of the same lead loop the other contractor pieces pick up.",
+      image: "images/work/ridgeview.webp",
+      imageAlt: "Homepage preview of the Ridgeview Remodeling studio showcase",
+      links: [
+        { label: "Open the demo", href: "https://igorcsis.github.io/ridgeview-remodeling-demo/", external: true },
+        { label: "Read the code", href: "https://github.com/IgorCSIS/ridgeview-remodeling-demo", external: true },
+      ],
+      featured: true,
+    },
     {
       name: "Instant Lead Response",
       tagline: "Instant customer reply and owner SMS notify for trades",
       status: "Demo",
       tone: "demo",
-      problem:
-        "The lead comes in while the contractor is twelve feet up a ladder in Santee. By the time anyone calls back that evening the homeowner has already booked whoever answered first.",
-      build:
-        "A click-through demo paced to the real clock. The lead lands, the customer gets a text back at eight seconds that names the job and asks one qualifying question, and the owner's phone buzzes at twelve with the name, the job, the city and how urgent it is. It sits next to Jobber or Housecall Pro rather than replacing either. Both paths are there: a web form, and a missed call where all you have is the number.",
-      result:
-        "A proof an East County contractor can click on their phone in under a minute. The page is labelled a demo in a header that never scrolls away, and it sends nothing. The done-for-you install behind it is the actual product.",
+      summary:
+        "A click-through demo paced to the real clock. The lead lands, the customer gets a text back, and the owner's phone buzzes with the job. Demo only. Nothing is sent.",
+      image: "images/work/instant-lead.webp",
+      imageAlt: "Homepage preview of the Instant Lead Response demo",
       links: [
         { label: "Open the demo", href: "https://igorcsis.github.io/instant-lead-response/", external: true },
         { label: "Read the code", href: "https://github.com/IgorCSIS/instant-lead-response", external: true },
       ],
-      stack: ["Automation", "Lead response", "Static demo", "East County"],
-      featured: true,
+      featured: false,
     },
     {
       name: "Lead Follow-up",
       tagline: "Same-day text and email drafts for contractor leads",
       status: "Live tool",
       tone: "live",
-      problem:
-        "Website leads sit unanswered for a day or two. Whoever replies first gets the walkthrough, and it is almost never the person still finishing a job at six.",
-      build:
-        "A free browser tool that turns a CSV of leads into a ready-to-send text and an email for each one, urgent leads first, with a copy button on every draft. No account, no API key, and the list never leaves the device. A Python command line version mirrors it exactly for anyone who would rather run it from a terminal.",
-      result:
-        "Paste-ready drafts for today's leads, sorted by who needs a reply today. Open it on a link and try it with the sample data before deciding anything.",
+      summary:
+        "A free browser tool that turns a CSV of leads into a ready-to-send text and email for each one. No account, no API key, and the list never leaves the device.",
+      image: "images/work/lead-followup.webp",
+      imageAlt: "Homepage preview of the Lead Follow-up browser tool",
       links: [
         { label: "Open the tool", href: "https://igorcsis.github.io/lead-followup/", external: true },
         { label: "Read the code", href: "https://github.com/IgorCSIS/lead-followup", external: true },
       ],
-      stack: ["TypeScript", "Vite", "Browser only", "Contractors"],
-      featured: false,
-    },
-    {
-      name: "Ridgeview Remodeling",
-      tagline: "Lead-capture site for an East County remodeler",
-      status: "Demo brand",
-      tone: "demo",
-      problem:
-        "A weak contractor website loses the quote request before anyone finishes reading. No prices, no process, and no obvious way to ask for a number.",
-      build:
-        "A full marketing site for an invented brand: kitchens, baths and ADUs, the process spelled out step by step, honest price ranges instead of call for pricing, an FAQ, and a quote form that actually delivers. The sample reviews are labelled as samples on the page itself.",
-      result:
-        "A live demo of the kind of site I build for local trades, and the front end of the same lead loop the other two projects pick up.",
-      links: [
-        { label: "Open the demo", href: "https://igorcsis.github.io/ridgeview-remodeling-demo/", external: true },
-        { label: "Read the code", href: "https://github.com/IgorCSIS/ridgeview-remodeling-demo", external: true },
-      ],
-      stack: ["Astro", "Tailwind", "Lead capture", "Demo brand"],
       featured: false,
     },
     {
@@ -234,17 +472,14 @@ export const work = {
       tagline: "The after-job Google review ask for trades",
       status: "Demo",
       tone: "demo",
-      problem:
-        "The job is finished, the homeowner is happy, and nobody asks. The review that would have brought the next three customers never gets written, because asking is the one step that always falls off the end of the day.",
-      build:
-        "A click-through demo of the whole ask. One short message goes out by text or email, a gentle reminder follows only if the link was never tapped, and a thank-you goes out after it is. The homeowner lands on a small branded page with one button and nothing else on it. The wording is editable, and the editor refuses to save anything that offers a reward or asks only the happy customers.",
-      result:
-        "Every customer gets the same ask, and nothing is offered for a review, which is what keeps a real install on the right side of Google's rules. The page is labelled a demo in a header that never scrolls away, and it sends nothing.",
+      summary:
+        "One short message after the job, a reminder only if the link was never tapped, and a thank-you after it is. Nothing is offered for a review. Demo only. Nothing is sent.",
+      image: "images/work/review-ask.webp",
+      imageAlt: "Homepage preview of the Review Ask demo",
       links: [
         { label: "Open the demo", href: "https://igorcsis.github.io/review-ask/", external: true },
         { label: "Read the code", href: "https://github.com/IgorCSIS/review-ask", external: true },
       ],
-      stack: ["No dependencies", "Review ask", "Static demo", "East County"],
       featured: false,
     },
     {
@@ -252,35 +487,14 @@ export const work = {
       tagline: "The closed-job cost check for trades",
       status: "Demo",
       tone: "demo",
-      problem:
-        "The job closed, the numbers got typed in, and nothing looks wrong until the quarter is over. Most small books record the same spend twice, once off the job sheet and once off the supplier invoice, so every column looks like it moves together and the one line that does not fit hides in plain sight.",
-      build:
-        "Two dozen made-up closed jobs with labor hours, materials, parts, permits and drive time. One button scales each column against its own middle, folds the pair that turns out to be one spend recorded twice, then points at the job sitting farthest from the pack and the line that put it there. The reason comes back in two plain sentences rather than a wall of formulas, and Run again builds a different book so the answer moves.",
-      result:
-        "The odd job and the reason for it inside half a minute on a phone. It is linear algebra on a table of two dozen rows, not a forecast: it can say a line does not match the others, and it does not pretend to know whether that is a typo, a real equipment run, or a permit from a second agency.",
+      summary:
+        "Two dozen made-up closed jobs. One button finds the job sitting farthest from the pack and names the line that put it there, in two plain sentences.",
+      image: "images/work/job-cost.webp",
+      imageAlt: "Homepage preview of the Job Cost Odd-One-Out demo",
       links: [
         { label: "Open the demo", href: "https://igorcsis.github.io/job-cost-odd-one-out/", external: true },
         { label: "Read the code", href: "https://github.com/IgorCSIS/job-cost-odd-one-out", external: true },
       ],
-      stack: ["TypeScript", "Vite", "Browser only", "East County"],
-      featured: false,
-    },
-    {
-      name: "TrustLens",
-      tagline: "Contract safety scanner and triage",
-      status: "Live beta on Base",
-      tone: "live",
-      problem:
-        "Raw contract scanners flag everything. Point one at a proxy contract and it screams about the same handful of patterns on every upgradeable token, so the real risks drown in noise nobody reads.",
-      build:
-        "A Python and TypeScript scanner that understands proxy patterns and triages findings by what actually matters for the contract in front of it, then explains each finding in plain language instead of a severity badge.",
-      result:
-        "Live in beta on Base. The triage layer re-judges every finding a raw scan produces and marks most of them false alarms, so what is left to read is a short list rather than a wall. Ongoing project, still being tuned.",
-      links: [
-        { label: "Open the live app", href: "https://trustlens-web.niftyai.workers.dev", external: true },
-        { label: "Read the code", href: "https://github.com/IgorCSIS/trustlens-backend", external: true },
-      ],
-      stack: ["Python", "TypeScript", "LLM triage", "Cloudflare Workers"],
       featured: false,
     },
     {
@@ -288,25 +502,34 @@ export const work = {
       tagline: "Statistics in the browser, no install",
       status: "Live",
       tone: "live",
-      problem:
-        "Anyone who wants to run a quick statistical test on a CSV has to install Python, pick packages, and fight an environment first. Most people give up and go back to the spreadsheet.",
-      build:
-        "Pyodide running real Python in the browser tab. Load a file, run the test, read the output. Nothing gets uploaded anywhere because nothing leaves the machine. Static hosting, no backend to pay for.",
-      result:
-        "A working stats tool anyone can open on a link. It is also the clearest demo I have of a pattern clients ask for: real computation, no install, no server bill.",
+      summary:
+        "Real Python in the browser tab. Load a file, run the test, read the output. Nothing gets uploaded because nothing leaves the machine.",
+      image: "images/work/niftystats.webp",
+      imageAlt: "Homepage preview of NiftyStats, statistics in the browser",
       links: [
         { label: "Open NiftyStats", href: "https://igorcsis.github.io/niftystats/", external: true },
       ],
-      stack: ["Python", "Pyodide", "Pandas", "Static hosting"],
+      featured: false,
+    },
+    {
+      name: "MASTER Prompt Library",
+      tagline: "A working library of prompts used in client builds",
+      status: "Live",
+      tone: "live",
+      summary:
+        "A career-grade prompt library built on the MASTER framework. Open it, search it, and use the prompts. This is a live tool, not a PDF sitting in a folder.",
+      image: "images/work/prompt-library.webp",
+      imageAlt: "Homepage preview of the MASTER Prompt Library",
+      links: [
+        { label: "Open the library", href: "https://igorcsis.github.io/prompt-library/", external: true },
+      ],
       featured: false,
     },
   ],
-  // Smaller side projects. Listed, not sold.
   also: {
     title: "Also built",
     items: [
       { name: "NiftyVid", note: "Video generation tooling and pipelines" },
-      { name: "MASTER Prompt Library", note: "A working library of prompts I use in client builds" },
       { name: "PolicyGuard", note: "Defensive log classifier compiled into a DFA" },
     ],
   },
@@ -316,85 +539,90 @@ export const about = {
   label: "About",
   title: "I ran stores before I wrote software. It shows.",
   paragraphs: [
-    "I spent years operating mattress stores. Payroll, inventory, vendors, the daily reports, the month that goes sideways because one number was typed wrong on a Tuesday. I know what busywork costs a small business because I paid for it.",
-    "Now I build the software that removes it. Python for the automation, TypeScript and React when something needs a face, Supabase when it needs to remember, hosted LLM APIs when the work needs judgment rather than rules. I study Applied AI at Grossmont and I am based in El Cajon.",
+    "I spent years operating mattress stores. Payroll, inventory, vendors, the daily reports, the month that goes sideways because one number was typed wrong on a Tuesday. I know what a weak brand and a slow week cost a small business because I paid for both.",
+    "Now I draw the mark, build the site, and write the software that removes the busywork. Vector logos and interactive Astro sites for the public face. Python when the office is the bottleneck. I study Applied AI at Grossmont and I am based in El Cajon.",
     "I work with people directly. No account manager, no handoff to a junior you never met. You talk to the person building it, which is why the quotes are fixed and the timelines are short.",
   ],
   facts: [
     { k: "Based in", v: "El Cajon, California" },
     { k: "Languages", v: "English, Portuguese, Spanish" },
     { k: "Studying", v: "Applied AI at Grossmont College" },
-    { k: "Works with", v: "Local SMBs and remote US clients" },
+    { k: "Works with", v: "San Diego businesses and remote US clients" },
+    { k: "Reply time", v: "Within one business day" },
   ],
   stack: [
+    "Vector logos",
+    "Astro",
+    "Local SEO",
+    "JSON-LD",
     "Python",
     "TypeScript",
-    "React",
-    "Astro",
-    "Supabase",
-    "Pandas",
-    "LLM APIs",
+    "Automation",
   ],
 } as const;
 
 export const faq = {
   label: "Questions",
-  title: "The things people ask before they book.",
+  title: "The things people ask before they write.",
   items: [
     {
-      q: "How fast does this move?",
-      a: "The audit takes about a week from our first conversation to the written deliverable. Most builds run two to four weeks after that. If something is genuinely urgent, say so in your message and I will tell you honestly whether I can hit your date.",
+      q: "Do you only build websites, or do you still automate work?",
+      a: "Both. The front door is branding, vector logos, and interactive websites for San Diego and East County businesses. Python and workflow automation stay available as a second lane, starting with a $500 audit that is credited toward the first build.",
+    },
+    {
+      q: "How fast does a brand and site move?",
+      a: "Brand + Flagship Site usually lands in about 10 to 14 days. Full Local Authority runs about 2 to 3 weeks. If something is genuinely urgent, say so in your message and I will tell you honestly whether I can hit your date.",
+    },
+    {
+      q: "Are the projects on this site client work?",
+      a: "No. Ridgeview Remodeling is a studio showcase, a demo brand built to show the craft. The other contractor pieces are labeled demos or live tools. I do not invent testimonials, client logos, or revenue numbers.",
     },
     {
       q: "What do you need from me?",
-      a: "Roughly two hours total during the audit. One walkthrough of how the work gets done today, a handful of real sample files, and access to whatever systems are involved. After that I work on my own and come back with something to look at.",
-    },
-    {
-      q: "Who is this not for?",
-      a: "Companies that want a full ERP replacement, a ten person team, or an enterprise rollout with a procurement process. I am one person who ships focused tools fast. If you need a vendor with a sales department, I am the wrong call and I will say so on the first conversation.",
-    },
-    {
-      q: "What is not included?",
-      a: "Third party costs stay yours: API usage, software licenses, hosting, any vendor fees the build depends on. I tell you what those run before you commit. Hardware and ongoing staff training beyond the handover session are also outside the quote.",
+      a: "For a brand and site: the business name, the services, the cities you cover, any existing logo files, and a handful of photos if you have them. For automation: roughly two hours during the audit, a walkthrough of how the work gets done today, and sample files.",
     },
     {
       q: "Do I own what you build?",
-      a: "Yes. Code, repository, documentation, all of it transfers to you at handover. No license to keep paying, and nothing that stops you from hiring someone else to extend it later.",
+      a: "Yes. Logo files, site code, repository, documentation, all of it transfers to you at handover. Hosting can sit on GitHub Pages or Cloudflare Pages at $0/mo. No license to keep paying, and nothing that stops you from hiring someone else later.",
     },
     {
-      q: "What about sensitive or client data?",
-      a: "We scope exactly what data the automation touches and what leaves your systems before anything gets written, and plenty of these builds never send data outside your own infrastructure at all. I sign NDAs. If your industry has specific compliance requirements, bring them to the first call so they shape the design instead of breaking it later.",
+      q: "Who is this not for?",
+      a: "Companies that want a full ERP replacement, a ten person team, or an enterprise rollout with a procurement process. I am one person who ships focused brand, site, and automation work. If you need a vendor with a sales department, I am the wrong call and I will say so on the first conversation.",
+    },
+    {
+      q: "What is not included?",
+      a: "Third party costs stay yours: domain names, paid ads, API usage, software licenses, and any vendor fees a build depends on. I tell you what those run before you commit. Hardware and ongoing staff training beyond the handover session are also outside the quote.",
     },
   ],
 } as const;
 
 export const contact = {
   label: "Contact",
-  title: "Tell me what is eating your week.",
+  title: "Tell me what the business needs to look like, or what is eating the week.",
   intro:
-    "A short note is enough. I read everything myself and reply within one business day. If it looks like a fit, the next step is a 30 minute call and then the audit.",
-  // Options in the "what do you need" select. Kept in sync with the offer.
+    "A short note is enough. I read everything myself and reply within one business day. If it looks like a fit, the next step is a 30 minute call and a fixed quote.",
   needs: [
+    "Brand + Flagship Site ($750 to $1,000)",
+    "Full Local Authority ($1,200 to $1,800)",
+    "Care Plan ($75 to $150/mo)",
+    "Brand + Vector Logo Kit",
+    "Interactive Flagship Site",
+    "Local SEO + AI Search Setup",
     "The $500 automation audit",
-    "A specific build I already have in mind",
+    "A custom automation build",
     "Not sure yet, want to talk it through",
   ],
   steps: [
     { n: "01", text: "You send a short note. I read it within one business day." },
     { n: "02", text: "We do a 30 minute call to see whether this is worth your money." },
-    { n: "03", text: "You book the audit. One week later you have a plan with prices on it." },
+    { n: "03", text: "You get a fixed quote. Work starts when you say yes." },
   ],
   promises: [
     "Fixed quotes, agreed before work starts",
-    "You own the code and the repository",
+    "You own the files, the code, and the repository",
     "Straight answer if I am not the right fit",
+    "English, Portuguese, and Spanish",
   ],
-  /**
-   * The "Elsewhere" card. These are the links worth a click after someone
-   * has read the page, ordered by what actually builds trust: the person,
-   * then the thing they shipped, then the code. `primary: true` gets the
-   * full-width prominent treatment; everything else sits in the row below.
-   */
   elsewhere: [
     {
       label: "LinkedIn",
@@ -403,9 +631,9 @@ export const contact = {
       primary: true,
     },
     {
-      label: "TrustLens",
-      note: "Something I built, running live",
-      href: "https://trustlens-web.niftyai.workers.dev",
+      label: "Ridgeview demo",
+      note: "Studio showcase, live on the web",
+      href: "https://igorcsis.github.io/ridgeview-remodeling-demo/",
       primary: true,
     },
     {
@@ -413,6 +641,54 @@ export const contact = {
       note: "The code",
       href: "https://github.com/IgorCSIS",
       primary: false,
+    },
+  ],
+} as const;
+
+export const brandingPage = {
+  title: "Brand Identity and Vector Logos in San Diego | Igor Lima",
+  description:
+    "Custom brand identity and vector logo tracing for San Diego and East County businesses. SVG packs, color and type guides, and files you own.",
+  eyebrow: "Brand identity",
+  headline: "A logo that holds at favicon size and on a truck door.",
+  answer:
+    "Igor Lima of Nifty Studio draws and vector-traces logos for San Diego and East County businesses. A Brand + Vector Logo Kit includes SVG, PNG, favicon, social and Google Business Profile covers, plus an extracted color and font guide. Most local owners pair it with a flagship site in the $750 to $1,000 range.",
+  sections: [
+    {
+      title: "What you get",
+      body: "A traced vector mark, a small lockup system, and files named so a printer, a sign shop, and a website can all use them. No mystery folder of flattened screenshots.",
+    },
+    {
+      title: "How the tracing works",
+      body: "If you already have a sketch, a photo of a truck magnet, or a fuzzy PNG, I rebuild it as clean SVG paths. You see the raw mark and the traced mark side by side before anything else is designed.",
+    },
+    {
+      title: "Where it goes next",
+      body: "The same palette and type pairing become the flagship site, the Google Business Profile cover, and the social cards. Full Local Authority adds service pages, city pages, and schema so search engines can quote the business accurately.",
+    },
+  ],
+} as const;
+
+export const websitesPage = {
+  title: "Interactive Websites for San Diego Businesses | Igor Lima",
+  description:
+    "Custom interactive websites for San Diego and East County businesses. Astro sites, lead forms, local SEO, and AI Search setup, hosted at $0/mo.",
+  eyebrow: "Interactive websites",
+  headline: "A site a local owner can send, and a search engine can read.",
+  answer:
+    "Igor Lima of Nifty Studio builds custom interactive websites for San Diego and East County businesses. A Brand + Flagship Site runs $750 to $1,000 and includes a working lead form, $0/mo hosting, and an interactive Before/After or quote estimator. Full Local Authority runs $1,200 to $1,800 and adds service pages, city pages, and LocalBusiness schema for Google and AI Search.",
+  sections: [
+    {
+      title: "What the site has to do",
+      body: "Say what the business does, where it works, what it costs in honest ranges, and how to ask for a quote. The Ridgeview Remodeling showcase is the public example of that pattern, labeled as a demo brand.",
+    },
+    {
+      title: "How it is built",
+      body: "Static Astro, very little JavaScript, and hosting on GitHub Pages or Cloudflare Pages. The contact form posts to Web3Forms and lands in the studio inbox. You own the repository at handover.",
+    },
+    {
+      title: "Search and AI Search",
+      body: "Titles, descriptions, canonical URLs, Open Graph, and JSON-LD are part of the build, not a later add-on. Full Local Authority adds Service and City pages plus a listing sync checklist for Google Business Profile, Bing Places, and ChatGPT.",
     },
   ],
 } as const;
