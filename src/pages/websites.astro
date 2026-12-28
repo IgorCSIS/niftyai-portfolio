@@ -8,10 +8,10 @@ import { homeHash, withBase } from "../lib/paths";
   <section class="relative overflow-hidden pb-16 pt-[calc(var(--header-h)+3.5rem)] lg:pb-24">
     <div class="grid-field" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-3xl px-5 sm:px-6">
-      <p class="label">{websitesPage.eyebrow}</p>
-      <h1 class="t-display mt-6 text-bone-50">{websitesPage.headline}</h1>
-      <p class="t-lead mt-7">{websitesPage.answer}</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <p class="label" data-hero-fade>{websitesPage.eyebrow}</p>
+      <h1 class="t-display mt-6 text-bone-50" data-split>{websitesPage.headline}</h1>
+      <p class="t-lead mt-7" data-hero-fade>{websitesPage.answer}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-hero-fade>
         <a href={homeHash("contact")} class="btn btn-primary">Start a website project</a>
         <a href={withBase("branding/")} class="btn btn-ghost">See branding work</a>
       </div>

@@ -6,6 +6,8 @@
  * which pair is visible.
  */
 
+import { transitionPanels } from "./motion";
+
 function setSplit(panel: HTMLElement, value: number): void {
   const before = panel.querySelector<HTMLElement>("[data-ba-before]");
   const handle = panel.querySelector<HTMLElement>("[data-ba-handle]");
@@ -52,13 +54,20 @@ export function initTransform(): void {
   panels.forEach((panel) => bindSlider(panel));
 
   const activate = (id: string): void => {
+    const incoming = panels.find((panel) => panel.dataset.stagePanel === id) ?? null;
+    const outgoing = panels.find((panel) => !panel.hidden) ?? null;
+    if (!incoming) return;
+
     tabs.forEach((tab) => {
       const on = tab.dataset.stageTab === id;
       tab.classList.toggle("is-active", on);
       tab.setAttribute("aria-selected", String(on));
     });
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.stagePanel !== id;
+
+    transitionPanels(outgoing, incoming, () => {
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.stagePanel !== id;
+      });
     });
   };
 

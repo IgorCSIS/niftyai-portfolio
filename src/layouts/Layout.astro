@@ -264,13 +264,28 @@ const jsonLd = {
     />
     <noscript>
       <style>
-        .reveal {
+        .reveal,
+        [data-split],
+        [data-hero-fade],
+        [data-hero-showcase] {
           opacity: 1 !important;
           transform: none !important;
           filter: none !important;
         }
       </style>
     </noscript>
+    <script is:inline>
+      (function () {
+        try {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          document.documentElement.classList.add("motion");
+          window.setTimeout(function () {
+            if (window.__niftyMotionReady) return;
+            document.documentElement.classList.remove("motion");
+          }, 2500);
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
   <body class="relative antialiased">
@@ -291,14 +306,14 @@ const jsonLd = {
     <MobileCta />
 
     <script>
-      import { initReveal } from "../scripts/reveal";
+      import { initMotion } from "../scripts/motion";
       import { initNav } from "../scripts/nav";
       import { initContactForm, initNeedPrefill } from "../scripts/form";
       import { initTransform } from "../scripts/transform";
       import { initEstimator } from "../scripts/estimator";
       import { initShowcase, initSpotlight } from "../scripts/showcase";
 
-      initReveal();
+      initMotion();
       initNav();
       initContactForm();
       initNeedPrefill();

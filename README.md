@@ -66,12 +66,13 @@ More at [github.com/IgorCSIS](https://github.com/IgorCSIS).
 | Static site generator | Astro 4 |
 | Styling | Tailwind CSS 3 |
 | Typed scripts | TypeScript 5 |
+| Motion | GSAP 3.13+ (ScrollTrigger, SplitText, DrawSVG) and Lenis |
 | Contact form | Web3Forms (free tier) |
 | Hosting | GitHub Pages |
 | CI / Deploy | GitHub Actions |
 | Structured data | JSON-LD (Person, ProfessionalService, Service catalog, FAQPage) |
 
-No UI framework and no client framework. Client JavaScript covers nav, reveals, the before/after slider, the brand systems showcase, the quote estimator, and the contact form.
+No UI framework and no client framework. Client JavaScript covers nav, motion, the before/after slider, the brand systems showcase, the quote estimator, and the contact form.
 
 ## Run locally
 
@@ -100,7 +101,7 @@ niftyai-portfolio/
 │   ├── data/site.ts       # ALL page copy lives here
 │   ├── layouts/           # Layout.astro: head, meta, JSON-LD, shell
 │   ├── pages/             # index, branding, websites
-│   ├── scripts/           # nav, reveal, form, transform, estimator
+│   ├── scripts/           # nav, motion, form, transform, estimator
 │   └── styles/global.css  # design tokens, type scale, surfaces, buttons
 ├── astro.config.mjs
 ├── tailwind.config.mjs
@@ -152,7 +153,8 @@ Production URL: `https://igorcsis.github.io/niftyai-portfolio/`
 
 - Every interactive target is at least 48px tall
 - Visible focus rings, and a skip link as the first tab stop
-- `prefers-reduced-motion` disables reveals, entrance animations, and smooth scrolling
+- `prefers-reduced-motion` skips Lenis and GSAP entrances so every element renders immediately
+- Above-the-fold copy stays visible if JavaScript is slow or disabled
 - The FAQ is built on `<details>`, so it works with JavaScript disabled
 - Sticky mobile CTA bar after the hero
 - Work previews are compressed WebP screenshots of the live projects

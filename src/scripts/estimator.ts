@@ -7,6 +7,7 @@
  */
 
 import { writeSalesBrief } from "./brief";
+import { scrollToId } from "./motion";
 
 interface CardPrice {
   min: number;
@@ -149,10 +150,7 @@ export function initEstimator(): void {
     }
     if (message) message.value = summary.message;
     writeSalesBrief({ packageName: summary.need });
-    document.getElementById("contact")?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start",
-    });
+    scrollToId("contact");
     message?.focus();
   });
 }
