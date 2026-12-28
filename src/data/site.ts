@@ -79,7 +79,7 @@ export const hero = {
       "The same craft I bring to a real local business",
     ],
     footnote: "Open the live demo. Then drag the before and after below.",
-    href: "https://igorcsis.github.io/ridgeview-remodeling-demo/",
+    href: "https://ridgeview-demo.pages.dev/",
     image: "images/work/ridgeview.webp",
     imageAlt: "Ridgeview Remodeling demo homepage, a studio showcase by Igor Lima",
   },
@@ -130,7 +130,7 @@ export const transform = {
   intro:
     "Ridgeview Remodeling is a Studio Showcase. The raw mark, the traced vector, the palette, and the live site are all on this page so you can judge the craft yourself.",
   note: "Studio Showcase",
-  liveHref: "https://igorcsis.github.io/ridgeview-remodeling-demo/",
+  liveHref: "https://ridgeview-demo.pages.dev/",
   stages: [
     {
       id: "logo",
@@ -379,7 +379,7 @@ export const work = {
       image: "images/work/ridgeview.webp",
       imageAlt: "Homepage preview of the Ridgeview Remodeling studio showcase",
       links: [
-        { label: "Open the demo", href: "https://igorcsis.github.io/ridgeview-remodeling-demo/", external: true },
+        { label: "Open the demo", href: "https://ridgeview-demo.pages.dev/", external: true },
         { label: "Read the code", href: "https://github.com/IgorCSIS/ridgeview-remodeling-demo", external: true },
       ],
       featured: true,
@@ -580,7 +580,7 @@ export const contact = {
     {
       label: "Ridgeview demo",
       note: "Studio showcase, live on the web",
-      href: "https://igorcsis.github.io/ridgeview-remodeling-demo/",
+      href: "https://ridgeview-demo.pages.dev/",
       primary: true,
     },
     {
