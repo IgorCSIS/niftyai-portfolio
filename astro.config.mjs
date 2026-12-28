@@ -11,7 +11,7 @@ import path from "node:path";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
- * Astro config for the NiftyAi portfolio site.
+ * Astro config for the Nifty Studio portfolio site.
  *
  * Notes for future me:
  * - `site` and `base` matter for GitHub Pages. When deploying to
@@ -26,6 +26,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   site: "https://igorcsis.github.io",
   base: "/niftyai-portfolio",
+  trailingSlash: "always",
   integrations: [
     tailwind({
       // Inject the base Tailwind stylesheet ourselves in src/styles/global.css
@@ -38,10 +39,15 @@ export default defineConfig({
     // DuckDuckGo) read this to discover and prioritize pages. robots.txt
     // points to it explicitly.
     sitemap({
-      // Set higher priority on the homepage; everything else defaults to 0.7.
-      // Last-modified date is auto-detected from file mtimes by the integration.
       changefreq: "weekly",
       priority: 0.7,
+      serialize(item) {
+        if (!item.url.endsWith("/")) item.url += "/";
+        if (item.url === "https://igorcsis.github.io/niftyai-portfolio/") {
+          item.priority = 1;
+        }
+        return item;
+      },
     }),
   ],
   vite: {

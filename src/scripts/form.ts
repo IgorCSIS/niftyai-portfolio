@@ -1,20 +1,12 @@
 /**
- * Contact form upgrade.
+ * Contact form upgrade for Web3Forms.
  *
- * The form in Contact.astro is a real HTML form with a real Formspree
- * action, so it works with this script absent or broken. When the script
- * does run it adds three things:
- *
- *   1. Field-level validation with messages under the offending field
- *      instead of a browser tooltip that vanishes on the next click.
- *   2. A fetch submit, so a successful send swaps the form for a
- *      confirmation in place rather than bouncing to Formspree's page.
- *   3. A pending state on the button, so nobody double-submits while the
- *      request is in flight.
- *
- * Errors are announced through the aria-live status line and the first
- * bad field takes focus, so this is usable without seeing the page.
+ * The form in Contact.astro is a real HTML form, so it works with this
+ * script absent. When the script runs it adds field-level validation, a
+ * fetch submit, and a pending state on the button.
  */
+
+import { writeSalesBrief } from "./brief";
 
 interface Rule {
   name: string;
@@ -22,8 +14,6 @@ interface Rule {
   test: (value: string) => boolean;
 }
 
-// Deliberately loose email check. The point is catching a typo like a
-// missing @, not policing RFC 5322; Formspree bounces the rest.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const RULES: Rule[] = [
@@ -57,19 +47,28 @@ function setFieldError(form: HTMLFormElement, name: string, message: string | nu
 function showStatus(status: HTMLElement, message: string, tone: "ok" | "error"): void {
   status.textContent = message;
   status.classList.remove("hidden");
-  status.classList.toggle("border-cyan-400/40", tone === "ok");
-  status.classList.toggle("text-cyan-200", tone === "ok");
+  status.classList.toggle("border-signal-500/40", tone === "ok");
+  status.classList.toggle("text-signal-300", tone === "ok");
   status.classList.toggle("border-red-400/40", tone === "error");
   status.classList.toggle("text-red-300", tone === "error");
+}
+
+export function initNeedPrefill(): void {
+  document.querySelectorAll<HTMLAnchorElement>("[data-need]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const need = document.querySelector<HTMLSelectElement>("#cf-need");
+      const value = link.dataset.need;
+      if (!need || !value) return;
+      const match = Array.from(need.options).find((option) => option.value === value);
+      if (match) need.value = value;
+    });
+  });
 }
 
 export function initContactForm(): void {
   const form = document.getElementById("contact-form") as HTMLFormElement | null;
   if (!form) return;
 
-  // The fallback address is read off the mailto link the template already
-  // renders, so there is one source of truth (src/data/site.ts) and this
-  // script does not need its own copy that could drift.
   const fallbackEmail =
     form.querySelector<HTMLAnchorElement>('a[href^="mailto:"]')?.href.replace("mailto:", "") ?? "";
   const fallbackLine = fallbackEmail ? ` Email me at ${fallbackEmail} instead.` : "";
@@ -79,7 +78,11 @@ export function initContactForm(): void {
   const label = form.querySelector<HTMLElement>("[data-submit-label]");
   const defaultLabel = label?.textContent ?? "Send";
 
-  /** Clear a field's error as soon as the person fixes it, not on submit. */
+  const refreshBrief = () => writeSalesBrief();
+  form.querySelector("#cf-business")?.addEventListener("input", refreshBrief);
+  form.querySelector("#cf-website")?.addEventListener("input", refreshBrief);
+  form.querySelector("#cf-need")?.addEventListener("change", refreshBrief);
+
   RULES.forEach((rule) => {
     const field = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${rule.name}"]`);
     field?.addEventListener("input", () => {
@@ -87,8 +90,6 @@ export function initContactForm(): void {
         setFieldError(form, rule.name, null);
       }
     });
-    // Validate on blur too, so errors surface as the person moves through
-    // the form rather than all at once at the end.
     field?.addEventListener("blur", () => {
       if (field.value.trim() === "") return;
       setFieldError(form, rule.name, rule.test(field.value) ? null : rule.message);
@@ -113,25 +114,32 @@ export function initContactForm(): void {
       return;
     }
 
-    // Past this point the submission is valid. fetch keeps the person on
-    // the page; if anything about that fails, fall through to the normal
-    // form post rather than swallowing the message.
+    const honeypot = form.querySelector<HTMLInputElement>('input[name="botcheck"]');
+    if (honeypot?.checked) {
+      event.preventDefault();
+      return;
+    }
+
     if (typeof fetch !== "function") return;
 
     event.preventDefault();
+
+    writeSalesBrief();
 
     if (button) button.disabled = true;
     if (label) label.textContent = "Sending";
 
     try {
+      const payload = new FormData(form);
       const response = await fetch(form.action, {
         method: "POST",
-        body: new FormData(form),
-        // Formspree returns JSON instead of its own HTML page when asked.
+        body: payload,
         headers: { Accept: "application/json" },
       });
 
-      if (response.ok) {
+      const result = (await response.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+
+      if (response.ok && result?.success) {
         form.reset();
         if (status) {
           showStatus(
@@ -139,16 +147,11 @@ export function initContactForm(): void {
             "Got it. I read everything myself and will reply within one business day.",
             "ok"
           );
-          status.focus?.();
         }
         if (label) label.textContent = "Sent";
-        // Leave the button disabled after a success: the message is in,
-        // and a second identical submit helps nobody.
         return;
       }
 
-      // A 4xx here usually means the endpoint placeholder was never
-      // swapped for a real form id. Say something useful either way.
       if (status) {
         showStatus(status, `That did not go through.${fallbackLine}`, "error");
       }

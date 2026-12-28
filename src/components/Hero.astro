@@ -2,39 +2,28 @@
 /**
  * Hero.
  *
- * Asymmetric: headline and CTAs take seven columns, the audit panel takes
- * five and sits lower, so the eye travels diagonally instead of landing on
- * a centered block. On mobile the panel stacks under the CTAs.
- *
- * The signature micro-interaction lives here: a cyan rule draws itself
- * under the accent phrase on load. It runs once, takes under a second, and
- * is the only thing on the page that animates without being scrolled to.
- * Under prefers-reduced-motion the rule is simply already drawn.
- *
- * Because the header is fixed and transparent over this section, the
- * top padding has to clear it manually.
+ * Headline and CTAs on the left, a live Ridgeview preview on the right.
+ * The signature motion is the accent rule drawing under the last phrase.
  */
 import { hero } from "../data/site";
+import { withBase } from "../lib/paths";
 ---
 
 <section
   id="hero"
-  class="relative overflow-hidden pb-20 pt-[calc(var(--header-h)+3.5rem)] sm:pb-24 sm:pt-[calc(var(--header-h)+5rem)] lg:pb-32 lg:pt-[calc(var(--header-h)+7rem)]"
+  class="relative overflow-hidden pb-16 pt-[calc(var(--header-h)+3.25rem)] sm:pb-20 sm:pt-[calc(var(--header-h)+4.5rem)] lg:pb-28 lg:pt-[calc(var(--header-h)+6rem)]"
 >
-  <!-- Fine grid, masked to fade before it reaches the edges. -->
   <div class="grid-field" aria-hidden="true"></div>
 
   <div class="relative mx-auto max-w-6xl px-5 sm:px-6">
-    <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-7">
         <p class="label animate-fade-up">{hero.eyebrow}</p>
 
-        <h1 class="t-display mt-7 text-mist-50">
+        <h1 class="t-display mt-7 text-bone-50">
           <span class="block animate-fade-up [animation-delay:80ms]">{hero.headlinePre}</span>
-          <!-- The accent phrase carries the drawn rule. inline-block so the
-               pseudo-element measures the phrase, not the whole line. -->
           <span
-            class="relative mt-1 inline-block animate-fade-up text-cyan-300 [animation-delay:160ms]"
+            class="relative mt-2 inline-block animate-fade-up text-signal-400 [animation-delay:160ms]"
             data-hero-accent
           >
             {hero.headlineAccent}
@@ -48,17 +37,7 @@ import { hero } from "../data/site";
         <div class="mt-9 flex animate-fade-up flex-col gap-3 sm:flex-row sm:items-center [animation-delay:320ms]">
           <a href={hero.primaryCta.href} class="btn btn-primary">
             {hero.primaryCta.label}
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 5l7 7-7 7" />
             </svg>
           </a>
@@ -68,47 +47,46 @@ import { hero } from "../data/site";
         </div>
       </div>
 
-      <!-- Audit panel. Offset down on large screens to break the grid line
-           across the top of the section. -->
-      <div class="animate-fade-up lg:col-span-5 lg:pt-8 [animation-delay:400ms]">
-        <div class="surface overflow-hidden rounded-panel p-7 sm:p-8">
-          <!-- Single soft bloom in the corner. One light source, not four. -->
-          <div
-            class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-400/20 blur-3xl"
-            aria-hidden="true"
+      <div class="animate-fade-up lg:col-span-5 [animation-delay:280ms]">
+        <div class="relative">
+          <a
+            href={hero.panel.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="device-frame group block"
           >
+            <div class="device-chrome">
+              <span class="device-dot"></span>
+              <span class="device-dot"></span>
+              <span class="device-dot"></span>
+              <span class="ml-3 truncate font-mono text-[0.65rem] uppercase tracking-[0.14em] text-mist-300">
+                Studio showcase / Ridgeview Remodeling
+              </span>
+            </div>
+            <img
+              src={withBase(hero.panel.image)}
+              alt={hero.panel.imageAlt}
+              width="1280"
+              height="800"
+              class="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
+            />
+          </a>
+
+          <div class="surface mt-4 p-5 sm:p-6">
+            <p class="label">{hero.panel.label}</p>
+            <h2 class="t-h3 mt-3 text-bone-50">{hero.panel.title}</h2>
+            <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+              {
+                hero.panel.lines.map((line) => (
+                  <li class="flex items-start gap-2.5 text-sm leading-snug text-mist-200">
+                    <span class="mt-[0.4rem] h-1.5 w-1.5 shrink-0 rounded-full bg-signal-500" aria-hidden="true" />
+                    <span>{line}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="mt-4 text-sm text-mist-300">{hero.panel.footnote}</p>
           </div>
-
-          <p class="label">{hero.panel.label}</p>
-          <h2 class="t-h3 mt-4 text-mist-50">{hero.panel.title}</h2>
-
-          <ul class="mt-6 space-y-3.5">
-            {
-              hero.panel.lines.map((line) => (
-                <li class="flex items-start gap-3 text-[0.95rem] leading-snug text-mist-200">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="mt-0.5 shrink-0 text-cyan-400"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  <span>{line}</span>
-                </li>
-              ))
-            }
-          </ul>
-
-          <hr class="rule my-6" />
-
-          <p class="text-sm text-mist-300">{hero.panel.footnote}</p>
         </div>
       </div>
     </div>
@@ -116,22 +94,19 @@ import { hero } from "../data/site";
 </section>
 
 <style>
-  /* The drawn rule under the accent phrase. Sits 0.1em under the baseline
-     box, scales from the left, and is masked into a soft taper at the
-     right end so it reads as drawn rather than as a border. */
   [data-hero-accent]::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -0.06em;
-    height: 3px;
-    border-radius: 3px;
+    bottom: -0.08em;
+    height: 4px;
+    border-radius: 4px;
     background: linear-gradient(
       90deg,
-      theme("colors.cyan.400"),
-      theme("colors.cyan.300") 62%,
-      rgba(165, 243, 252, 0)
+      theme("colors.signal.500"),
+      theme("colors.signal.300") 62%,
+      rgba(255, 177, 153, 0)
     );
     transform: scaleX(0);
     transform-origin: left center;

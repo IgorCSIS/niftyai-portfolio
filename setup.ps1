@@ -1,4 +1,4 @@
-# One-time setup script for the NiftyAi portfolio project.
+# One-time setup script for the Nifty Studio portfolio project.
 #
 # Run this once from PowerShell inside the project folder. It does what
 # the Cowork sandbox couldn't do across the Windows filesystem mount:
@@ -6,7 +6,7 @@
 #  2. Installs dependencies fresh
 #  3. Initializes git, makes the first commit
 #  4. Creates the GitHub repo (using gh CLI if available) and pushes
-#  5. Reminds you what to do next (enable Pages, add Formspree)
+#  5. Reminds you what to do next (enable Pages, confirm the contact form)
 #
 # Usage:
 #   cd C:\Users\Igor\ProjectsPY\niftyai-portfolio
@@ -18,7 +18,7 @@
 $ErrorActionPreference = "Stop"
 
 Write-Host ""
-Write-Host "==> NiftyAi portfolio setup" -ForegroundColor Cyan
+Write-Host "==> Nifty Studio portfolio setup" -ForegroundColor Cyan
 Write-Host ""
 
 # Step 1: clean up any sandbox leftovers. These can confuse npm and git.
@@ -51,7 +51,7 @@ Write-Host ""
 Write-Host "[3/5] Initializing git repo..." -ForegroundColor Yellow
 git init -b main | Out-Null
 git add .
-git commit -m "Initial commit: NiftyAi portfolio scaffold
+git commit -m "Initial commit: Nifty Studio portfolio scaffold
 
 Astro + Tailwind portfolio site with Hero, Services, Portfolio, About, and
 Contact sections. Dark theme with electric accent, scroll-reveal animations,
@@ -88,17 +88,14 @@ Write-Host "  Enable GitHub Pages:" -ForegroundColor White
 Write-Host "    https://github.com/IgorCSIS/niftyai-portfolio/settings/pages"
 Write-Host "    Under Source, select GitHub Actions, save."
 Write-Host ""
-Write-Host "  Hook up the contact form:" -ForegroundColor White
-Write-Host "    1. Sign up at https://formspree.io (free tier is fine)"
-Write-Host "    2. Create a new form, copy the action URL"
-Write-Host "    3. Copy .env.example to .env and paste the URL"
-Write-Host "    4. Add the same URL as a repo secret named PUBLIC_FORMSPREE_ENDPOINT"
-Write-Host "       so the deploy workflow can bake it into the production build"
+Write-Host "  Contact form:" -ForegroundColor White
+Write-Host "    The form posts to Web3Forms with the public access key in src/data/site.ts."
+Write-Host "    Mail lands at niftystudiodesigns@gmail.com. No extra repo secret is required."
 Write-Host ""
 Write-Host "  Start the dev server:" -ForegroundColor White
 Write-Host "    npm run dev"
 Write-Host "    Opens at http://localhost:4321"
 Write-Host ""
 Write-Host "Once Pages is enabled, every push to main auto-deploys to:" -ForegroundColor Cyan
-Write-Host "  https://igorcsis.github.io/niftyai-portfolio" -ForegroundColor Cyan
+Write-Host "  https://igorcsis.github.io/niftyai-portfolio/" -ForegroundColor Cyan
 Write-Host ""

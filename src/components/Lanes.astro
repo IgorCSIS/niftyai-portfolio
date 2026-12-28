@@ -1,0 +1,49 @@
+---
+import { lanes } from "../data/site";
+---
+
+<section id="lanes" class="relative py-section lg:py-section-lg">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="reveal label">{lanes.label}</p>
+      <h2 class="reveal t-h2 mt-5 text-bone-50" data-reveal-delay="60">{lanes.title}</h2>
+      <p class="reveal t-lead mt-5" data-reveal-delay="120">{lanes.intro}</p>
+    </div>
+
+    <div class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-12">
+      <article class="reveal surface surface-hover p-7 sm:p-9 lg:col-span-7" data-reveal-delay="80">
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-signal-400">{lanes.primary.kicker}</p>
+        <h3 class="mt-4 font-display text-3xl font-bold tracking-tight text-bone-50">{lanes.primary.name}</h3>
+        <p class="mt-4 text-[1.02rem] leading-relaxed text-mist-200">{lanes.primary.body}</p>
+        <ul class="mt-6 space-y-3">
+          {
+            lanes.primary.points.map((point) => (
+              <li class="flex items-start gap-3 text-sm text-mist-200">
+                <span class="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-signal-500" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a href={lanes.primary.href} class="btn btn-primary mt-8">{lanes.primary.cta}</a>
+      </article>
+
+      <article class="reveal surface surface-hover p-7 sm:p-9 lg:col-span-5" data-reveal-delay="140">
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-mist-300">{lanes.secondary.kicker}</p>
+        <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-bone-50">{lanes.secondary.name}</h3>
+        <p class="mt-4 text-[0.98rem] leading-relaxed text-mist-200">{lanes.secondary.body}</p>
+        <ul class="mt-6 space-y-3">
+          {
+            lanes.secondary.points.map((point) => (
+              <li class="flex items-start gap-3 text-sm text-mist-200">
+                <span class="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-bone-300" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a href={lanes.secondary.href} class="btn btn-ghost mt-8">{lanes.secondary.cta}</a>
+      </article>
+    </div>
+  </div>
+</section>
