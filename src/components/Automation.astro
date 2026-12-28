@@ -6,11 +6,11 @@ import { automation } from "../data/site";
   <div class="mx-auto max-w-6xl px-5 sm:px-6">
     <div class="max-w-2xl">
       <p class="reveal label">{automation.label}</p>
-      <h2 class="reveal t-h2 mt-5 text-bone-50" data-reveal-delay="60">{automation.title}</h2>
+      <h2 class="t-h2 mt-5 text-bone-50" data-split>{automation.title}</h2>
       <p class="reveal t-lead mt-5" data-reveal-delay="120">{automation.intro}</p>
     </div>
 
-    <ol class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-2">
+    <ol class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-2" data-stagger>
       {
         automation.steps.map((step, i) => (
           <li class="reveal surface surface-hover flex flex-col p-7 sm:p-8" data-reveal-delay={90 * i}>

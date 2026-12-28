@@ -6,6 +6,7 @@
  */
 
 import { selectedEstimatorPackage, writeSalesBrief } from "./brief";
+import { scrollToId, transitionPanels } from "./motion";
 
 export function initShowcase(): void {
   const root = document.querySelector<HTMLElement>("[data-showcase]");
@@ -16,13 +17,20 @@ export function initShowcase(): void {
   const cta = root.querySelector<HTMLButtonElement>("[data-showcase-cta]");
 
   const activate = (id: string): void => {
+    const incoming = panels.find((panel) => panel.dataset.conceptPanel === id) ?? null;
+    const outgoing = panels.find((panel) => !panel.hidden) ?? null;
+    if (!incoming) return;
+
     tabs.forEach((tab) => {
       const on = tab.dataset.conceptTab === id;
       tab.classList.toggle("is-active", on);
       tab.setAttribute("aria-selected", String(on));
     });
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.conceptPanel !== id;
+
+    transitionPanels(outgoing, incoming, () => {
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.conceptPanel !== id;
+      });
     });
   };
 
@@ -59,10 +67,7 @@ export function initShowcase(): void {
       packageName,
     });
 
-    document.getElementById("contact")?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start",
-    });
+    scrollToId("contact");
     document.querySelector<HTMLInputElement>("#cf-name")?.focus();
   });
 }

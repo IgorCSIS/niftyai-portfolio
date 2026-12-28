@@ -8,10 +8,10 @@ import { homeHash, withBase } from "../lib/paths";
   <section class="relative overflow-hidden pb-16 pt-[calc(var(--header-h)+3.5rem)] lg:pb-24">
     <div class="grid-field" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-3xl px-5 sm:px-6">
-      <p class="label">{brandingPage.eyebrow}</p>
-      <h1 class="t-display mt-6 text-bone-50">{brandingPage.headline}</h1>
-      <p class="t-lead mt-7">{brandingPage.answer}</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <p class="label" data-hero-fade>{brandingPage.eyebrow}</p>
+      <h1 class="t-display mt-6 text-bone-50" data-split>{brandingPage.headline}</h1>
+      <p class="t-lead mt-7" data-hero-fade>{brandingPage.answer}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-hero-fade>
         <a href={homeHash("contact")} class="btn btn-primary">Start a brand project</a>
         <a href={withBase("websites/")} class="btn btn-ghost">See website work</a>
       </div>
@@ -35,7 +35,7 @@ import { homeHash, withBase } from "../lib/paths";
     <div class="mx-auto max-w-6xl px-5 sm:px-6">
       <div class="surface p-8 sm:p-10">
         <p class="label">Package</p>
-        <h2 class="t-h2 mt-4 text-bone-50">{packages.items[0].name}</h2>
+        <h2 class="t-h2 mt-4 text-bone-50" data-split>{packages.items[0].name}</h2>
         <p class="mt-3 font-display text-2xl font-bold text-signal-400">{packages.items[0].price}</p>
         <p class="mt-4 max-w-2xl text-mist-200">{packages.items[0].body}</p>
         <a href={homeHash("contact")} class="btn btn-primary mt-8">Ask about this package</a>

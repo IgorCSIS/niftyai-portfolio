@@ -18,12 +18,12 @@ const TONES = {
   <div class="mx-auto max-w-6xl px-5 sm:px-6">
     <div class="max-w-2xl">
       <p class="reveal label">{work.label}</p>
-      <h2 class="reveal t-h2 mt-5 text-bone-50" data-reveal-delay="60">{work.title}</h2>
+      <h2 class="t-h2 mt-5 text-bone-50" data-split>{work.title}</h2>
       <p class="reveal t-lead mt-5" data-reveal-delay="120">{work.intro}</p>
       <p class="reveal mt-4 text-[0.92rem] text-mist-300" data-reveal-delay="160">{work.note}</p>
     </div>
 
-    <div class="mt-12 grid gap-5 lg:mt-16">
+    <div class="mt-12 grid gap-5 lg:mt-16" data-stagger>
       {
         work.projects.map((project, i) => (
           <article

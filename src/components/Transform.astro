@@ -13,7 +13,7 @@ import { withBase } from "../lib/paths";
   <div class="mx-auto max-w-6xl px-5 sm:px-6">
     <div class="max-w-2xl">
       <p class="reveal label">{transform.label}</p>
-      <h2 class="reveal t-h2 mt-5 text-bone-50" data-reveal-delay="60">{transform.title}</h2>
+      <h2 class="t-h2 mt-5 text-bone-50" data-split>{transform.title}</h2>
       <p class="reveal t-lead mt-5" data-reveal-delay="120">{transform.intro}</p>
       <p class="reveal mt-4 inline-flex rounded-full border border-bone-300/30 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-bone-200" data-reveal-delay="160">{transform.note}</p>
     </div>
@@ -49,7 +49,7 @@ import { withBase } from "../lib/paths";
             hidden={i !== 0}
             class="mt-6"
           >
-            <div class="ba" data-ba>
+            <div class="ba" data-ba data-lenis-prevent>
               <div class="ba-layer ba-after">
                 {stage.id === "logo" && (
                   <div class="ba-canvas ba-canvas-after">
