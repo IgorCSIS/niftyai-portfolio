@@ -10,22 +10,26 @@ import path from "node:path";
 // import.meta.url instead.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+const site = (process.env.SITE_URL ?? "https://niftyai-portfolio.pages.dev").replace(/\/$/, "");
+
+function normalizeBase(value) {
+  if (!value || value === "/") return "/";
+  const withLead = value.startsWith("/") ? value : `/${value}`;
+  return withLead.endsWith("/") ? withLead.slice(0, -1) : withLead;
+}
+
+const base = normalizeBase(process.env.BASE_PATH ?? "/");
+const homeUrl = new URL(base === "/" ? "/" : `${base}/`, `${site}/`).href;
+
 /**
  * Astro config for the Nifty Studio portfolio site.
  *
- * Notes for future me:
- * - `site` and `base` matter for GitHub Pages. When deploying to
- *   <user>.github.io/<repo>, the base path must match the repo name or
- *   internal links and asset URLs will 404. If we move to a custom domain
- *   later (niftyai.dev or similar), set `site` to the apex and drop `base`.
- * - View Transitions are enabled per-page via the <ViewTransitions /> tag
- *   in Layout.astro, not here. Astro handles the rest.
- * - Tailwind is wired through the official integration so we get JIT and
- *   class purging for free at build time.
+ * Production lives on Cloudflare Pages at the domain root. SITE_URL and
+ * BASE_PATH can override the defaults if a later build needs a subpath.
  */
 export default defineConfig({
-  site: "https://igorcsis.github.io",
-  base: "/niftyai-portfolio",
+  site,
+  base,
   trailingSlash: "always",
   integrations: [
     tailwind({
@@ -43,7 +47,7 @@ export default defineConfig({
       priority: 0.7,
       serialize(item) {
         if (!item.url.endsWith("/")) item.url += "/";
-        if (item.url === "https://igorcsis.github.io/niftyai-portfolio/") {
+        if (item.url === homeUrl) {
           item.priority = 1;
         }
         return item;

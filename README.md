@@ -6,21 +6,21 @@
 
 **Custom branding, vector logos, and interactive websites for San Diego and East County businesses. Local SEO, AI Search, and Python automation.**
 
-### [Live site](https://igorcsis.github.io/niftyai-portfolio/)
+### [Live site](https://niftyai-portfolio.pages.dev/)
 
-[Start a project](https://igorcsis.github.io/niftyai-portfolio/#contact) / [Work](https://igorcsis.github.io/niftyai-portfolio/#work) / [Packages](https://igorcsis.github.io/niftyai-portfolio/#packages)
+[Start a project](https://niftyai-portfolio.pages.dev/#contact) / [Work](https://niftyai-portfolio.pages.dev/#work) / [Packages](https://niftyai-portfolio.pages.dev/#packages)
 
 ![Astro](https://img.shields.io/badge/Astro-4-FF5D01?logo=astro&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-181717?logo=github&logoColor=white)
+![Cloudflare Pages](https://img.shields.io/badge/Hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflare&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-22D3EE)
 
 </div>
 
 ## What this is
 
-A flagship services site for Igor Lima, operating as Nifty Studio. Static Astro, deployed to GitHub Pages on every push to `main`. The page has one job: a stranger should know within three seconds that this studio draws brands and builds websites that win local search, and that Python automation is available when the week is the real problem.
+A flagship services site for Igor Lima, operating as Nifty Studio. Static Astro, deployed to Cloudflare Pages. The page has one job: a stranger should know within three seconds that this studio draws brands and builds websites that win local search, and that Python automation is available when the week is the real problem.
 
 English, Portuguese, Spanish. Based in El Cajon, California. Remote US clients welcome.
 
@@ -50,12 +50,12 @@ Studio showcases and live tools, not client case studies:
 - NiftyStats
 - MASTER Prompt Library
 
-See them at https://igorcsis.github.io/niftyai-portfolio/#work
+See them at https://niftyai-portfolio.pages.dev/#work
 
 Dedicated service pages:
 
-- https://igorcsis.github.io/niftyai-portfolio/branding/
-- https://igorcsis.github.io/niftyai-portfolio/websites/
+- https://niftyai-portfolio.pages.dev/branding/
+- https://niftyai-portfolio.pages.dev/websites/
 
 More at [github.com/IgorCSIS](https://github.com/IgorCSIS).
 
@@ -68,8 +68,8 @@ More at [github.com/IgorCSIS](https://github.com/IgorCSIS).
 | Typed scripts | TypeScript 5 |
 | Motion | GSAP 3.13+ (ScrollTrigger, SplitText, DrawSVG) and Lenis |
 | Contact form | Web3Forms (free tier) |
-| Hosting | GitHub Pages |
-| CI / Deploy | GitHub Actions |
+| Hosting | Cloudflare Pages |
+| CI / Deploy | Cloudflare Pages |
 | Structured data | JSON-LD (Person, ProfessionalService, Service catalog, FAQPage) |
 
 No UI framework and no client framework. Client JavaScript covers nav, motion, the before/after slider, the brand systems showcase, the quote estimator, and the contact form.
@@ -81,10 +81,10 @@ Requires Node 18 or newer (built on Node 22).
 ```bash
 npm install
 
-# Dev server at http://localhost:4321/niftyai-portfolio/
+# Dev server at http://localhost:4321/
 npm run dev
 
-# Production build, then serve dist/ exactly as Pages will
+# Production build, then serve dist/ exactly as Cloudflare Pages will
 npm run build
 npm run preview
 ```
@@ -145,9 +145,11 @@ The public email is the fallback if the form does not go through.
 
 ## Deploy
 
-Every push to `main` triggers `.github/workflows/deploy.yml`, which builds and publishes to GitHub Pages.
+Production is hosted on Cloudflare Pages.
 
-Production URL: `https://igorcsis.github.io/niftyai-portfolio/`
+Production URL: `https://niftyai-portfolio.pages.dev/`
+
+`SITE_URL` and `BASE_PATH` can override the defaults in `astro.config.mjs` if a build ever needs a different origin or subpath.
 
 ## Accessibility and performance notes
 

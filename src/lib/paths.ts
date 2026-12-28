@@ -1,5 +1,5 @@
 /**
- * GitHub Pages lives under /niftyai-portfolio/. BASE_URL already ends with
+ * Production lives at the Cloudflare Pages root. BASE_URL already ends with
  * a slash in both dev and production, so these helpers keep every internal
  * href, asset, and canonical on that base without a double slash.
  */
@@ -17,7 +17,7 @@ export function homeHash(hash: string): string {
 }
 
 export function canonicalHref(pathname: string, site: URL | string | undefined): string {
-  const origin = typeof site === "string" ? site : site?.href ?? "https://igorcsis.github.io";
+  const origin = typeof site === "string" ? site : site?.href ?? "https://niftyai-portfolio.pages.dev";
   const url = new URL(pathname, origin);
   if (!url.pathname.endsWith("/")) url.pathname += "/";
   return url.href;

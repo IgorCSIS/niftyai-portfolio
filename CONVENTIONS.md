@@ -2,7 +2,7 @@
 
 ## Stack
 
-Astro 4 (static) + Tailwind 3 + TypeScript 5, deployed to GitHub Pages. No UI framework
+Astro 4 (static) + Tailwind 3 + TypeScript 5, deployed to Cloudflare Pages. No UI framework
 and no client framework. Client JavaScript lives in `src/scripts/`. Motion uses GSAP
 and Lenis; everything else is hand-written.
 
