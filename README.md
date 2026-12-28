@@ -71,7 +71,7 @@ More at [github.com/IgorCSIS](https://github.com/IgorCSIS).
 | CI / Deploy | GitHub Actions |
 | Structured data | JSON-LD (Person, ProfessionalService, Service catalog, FAQPage) |
 
-No UI framework and no client framework. Client JavaScript covers nav, reveals, the before/after slider, the live brand sandbox, the quote estimator, and the contact form.
+No UI framework and no client framework. Client JavaScript covers nav, reveals, the before/after slider, the brand systems showcase, the quote estimator, and the contact form.
 
 ## Run locally
 
@@ -118,7 +118,7 @@ Almost every edit is a one-line change in `src/data/site.ts`.
 | Nav links | `nav` |
 | Headline, subcopy, CTAs, Ridgeview panel | `hero` |
 | Before/after stages | `transform` |
-| Live brand sandbox | `sandbox` |
+| Curated brand systems showcase | `showcase` |
 | Quote estimator cards and package ranges | `estimator` |
 | Brand and site packages | `packages` |
 | Automation lane | `automation` |

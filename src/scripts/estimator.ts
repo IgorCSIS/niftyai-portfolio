@@ -112,6 +112,7 @@ export function initEstimator(): void {
     });
 
     if (ids.length === 0) {
+      root.dataset.estimateNeed = "";
       if (priceEl) priceEl.textContent = "Pick a card";
       if (timelineEl) timelineEl.textContent = "Timeline appears here once you choose.";
       if (send) send.disabled = true;
@@ -119,6 +120,7 @@ export function initEstimator(): void {
     }
 
     const summary = summarize(ids);
+    root.dataset.estimateNeed = summary.need;
     if (priceEl) priceEl.textContent = summary.price;
     if (timelineEl) timelineEl.textContent = summary.timeline;
     if (noteEl) noteEl.textContent = summary.note;

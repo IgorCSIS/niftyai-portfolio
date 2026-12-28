@@ -19,7 +19,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    scroll-padding-top: calc(var(--header-h) + 2rem);
     background-color: theme("colors.ink.900");
     color: theme("colors.bone.50");
     font-family: theme("fontFamily.sans");
@@ -427,9 +427,23 @@
     );
   }
 
-  #sandbox .grid,
-  #sandbox .surface,
-  #sandbox .sandbox-stage {
+  #hero,
+  #transform,
+  #showcase,
+  #lanes,
+  #work,
+  #estimator,
+  #packages,
+  #automation,
+  #about,
+  #faq,
+  #contact {
+    scroll-margin-top: calc(var(--header-h) + 2rem);
+  }
+
+  #showcase .grid,
+  #showcase .surface,
+  #showcase .showcase-stage {
     min-width: 0;
     max-width: 100%;
   }

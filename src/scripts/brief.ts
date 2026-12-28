@@ -1,7 +1,7 @@
 /**
  * Shared sales brief for the contact form.
  *
- * Sandbox and estimator both write the same hidden summary so the
+ * Showcase and estimator both write the same hidden summary so the
  * Web3Forms email arrives as a ready-to-close note: business, trade,
  * vibe, and any estimator package already chosen.
  */
@@ -14,12 +14,9 @@ export interface SalesBrief {
 }
 
 export function selectedEstimatorPackage(): string {
-  const need = document.querySelector<HTMLSelectElement>("#cf-need")?.value ?? "";
-  const pressed = Array.from(
-    document.querySelectorAll<HTMLButtonElement>("[data-estimate-card][aria-pressed='true']")
-  ).map((card) => card.querySelector("span:nth-child(2)")?.textContent?.trim() || card.dataset.estimateCard || "");
-  if (pressed.length > 0) return pressed.join(", ");
-  return need;
+  const mapped = document.querySelector<HTMLElement>("[data-estimator]")?.dataset.estimateNeed?.trim() ?? "";
+  if (mapped) return mapped;
+  return document.querySelector<HTMLSelectElement>("#cf-need")?.value ?? "";
 }
 
 function renderVisibleBrief(brief: SalesBrief, website: string): void {

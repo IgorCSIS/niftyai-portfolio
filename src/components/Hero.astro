@@ -7,7 +7,6 @@
  */
 import { hero } from "../data/site";
 import { withBase } from "../lib/paths";
-import BrandMark from "./BrandMark.astro";
 ---
 
 <section
@@ -50,10 +49,6 @@ import BrandMark from "./BrandMark.astro";
 
       <div class="animate-fade-up lg:col-span-5 [animation-delay:280ms]">
         <div class="relative">
-          <div class="absolute -left-5 -top-6 hidden text-signal-500 lg:block" aria-hidden="true">
-            <BrandMark size={72} />
-          </div>
-
           <a
             href={hero.panel.href}
             target="_blank"

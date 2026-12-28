@@ -15,7 +15,7 @@ import { withBase } from "../lib/paths";
       <p class="reveal label">{transform.label}</p>
       <h2 class="reveal t-h2 mt-5 text-bone-50" data-reveal-delay="60">{transform.title}</h2>
       <p class="reveal t-lead mt-5" data-reveal-delay="120">{transform.intro}</p>
-      <p class="reveal mt-4 text-[0.92rem] text-mist-300" data-reveal-delay="160">{transform.note}</p>
+      <p class="reveal mt-4 inline-flex rounded-full border border-bone-300/30 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-bone-200" data-reveal-delay="160">{transform.note}</p>
     </div>
 
     <div class="reveal mt-10" data-reveal-delay="180" data-transform>
@@ -99,9 +99,9 @@ import { withBase } from "../lib/paths";
                     <p class="ba-kicker">Before / raw logo</p>
                     <div class="raw-logo" aria-hidden="true">
                       <span class="raw-house"></span>
-                      <span class="raw-name">Ridgeview<br />Remodeling!!!</span>
+                      <span class="raw-name">Ridgeview Remodeling<br />Quality work since 2009</span>
                     </div>
-                    <p class="ba-note">Fuzzy edges, mixed fonts, no clear space.</p>
+                    <p class="ba-note">Low-resolution scan, tight crop, no clear space.</p>
                   </div>
                 )}
                 {stage.id === "system" && (
@@ -110,22 +110,37 @@ import { withBase } from "../lib/paths";
                     <div class="raw-swatches" aria-hidden="true">
                       <span></span><span></span><span></span><span></span>
                     </div>
-                    <p class="raw-type">WELCOME TO OUR WEBSITE</p>
-                    <p class="ba-note">Default blues, three competing fonts, no guide.</p>
+                    <p class="raw-type">Welcome to our website</p>
+                    <p class="ba-note">Template blues, mixed default fonts, no guide.</p>
                   </div>
                 )}
                 {stage.id === "site" && (
                   <div class="ba-old-site" aria-hidden="true">
-                    <div class="old-bar">HOME | SERVICES | CONTACT US TODAY!!!!</div>
+                    <div class="old-top">Ridgeview Remodeling LLC &nbsp;|&nbsp; El Cajon, CA</div>
+                    <div class="old-bar">
+                      <span>Home</span>
+                      <span>About Us</span>
+                      <span>Services</span>
+                      <span>Gallery</span>
+                      <span>Testimonials</span>
+                      <span>Contact</span>
+                    </div>
                     <div class="old-hero">
-                      <p>Welcome to Ridgeview Remodeling</p>
-                      <p>We do kitchens bathrooms and more. Call for pricing.</p>
-                      <span>CLICK HERE</span>
+                      <p class="old-title">Welcome to our website</p>
+                      <p>We are a family owned remodeling company serving San Diego County. We do kitchens, bathrooms, flooring, and more. Please browse our site for more information.</p>
+                      <a>More information</a>
                     </div>
                     <div class="old-cols">
-                      <div>Under construction</div>
-                      <div>Best contractor in town!!!</div>
+                      <div>
+                        <strong>Our Services</strong>
+                        <p>Kitchen remodeling, bathroom remodeling, and general home improvement.</p>
+                      </div>
+                      <div>
+                        <strong>About the company</strong>
+                        <p>Call the office during business hours. Phone number listed on the contact page.</p>
+                      </div>
                     </div>
+                    <div class="old-foot">Copyright 2014 Ridgeview Remodeling. All rights reserved. Phone: see Contact.</div>
                   </div>
                 )}
               </div>
@@ -154,7 +169,7 @@ import { withBase } from "../lib/paths";
         <a href={transform.liveHref} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           Open the live Ridgeview demo
         </a>
-        <p class="text-sm text-mist-300">Studio showcase. Fictional company. Built by Igor Lima.</p>
+        <p class="text-sm text-mist-300">Studio Showcase</p>
       </div>
     </div>
   </div>
@@ -283,8 +298,8 @@ import { withBase } from "../lib/paths";
   }
 
   .ba-canvas-before {
-    background: #d9d3c7;
-    color: #2b2b2b;
+    background: #d5dbe3;
+    color: #334155;
   }
 
   .ba-kicker {
@@ -296,7 +311,7 @@ import { withBase } from "../lib/paths";
   }
 
   .ba-canvas-before .ba-kicker {
-    color: #7a3b12;
+    color: #475569;
   }
 
   .ba-logo {
@@ -324,24 +339,24 @@ import { withBase } from "../lib/paths";
     display: flex;
     align-items: center;
     gap: 0.8rem;
-    filter: blur(0.4px) contrast(0.9);
+    filter: blur(0.55px) contrast(0.86);
   }
 
   .raw-house {
     width: 3.4rem;
     height: 3.4rem;
     background:
-      linear-gradient(#3b82f6, #3b82f6) 50% 70% / 70% 8px no-repeat,
-      linear-gradient(135deg, transparent 48%, #ef4444 49% 62%, transparent 63%),
-      #93c5fd;
-    border-radius: 0.4rem;
+      linear-gradient(#64748b, #64748b) 50% 72% / 68% 7px no-repeat,
+      linear-gradient(135deg, transparent 48%, #475569 49% 62%, transparent 63%),
+      #94a3b8;
+    border-radius: 0.15rem;
   }
 
   .raw-name {
-    font-family: "Comic Sans MS", "Comic Sans", cursive;
-    font-size: 1.35rem;
-    line-height: 1.1;
-    color: #1d4ed8;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    color: #1e3a5f;
     text-align: left;
   }
 
@@ -365,10 +380,10 @@ import { withBase } from "../lib/paths";
     border: 1px solid rgba(247, 243, 235, 0.18);
   }
 
-  .raw-swatches span:nth-child(1) { background: #2563eb; }
-  .raw-swatches span:nth-child(2) { background: #22c55e; }
-  .raw-swatches span:nth-child(3) { background: #eab308; }
-  .raw-swatches span:nth-child(4) { background: #a855f7; }
+  .raw-swatches span:nth-child(1) { background: #1e4d8c; }
+  .raw-swatches span:nth-child(2) { background: #6b7280; }
+  .raw-swatches span:nth-child(3) { background: #cbd5e1; }
+  .raw-swatches span:nth-child(4) { background: #94a3b8; }
 
   .ba-type-display {
     margin-top: 1.2rem;
@@ -398,10 +413,9 @@ import { withBase } from "../lib/paths";
 
   .raw-type {
     margin-top: 1.2rem;
-    font-family: Impact, Haettenschweiler, sans-serif;
-    font-size: 1.5rem;
-    letter-spacing: 0.04em;
-    color: #1e3a8a;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.45rem;
+    color: #1e3a5f;
   }
 
   .ba-site img {
@@ -413,52 +427,82 @@ import { withBase } from "../lib/paths";
   }
 
   .ba-old-site {
-    background: #ececec;
-    color: #222;
+    background: #e8edf2;
+    color: #334155;
     font-family: Arial, Helvetica, sans-serif;
   }
 
+  .old-top {
+    background: #d6dee8;
+    color: #475569;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.68rem;
+  }
+
   .old-bar {
-    background: #1e3a8a;
-    color: #fff;
-    padding: 0.7rem 1rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 0.85rem;
+    background: #1e4d8c;
+    color: #e8eef6;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.72rem;
   }
 
   .old-hero {
-    padding: 1.6rem 1.2rem;
-    background: #fff7cc;
+    padding: 1.15rem 1rem 1rem;
+    background: #f4f7fa;
   }
 
-  .old-hero p:first-child {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: #b91c1c;
+  .old-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.25rem;
+    color: #1e3a5f;
   }
 
-  .old-hero span {
+  .old-hero p:last-of-type {
+    margin-top: 0.45rem;
+    max-width: 34rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #475569;
+  }
+
+  .old-hero a {
     display: inline-block;
-    margin-top: 0.8rem;
-    background: #16a34a;
-    color: #fff;
-    padding: 0.4rem 0.7rem;
+    margin-top: 0.7rem;
+    color: #1e4d8c;
     font-size: 0.8rem;
+    text-decoration: underline;
   }
 
   .old-cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
-    padding: 1rem;
+    gap: 0.55rem;
+    padding: 0.8rem 0.9rem;
   }
 
   .old-cols div {
-    min-height: 5.5rem;
-    border: 2px dashed #9ca3af;
-    padding: 0.8rem;
+    min-height: 5.2rem;
+    border: 1px solid #c5d0dc;
+    padding: 0.7rem;
     background: #fff;
-    font-size: 0.85rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .old-cols strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #1e3a5f;
+    font-size: 0.8rem;
+  }
+
+  .old-foot {
+    padding: 0.55rem 0.9rem 0.8rem;
+    color: #64748b;
+    font-size: 0.68rem;
   }
 
   @media (min-width: 768px) {
