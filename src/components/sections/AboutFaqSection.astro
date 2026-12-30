@@ -31,14 +31,14 @@
             <button class="q" type="button" aria-expanded="false" aria-controls="ns-about-a1" id="ns-about-q1">How much does a website or brand cost?</button>
             <button class="q" type="button" aria-expanded="false" aria-controls="ns-about-a2" id="ns-about-q2">Are the projects on this site client work?</button>
             <button class="q" type="button" aria-expanded="false" aria-controls="ns-about-a3" id="ns-about-q3">I already have a website. Can you still help?</button>
-            <button class="q" type="button" aria-expanded="false" aria-controls="ns-about-a4" id="ns-about-q4">Will a new website bring me more calls?</button>
+            <button class="q" type="button" aria-expanded="false" aria-controls="ns-about-a4" id="ns-about-q4">Do you work with clients outside San Diego?</button>
           </div>
           <div class="acol">
-            <div class="ans" id="ns-about-a0" role="region" aria-labelledby="ns-about-q0"><p class="ak">What do you build for local businesses?</p><p class="a">Logos, brands and websites for contractors and local businesses in El Cajon, East County and San Diego. I also set up local search so people can find you on Google and in AI Search. If office work is the real problem, I build automation too.</p></div>
+            <div class="ans" id="ns-about-a0" role="region" aria-labelledby="ns-about-q0"><p class="ak">What do you build for local businesses?</p><p class="a">Logos, brands and interactive websites for contractors and small businesses in El Cajon, East County and San Diego, and for clients anywhere who work with me remotely. I also set up local search so people can find you on Google and in AI search. If office work is the real problem, I build automation too.</p></div>
             <div class="ans" id="ns-about-a1" role="region" aria-labelledby="ns-about-q1"><p class="ak">How much does a website or brand cost?</p><p class="a">A Brand + Vector Logo Kit is $350 to $500. An Interactive Flagship Site is $400 to $550. Most owners pick Brand + Flagship Site at $750 to $1,000. Full Local Authority is $1,200 to $1,800. You get a fixed quote before any work starts.</p></div>
             <div class="ans" id="ns-about-a2" role="region" aria-labelledby="ns-about-q2"><p class="ak">Are the projects on this site client work?</p><p class="a">No. Ridgeview Remodeling is a studio showcase, a demo brand built to show the craft. The other contractor pieces are labeled demos or live tools. I do not invent testimonials, client logos, or revenue numbers.</p></div>
             <div class="ans" id="ns-about-a3" role="region" aria-labelledby="ns-about-q3"><p class="ak">I already have a website. Can you still help?</p><p class="a">Yes. Send me the link and I will tell you what works and what gets in the way of calls. If the site is fine, I will say so. If it needs work, I can rebuild it. I can also fix the parts that lose people, like a hidden phone number or a hard form.</p></div>
-            <div class="ans" id="ns-about-a4" role="region" aria-labelledby="ns-about-q4"><p class="ak">Will a new website bring me more calls?</p><p class="a">No honest builder can promise a number of calls. What I can do is build the parts that help. That means a clear offer, your service area, and honest price ranges. It also means a quote form that reaches you, and pages Google can read. Full Local Authority adds service pages, city pages and a QR review card.</p></div>
+            <div class="ans" id="ns-about-a4" role="region" aria-labelledby="ns-about-q4"><p class="ak">Do you work with clients outside San Diego?</p><p class="a">Yes. I work remotely with small businesses across the US and in other countries, in English, and also in Portuguese and Spanish. Everything happens by email, a video or phone call, and shared files. You get the same fixed quote and the same one business day reply.</p></div>
             <div class="foot"><p class="note">Anything not covered here, put it in the form below and I will answer it straight.</p><a class="cta" href="#contact">Get a fixed quote<span class="arr" aria-hidden="true"></span></a></div>
           </div>
         </div>
@@ -93,7 +93,7 @@
       <div><dt>Based in</dt><dd>El Cajon, California</dd></div>
       <div><dt>Languages</dt><dd>English, Portuguese, Spanish</dd></div>
       <div><dt>Studying</dt><dd>Applied AI at Grossmont College</dd></div>
-      <div><dt>Works with</dt><dd>San Diego businesses and remote US clients</dd></div>
+      <div><dt>Works with</dt><dd>Small businesses in San Diego and clients anywhere, remote</dd></div>
       <div><dt>Reply time</dt><dd>Within one business day</dd></div>
     </dl>
     <p class="stack"><span>What I build with</span>Vector logos, Astro, Local SEO, JSON-LD, Python, TypeScript, Automation</p>
@@ -125,15 +125,15 @@
   --stage: #090807;
   --vermilion: #FF4D1A;
   --bone: #F7F3EB;
-  --mist: #D9D1C5;
-  --muted: #B7AFA3;
+  --mist: var(--ink-2);
+  --muted: var(--ink-2);
 }
 
 .ns-about * { box-sizing: border-box; }
 
-.ns-about, .ns-about { margin: 0; background: var(--stage); color: var(--bone); }
+.ns-about, .ns-about { margin: 0; background: var(--stage); color: var(--ink-1); }
 
-.ns-about { font-family: "Satoshi", system-ui, sans-serif; }
+.ns-about { font-family: "Satoshi"; }
 
 .ns-about img { display: block; max-width: none; }
 
@@ -169,12 +169,12 @@
   z-index: 5;
   position: absolute;
   left: 140px; top: 170px; width: 1120px;
-  color: var(--bone);
+  color: var(--ink-1);
 }
 
  .ns-about .label {
   margin: 0;
-  font-family: "Geist Mono", monospace;
+  font-family: "Geist Mono";
   font-size: 24px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -183,7 +183,7 @@
 
 .ns-about .about h2 {
   margin: 22px 0 0;
-  font-family: "Clash Display", sans-serif;
+  font-family: "Clash Display";
   font-weight: 700;
   font-size: 72px;
   line-height: 1.02;
@@ -197,7 +197,7 @@
   margin: 0 0 12px;
   font-size: 30px;
   line-height: 1.42;
-  color: #E7E0D4;
+  color: var(--ink-1);
   max-width: 980px;
 }
 
@@ -216,21 +216,21 @@
 }
 
 .ns-about .facts dt {
-  font-family: "Geist Mono", monospace;
+  font-family: "Geist Mono";
   font-size: 20px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.ns-about .facts dd { margin: 0; font-size: 28px; color: var(--bone); }
+.ns-about .facts dd { margin: 0; font-size: 28px; color: var(--ink-1); }
 
  .ns-about .stack {
   margin: 22px 0 0;
-  font-family: "Geist Mono", monospace;
+  font-family: "Geist Mono";
   font-size: 20px;
   letter-spacing: 0.08em;
-  color: #CFC6B8;
+  color: var(--ink-2);
 }
 
 .ns-about .stack span { color: var(--muted); letter-spacing: 0.16em; text-transform: uppercase; margin-right: 14px; }
@@ -242,25 +242,25 @@
   left: 140px;
   top: 1232px;
   width: 1120px;
-  color: var(--bone);
+  color: var(--ink-1);
 }
 
 .ns-about .reader[hidden] { display: none; }
 
 .ns-about .reader-k {
   margin: 0 0 8px;
-  font-family: "Clash Display", sans-serif;
+  font-family: "Clash Display";
   font-weight: 700;
   font-size: 28px;
   line-height: 1.15;
-  color: #FFF8ED;
+  color: var(--ink-1);
 }
 
 .ns-about .reader-a {
   margin: 0;
   font-size: 25px;
   line-height: 1.34;
-  color: #E7E0D4;
+  color: var(--ink-1);
 }
 
 .ns-about .faq-head {
@@ -274,11 +274,11 @@
 
 .ns-about .faq-head h2 {
   margin: 6px 0 0;
-  font-family: "Clash Display", sans-serif;
+  font-family: "Clash Display";
   font-weight: 700;
   font-size: 34px;
   letter-spacing: -0.02em;
-  color: var(--bone);
+  color: var(--ink-1);
 }
 
 
@@ -338,11 +338,11 @@
   position: absolute;
   z-index: 4;
   pointer-events: none;
-  font-family: "Geist Mono", monospace;
+  font-family: "Geist Mono";
   font-size: 22px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(231, 222, 208, .62);
+  color: var(--ink-3);
   text-shadow: 0 -1px 0 rgba(0,0,0,.8), 0 1px 0 rgba(255,236,214,.22);
   white-space: nowrap;
 }
@@ -353,7 +353,7 @@
 .ns-about .panel {
   position: absolute;
   z-index: 7;
-  color: var(--bone);
+  color: var(--ink-1);
 }
 
 .ns-about .panel[hidden] { display: none; }
@@ -375,16 +375,16 @@
   display: block;
   width: 100%;
   text-align: left;
-  font-family: "Satoshi", sans-serif;
+  font-family: "Satoshi";
   font-weight: 600;
   font-size: 26px;
   line-height: 1.22;
-  color: rgba(247,243,235,.86);
+  color: var(--ink-2);
   padding: 4px 0;
   text-shadow: 0 1px 0 rgba(0,0,0,.55);
 }
 
-.ns-about .q[aria-expanded="true"] { color: #FFF8ED; }
+.ns-about .q[aria-expanded="true"] { color: var(--ink-1); }
 
 .ns-about .q:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 3px; }
 
@@ -392,7 +392,7 @@
   margin: 2px 0 4px;
   font-size: 20px;
   line-height: 1.35;
-  color: #F3EBDD;
+  color: var(--ink-1);
   text-shadow: 0 1px 1px rgba(0,0,0,.65), 0 0 10px rgba(255,230,200,.12);
 }
 
@@ -533,7 +533,7 @@
   z-index: 7;
   left: 70px; top: 1004px;
   width: 1144px; height: 506px;
-  color: var(--bone);
+  color: var(--ink-1);
   opacity: 0;
   visibility: hidden;
   transform: translate3d(70px, 0, 0);
@@ -648,7 +648,7 @@
 
 .ns-about .gpanel .pk {
   margin: 0 0 14px;
-  font-family: "Geist Mono", monospace;
+  font-family: "Geist Mono";
   font-size: 19px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -660,7 +660,7 @@
   font-size: 26px;
   line-height: 1.2;
   padding: 9px 0 9px 26px;
-  color: rgba(247,243,235,.70);
+  color: var(--ink-2);
   border-top: 1px solid rgba(255,236,214,.07);
   transition: color 200ms ease;
   text-shadow: none;
@@ -680,9 +680,9 @@
   transition: background 200ms ease, box-shadow 200ms ease;
 }
 
-.ns-about .gpanel .q:hover { color: #FFF8ED; }
+.ns-about .gpanel .q:hover { color: var(--ink-1); }
 
-.ns-about .gpanel .q[aria-expanded="true"] { color: #FFF8ED; }
+.ns-about .gpanel .q[aria-expanded="true"] { color: var(--ink-1); }
 
 .ns-about .gpanel .q[aria-expanded="true"]::before {
   background: radial-gradient(circle at 35% 30%, #FF8A5C, #FF4D1A 60%, #B8320C 100%);
@@ -699,12 +699,12 @@
 
 .ns-about .gpanel .ak {
   margin: 0 0 12px;
-  font-family: "Clash Display", sans-serif;
+  font-family: "Clash Display";
   font-weight: 700;
   font-size: 31px;
   line-height: 1.14;
   letter-spacing: -0.015em;
-  color: #FFF8ED;
+  color: var(--ink-1);
 }
 
 .ns-about .gpanel .a {
@@ -712,7 +712,7 @@
   margin: 0;
   font-size: 25px;
   line-height: 1.4;
-  color: #E7E0D4;
+  color: var(--ink-1);
   text-shadow: none;
 }
 
@@ -742,11 +742,11 @@
   padding: 15px 26px 16px;
   border-radius: 5px;
   text-decoration: none;
-  font-family: "Satoshi", sans-serif;
+  font-family: "Satoshi";
   font-weight: 700;
   font-size: 23px;
   letter-spacing: 0.01em;
-  color: #FFF6EC;
+  color: var(--ink-1);
   background:
     linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 45%),
     linear-gradient(180deg, #FF5A28 0%, #F2440F 55%, #C9340A 100%);
@@ -1015,7 +1015,7 @@
     ctx.fillRect(0, 0, W, H);
     ctx.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, W, H);
     ctx.save();
-    ctx.font = "500 " + Math.max(10, 22 * s) + "px 'IBM Plex Mono', monospace";
+    ctx.font = "500 " + Math.max(10, 22 * s) + "px 'Geist Mono'";
     ctx.fillStyle = "rgba(231,222,208,.72)";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";

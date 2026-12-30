@@ -48,7 +48,7 @@ All prices on the live site read from a single source of truth in `src/data/site
 | Static site generator | Astro 4 |
 | Styling | Tailwind CSS 3 plus scoped section stylesheets |
 | Typed data and scripts | TypeScript 5 (`src/data/site.ts` as single source of truth) |
-| Fonts | Self-hosted WOFF2 (Clash Display, Satoshi, Geist Mono; Fraunces and Inter for brand specimens; licenses in `public/fonts/LICENSES/`) |
+| Fonts | Self-hosted WOFF2 (Clash Display, Satoshi, Geist Mono; licenses in `public/fonts/LICENSES/`) |
 | Media | Local WebP plates and sprites with lazy loading below the fold |
 | Contact form | Web3Forms POST with hidden brief fields and honeypot |
 | Hosting | Cloudflare Pages (`https://niftystudio.pages.dev/`) |

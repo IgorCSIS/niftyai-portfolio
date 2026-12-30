@@ -2,9 +2,10 @@
 import Layout from "@layouts/Layout.astro";
 import { websitesPage, packages } from "../data/site";
 import { homeHash, withBase } from "../lib/paths";
+import pageJsonLd from "../data/jsonld-websites.json";
 ---
 
-<Layout title={websitesPage.title} description={websitesPage.description}>
+<Layout extraJsonLd={pageJsonLd} title={websitesPage.title} description={websitesPage.description}>
   <section class="relative overflow-hidden pb-16 pt-[calc(var(--header-h)+3.5rem)] lg:pb-24">
     <div class="grid-field" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-3xl px-5 sm:px-6">

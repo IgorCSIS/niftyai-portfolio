@@ -1,0 +1,36 @@
+# Nifty Studio
+
+> Nifty Studio is the brand and web design studio of Igor Lima, a solo designer and developer based in El Cajon, San Diego County, California. He designs brand identity, vector logos and interactive websites for small businesses, sets up local SEO and AI search, and builds workflow automation. He works with businesses in San Diego County in person or remotely, and with clients anywhere in the US and worldwide, remotely. He works in English, Portuguese and Spanish.
+
+## Key facts
+
+- Name: Igor Lima. Studio: Nifty Studio.
+- Location: El Cajon, California, USA.
+- Service area: El Cajon, La Mesa, Santee, Lakeside, Alpine, Spring Valley, San Diego County, the United States, and worldwide (remote).
+- Contact: niftystudiodesigns@gmail.com or the form at https://niftystudio.pages.dev/#contact
+- Reply time: within one business day.
+- Quotes: fixed, agreed before work starts.
+- Ownership: logo files, site code, repository and documentation transfer to the client at handover. Hosting can be $0/mo on GitHub Pages or Cloudflare Pages.
+- Portfolio projects are studio demos and live tools, not client case studies. Ridgeview Remodeling is a demo brand.
+
+## Services and prices (USD)
+
+- Brand + Vector Logo Kit: $350 to $500, 4 to 6 days.
+- Interactive Flagship Site: $400 to $550, 5 to 8 days.
+- Local SEO + AI Search Setup: $450 to $800, 4 to 7 days.
+- Workflow Automation: starts with a $500 audit, credited toward the first build. Custom builds $2,000 to $5,000.
+- Package, Brand + Flagship Site: $750 to $1,000, about 10 to 14 days.
+- Package, Full Local Authority: $1,200 to $1,800, about 2 to 3 weeks.
+- Care Plan (optional): $75 to $150 per month, month to month.
+
+## Pages
+
+- [Home](https://niftystudio.pages.dev/): work, services, prices, about, FAQ and contact.
+- [Branding](https://niftystudio.pages.dev/branding/): brand identity and vector logo design.
+- [Websites](https://niftystudio.pages.dev/websites/): interactive website design.
+- [Ridgeview Remodeling demo](https://ridgeview-demo.pages.dev/): a demo brand and website, not a client.
+
+## Profiles
+
+- GitHub: https://github.com/IgorCSIS
+- LinkedIn: https://www.linkedin.com/in/mrigorlima

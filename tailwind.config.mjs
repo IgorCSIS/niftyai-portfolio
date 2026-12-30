@@ -35,11 +35,17 @@ export default {
       },
 
       fontFamily: {
-        sans: ["Satoshi", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
-        display: ["Clash Display", "Satoshi", "system-ui", "sans-serif"],
-        mono: ["Geist Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        sans: ["Satoshi"],
+        display: ["Clash Display"],
+        mono: ["Geist Mono"],
       },
 
+      textColor: {
+        bone: { 200: "var(--ink-2)" },
+        mist: { 200: "var(--ink-2)", 300: "var(--ink-3)" },
+        signal: { 300: "var(--vermilion)", 400: "var(--vermilion)" },
+        red: { 300: "var(--vermilion)", 400: "var(--vermilion)" },
+      },
       borderRadius: {
         card: "1.15rem",
         panel: "1.6rem",
@@ -66,5 +72,10 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [({ addBase }) => {
+    addBase({
+      "input::-moz-placeholder, textarea::-moz-placeholder": { color: "var(--ink-4)" },
+      "input::placeholder, textarea::placeholder": { color: "var(--ink-4)" },
+    });
+  }],
 };

@@ -5,8 +5,8 @@
 <section class="work" id="work" aria-labelledby="ns-work-workTitle">
     <div class="head-m">
       <p class="label">Selected work</p>
-      <h2 class="title" id="ns-work-workTitle">Live work you can open and judge.</h2>
-      <p class="intro">Sharp previews of the real projects, not a wall of text. The contractor pieces follow one East County job from the first enquiry through the books.</p>
+      <p class="title ns-heading-copy" id="ns-work-workTitle">Live work you can open and judge.</p>
+      <p class="intro">Real projects you can open on your phone. The contractor pieces follow one job from the first inquiry to the books.</p>
     </div>
 
     <div class="scene-wrap" id="ns-work-sceneWrap">
@@ -24,7 +24,7 @@
       <div class="head-d" id="ns-work-headD">
         <p class="label">Selected work</p>
         <h2 class="title" id="ns-work-workTitleD">Live work you can open and judge.</h2>
-        <p class="intro">Sharp previews of the real projects, not a wall of text. The contractor pieces follow one East County job from the first enquiry through the books.</p>
+        <p class="intro">Real projects you can open on your phone. The contractor pieces follow one job from the first inquiry to the books.</p>
       </div>
       <div class="stack" id="ns-work-stack">
         <div class="pinfo" id="ns-work-pinfo"></div>
@@ -37,6 +37,7 @@
         <li><b>NiftyVid</b><span> / Video generation tooling and pipelines</span></li>
         <li><b>PolicyGuard</b><span> / Defensive log classifier compiled into a DFA</span></li>
       </ul>
+      <p class="ns-work-demo-note">Studio demos and live tools, not client case studies. Ridgeview Remodeling is a demo brand.</p>
     </div>
 
     <p class="sr-only" id="ns-work-live" aria-live="polite"></p>
@@ -53,9 +54,9 @@
     .ns-work {
       --stage: #090807;
       --vermilion: #FF4D1A;
-      --vermilion-soft: #FF7A52;
+      --vermilion-soft: #FF4D1A;
       --bone: #F7F3EB;
-      --mist: #BDB4A6;
+      --mist: var(--ink-2);
       --s: 0.5;
     }
 
@@ -65,8 +66,8 @@
 
     .ns-work {
       background: var(--stage);
-      color: var(--bone);
-      font-family: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink-1);
+      font-family: "Satoshi";
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
@@ -140,12 +141,12 @@
     .ns-work .dial-hint {
       position: absolute;
       transform: translate(-50%, 0);
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       white-space: nowrap;
-      color: rgba(214, 204, 190, 0.66);
+      color: var(--ink-3);
       pointer-events: none;
       text-shadow: 0 1px 0 rgba(0,0,0,0.8);
     }
@@ -155,7 +156,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.2em;
@@ -165,12 +166,12 @@
 
     .ns-work .label::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; opacity: 0.8; }
 
-    .ns-work h2.title {
-      font-family: "Clash Display", "Satoshi", sans-serif;
+    .ns-work :is(h2, .ns-heading-copy).title {
+      font-family: "Clash Display";
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.02em;
-      color: var(--bone);
+      color: var(--ink-1);
       text-wrap: balance;
     }
 
@@ -193,12 +194,12 @@
       display: flex;
       align-items: center;
       gap: 0.9rem;
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-weight: 500;
       font-size: 12px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(214, 204, 190, 0.78);
+      color: var(--ink-3);
     }
 
     .ns-work .pmeta .status { display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -209,14 +210,14 @@
 
     .ns-work .pname {
       margin-top: 10px;
-      font-family: "Clash Display", "Satoshi", sans-serif;
+      font-family: "Clash Display";
       font-weight: 700;
       line-height: 1.06;
       letter-spacing: -0.02em;
-      color: var(--bone);
+      color: var(--ink-1);
     }
 
-    .ns-work .ptag { margin-top: 10px; color: #D8D0C3; line-height: 1.5; }
+    .ns-work .ptag { margin-top: 10px; color: var(--ink-2); line-height: 1.5; }
 
     .ns-work .plinks { margin-top: 16px; display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
 
@@ -228,7 +229,7 @@
 
     .ns-work .plinks a.primary { color: var(--vermilion-soft); }
 
-    .ns-work .plinks a.secondary { color: rgba(247, 243, 235, 0.82); font-weight: 500; }
+    .ns-work .plinks a.secondary { color: var(--ink-2); font-weight: 500; }
 
     .ns-work .plinks a:focus-visible { outline: 2px solid var(--vermilion-soft); outline-offset: 4px; }
 
@@ -243,21 +244,21 @@
     }
 
     .ns-work .also .also-title {
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(189, 180, 166, 0.9);
+      color: var(--ink-3);
     }
 
     .ns-work .also ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 28px; }
 
-    .ns-work .also li { font-size: 14px; color: #CFC7BA; }
+    .ns-work .also li { font-size: 14px; color: var(--ink-2); }
 
-    .ns-work .also li b { font-weight: 600; color: var(--bone); }
+    .ns-work .also li b { font-weight: 600; color: var(--ink-1); }
 
-    .ns-work .also li span { color: rgba(189, 180, 166, 0.95); }
+    .ns-work .also li span { color: var(--ink-2); }
 
 
     .ns-work .film-grain {
@@ -303,6 +304,8 @@
 @media (max-width: 900px) {
   .ns-work #work, .ns-work section { min-height: 0 !important; padding-bottom: 2.5rem !important; }
 }
+
+.ns-work .ns-work-demo-note { margin: 16px 0 0; font-family: "Satoshi"; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); }
 
 </style>
 <script is:inline>

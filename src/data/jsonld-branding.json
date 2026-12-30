@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://niftystudio.pages.dev/branding/#webpage",
+      "url": "https://niftystudio.pages.dev/branding/",
+      "name": "Brand Identity and Vector Logo Design",
+      "isPartOf": {
+        "@id": "https://niftystudio.pages.dev/#website"
+      },
+      "about": {
+        "@id": "https://niftystudio.pages.dev/#business"
+      },
+      "inLanguage": "en-US",
+      "breadcrumb": {
+        "@id": "https://niftystudio.pages.dev/branding/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://niftystudio.pages.dev/branding/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Nifty Studio",
+          "item": "https://niftystudio.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Brand Identity and Vector Logo Design",
+          "item": "https://niftystudio.pages.dev/branding/"
+        }
+      ]
+    }
+  ]
+}

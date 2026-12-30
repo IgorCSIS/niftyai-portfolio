@@ -75,7 +75,7 @@ const homeHref = homeHash("hero");
       --vermilion-mid: #FF6A3D;
       --vermilion-hot: #FFB199;
       --bone: #F7F3EB;
-      --bone-muted: #D9D0C2;
+      --bone-muted: var(--ink-2);
       --specular-peak: #FFF8EE;
 
       
@@ -89,8 +89,8 @@ const homeHref = homeHash("hero");
       --pill-saturate: 140%;
 
       
-      --copy-muted: rgba(217, 208, 194, 0.70);
-      --link-muted: rgba(247, 243, 235, 0.76);
+      --copy-muted: var(--ink-2);
+      --link-muted: var(--ink-2);
       --glass-bevel-lit: rgba(255, 248, 238, 0.42);
       --glass-bevel-side: rgba(18, 15, 13, 0.94);
       --glass-bevel-bottom: rgba(10, 8, 7, 0.96);
@@ -104,7 +104,7 @@ const homeHref = homeHash("hero");
 
       
       --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-sans: "Satoshi";
 
       
       --perspective: 1400px;
@@ -123,8 +123,8 @@ const homeHref = homeHash("hero");
       width: 100%;
       min-height: 100%;
       background-color: var(--stage-deep);
-      color: var(--bone);
-      font-family: var(--font-sans);
+      color: var(--ink-1);
+      font-family: "Satoshi";
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
@@ -243,7 +243,7 @@ const homeHref = homeHash("hero");
       font-weight: 600;
       line-height: 1.0;
       letter-spacing: -0.032em;
-      color: var(--bone);
+      color: var(--ink-1);
       text-decoration: none;
       max-width: 16ch;
     }
@@ -287,12 +287,12 @@ const homeHref = homeHash("hero");
       justify-content: center;
       gap: 11px;
       cursor: pointer;
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: 15px;
       font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1;
-      color: var(--bone);
+      color: var(--ink-1);
       background:
         radial-gradient(ellipse 90% 130% at 22% 0%, rgba(255, 248, 238, 0.14) 0%, rgba(255, 248, 238, 0) 58%),
         radial-gradient(ellipse 84% 108% at 84% 100%, rgba(255, 77, 26, 0.28) 0%, rgba(255, 77, 26, 0) 70%),
@@ -389,7 +389,7 @@ const homeHref = homeHash("hero");
       background: none;
       border: 0;
       padding: 6px 2px;
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: 15px;
       font-weight: 500;
       letter-spacing: -0.01em;
@@ -403,7 +403,7 @@ const homeHref = homeHash("hero");
 
 
     .ns-nav-shell .quiet-link:hover, .ns-nav-shell .quiet-link:focus-visible {
-      color: var(--bone);
+      color: var(--ink-1);
       text-decoration: underline;
       text-decoration-color: rgba(247, 243, 235, 0.65);
     }
@@ -738,7 +738,7 @@ const homeHref = homeHash("hero");
       pointer-events: none;
       z-index: 2;
       opacity: 0.24;
-      color: var(--bone);
+      color: var(--ink-1);
     }
 
 
@@ -1067,7 +1067,7 @@ const homeHref = homeHash("hero");
       font-size: 22px;
       font-weight: 600;
       letter-spacing: -0.02em;
-      color: var(--bone);
+      color: var(--ink-1);
     }
 
 
@@ -1090,7 +1090,7 @@ const homeHref = homeHash("hero");
 
 
     .ns-nav-shell .dialog-close:hover {
-      color: var(--bone);
+      color: var(--ink-1);
       border-color: var(--pill-border-hover);
     }
 
@@ -1125,8 +1125,8 @@ const homeHref = homeHash("hero");
       border-radius: 12px;
       border: 1px solid var(--pill-border);
       background: var(--stage-deep);
-      color: var(--bone);
-      font-family: var(--font-sans);
+      color: var(--ink-1);
+      font-family: "Satoshi";
       font-size: 15px;
       padding: 12px 14px;
       outline: none;
@@ -1458,11 +1458,11 @@ const homeHref = homeHash("hero");
       --nav-blur-top: 6px;
       --nav-blur-scrolled: 22px;
       --nav-rim-vermilion: rgba(255, 106, 61, 0.88);
-      --nav-link-idle: rgba(217, 208, 194, 0.74);
-      --nav-link-active: #F7F3EB;
+      --nav-link-idle: var(--ink-2);
+      --nav-link-active: var(--ink-1);
       --nav-leak: rgba(255, 77, 26, 0.72);
       --sheet-bg: rgba(9, 8, 7, 0.88);
-      --section-title-ink: rgba(217, 208, 194, 0.56);
+      --section-title-ink: var(--ink-1);
       --light-vermilion-rgb: 255, 77, 26;
       --light-warm-rgb: 255, 184, 128;
       --hero-exit: #050404;
@@ -1492,7 +1492,7 @@ const homeHref = homeHash("hero");
       padding: 10px 16px;
       border-radius: 999px;
       background: var(--chassis-1);
-      color: var(--bone);
+      color: var(--ink-1);
       border: 1px solid var(--vermilion);
       font-size: 13px;
       font-weight: 600;
@@ -1593,11 +1593,11 @@ const homeHref = homeHash("hero");
 
 
     .ns-nav-shell .nav-wordmark {
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: 16px;
       font-weight: 600;
       letter-spacing: -0.025em;
-      color: var(--bone);
+      color: var(--ink-1);
       text-decoration: none;
       white-space: nowrap;
       padding: 6px 2px;
@@ -1624,7 +1624,7 @@ const homeHref = homeHash("hero");
       display: inline-flex;
       align-items: center;
       padding: 10px 4px;
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: 14px;
       font-weight: 500;
       letter-spacing: -0.01em;
@@ -1727,7 +1727,7 @@ const homeHref = homeHash("hero");
       border-radius: 12px;
       border: 1px solid rgba(247, 243, 235, 0.12);
       background: rgba(23, 21, 18, 0.56);
-      color: var(--bone);
+      color: var(--ink-1);
       cursor: pointer;
       align-items: center;
       justify-content: center;
@@ -1817,7 +1817,7 @@ const homeHref = homeHash("hero");
       border-radius: 12px;
       border: 1px solid var(--pill-border);
       background: rgba(23, 21, 18, 0.72);
-      color: var(--bone);
+      color: var(--ink-1);
       font-size: 22px;
       line-height: 1;
       cursor: pointer;
@@ -1850,7 +1850,7 @@ const homeHref = homeHash("hero");
       font-weight: 600;
       letter-spacing: -0.03em;
       line-height: 1.18;
-      color: rgba(247, 243, 235, 0.74);
+      color: var(--ink-2);
       text-decoration: none;
       padding: 6px 0;
       opacity: 0;
@@ -1880,7 +1880,7 @@ const homeHref = homeHash("hero");
 
 
     .ns-nav-shell .menu-sheet-link:hover, .ns-nav-shell .menu-sheet-link:focus-visible, .ns-nav-shell .menu-sheet-link[aria-current="true"] {
-      color: var(--bone);
+      color: var(--ink-1);
     }
 
 
@@ -1986,7 +1986,7 @@ const homeHref = homeHash("hero");
       width: 100%;
       max-width: 1120px;
       padding-left: 22px;
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.18em;
@@ -2307,8 +2307,8 @@ const homeHref = homeHash("hero");
 
 .ns-nav-shell { min-height: 0 !important; height: 0 !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; background: transparent !important; }
 .ns-nav-shell .signal-cta { text-decoration: none; color: var(--ink-1); }
-.ns-nav-shell .nav-wordmark { font-family: var(--font-display); font-weight: 600; color: var(--ink-1); }
-.ns-nav-shell .nav-link { font-family: var(--font-body); color: var(--ink-2); }
+.ns-nav-shell .nav-wordmark { font-family: "Clash Display"; font-weight: 600; color: var(--ink-1); }
+.ns-nav-shell .nav-link { font-family: "Satoshi"; color: var(--ink-2); }
 .ns-nav-shell .nav-link:hover { color: var(--ink-1); }
 
 </style>

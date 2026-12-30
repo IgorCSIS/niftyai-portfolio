@@ -155,10 +155,10 @@
       --vermilion-mid: #FF6A3D;
       --vermilion-hot: #FFB199;
       --bone: #F7F3EB;
-      --caption-title: #F2EEE9;
-      --caption-detail: #A8A29B;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-comic: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Relief", "Marker Felt", cursive;
+      --caption-title: var(--ink-1);
+      --caption-detail: var(--ink-3);
+      --font-sans: "Satoshi";
+      --font-comic: "Geist Mono";
       --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
       --rv-navy: #0B1F33;
       --rv-ember: #C2410C;
@@ -179,8 +179,8 @@
       width: 100%;
       min-height: 100%;
       background-color: var(--stage-deep);
-      color: var(--bone);
-      font-family: var(--font-sans);
+      color: var(--ink-1);
+      font-family: "Satoshi";
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
@@ -229,7 +229,7 @@
     .ns-ba .section-heading {
       position: absolute;
       z-index: 12;
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: clamp(32px, 3.4vw, 50px);
       font-weight: 400;
       letter-spacing: -0.022em;
@@ -447,7 +447,7 @@
     .ns-ba .logo-slot svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 
-    .ns-ba .logo-after { color: var(--rv-navy); }
+    .ns-ba .logo-after { color: #090807; }
 
     .ns-ba .logo-after svg {
       
@@ -479,7 +479,7 @@
       align-items: center;
       justify-content: center;
       gap: 0;
-      color: #1d1d1f;
+      color: #090807;
       filter: drop-shadow(calc(7 * var(--s) * 1px) calc(8 * var(--s) * 1px) 0 rgba(40, 40, 44, 0.26));
     }
 
@@ -493,7 +493,7 @@
     .ns-ba .amateur-words {
       display: contents;
       line-height: 1;
-      font-family: var(--font-comic);
+      font-family: "Satoshi";
     }
 
     .ns-ba .amateur > .amateur-house, .ns-ba .amateur .w1, .ns-ba .amateur .w2 {
@@ -527,16 +527,16 @@
     .ns-ba .amateur-words .w1 {
       font-size: var(--w1, 64px);
       font-weight: 700;
-      color: #1f3fbf;
+      color: #FF4D1A;
       letter-spacing: 0.01em;
     }
 
     .ns-ba .amateur-words .w2 {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: "Satoshi";
       font-size: var(--w2, 34px);
       font-weight: 400;
       font-style: italic;
-      color: #d8232a;
+      color: #090807;
       letter-spacing: 0.04em;
       text-decoration: underline;
       text-decoration-thickness: calc(3 * var(--s) * 1px);
@@ -889,11 +889,11 @@
 
   
 .ns-ba { background: #090807; }
-.ns-ba .ns-ba-kicker { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vermilion); margin: 0 0 0.5rem; text-align: center; }
+.ns-ba .ns-ba-kicker { font-family: "Geist Mono"; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vermilion); margin: 0 0 0.5rem; text-align: center; }
 .ns-ba .ns-ba-sales-links { position: relative; z-index: 6; max-width: 680px; margin: 1.25rem auto 0; padding: 0 1.25rem 2.75rem; text-align: center; }
-.ns-ba .ns-ba-note { font-family: var(--font-body); font-size: 0.94rem; line-height: 1.55; color: var(--ink-2); margin: 0 0 0.95rem; }
+.ns-ba .ns-ba-note { font-family: "Satoshi"; font-size: 0.94rem; line-height: 1.55; color: var(--ink-2); margin: 0 0 0.95rem; }
 .ns-ba .ns-ba-cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; align-items: center; }
-.ns-ba .ns-ba-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.55rem 1.15rem; border-radius: 999px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; color: var(--ink-1); text-decoration: none; border: 1px solid rgba(247,243,235,0.22); background: rgba(247,243,235,0.03); transition: border-color 180ms ease, background 180ms ease; }
+.ns-ba .ns-ba-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.55rem 1.15rem; border-radius: 999px; font-family: "Satoshi"; font-size: 0.9rem; font-weight: 500; color: var(--ink-1); text-decoration: none; border: 1px solid rgba(247,243,235,0.22); background: rgba(247,243,235,0.03); transition: border-color 180ms ease, background 180ms ease; }
 .ns-ba .ns-ba-link:hover { border-color: var(--vermilion); background: rgba(255,77,26,0.12); }
 .ns-ba .ns-ba-link--primary { border-color: rgba(255,77,26,0.58); background: rgba(255,77,26,0.14); }
 

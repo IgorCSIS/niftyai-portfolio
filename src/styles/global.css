@@ -21,8 +21,8 @@
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 2rem);
     background-color: theme("colors.ink.900");
-    color: theme("colors.bone.50");
-    font-family: theme("fontFamily.sans");
+    color: var(--ink-1);
+    font-family: "Satoshi";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -40,7 +40,7 @@
 
   ::selection {
     background-color: theme("colors.signal.500");
-    color: theme("colors.ink.950");
+    color: #090807;
   }
 
   :focus-visible {
@@ -54,7 +54,7 @@
   }
 
   h1, h2, h3, h4 {
-    font-family: theme("fontFamily.display");
+    font-family: "Clash Display";
     text-wrap: balance;
   }
 
@@ -119,19 +119,19 @@
   .t-lead {
     font-size: clamp(1.05rem, 1.35vw, 1.22rem);
     line-height: 1.62;
-    color: theme("colors.mist.200");
+    color: var(--ink-2);
   }
 
   .label {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    font-family: theme("fontFamily.mono");
+    font-family: "Geist Mono";
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: theme("colors.signal.400");
+    color: #FF4D1A;
   }
 
   .label::before {
@@ -228,7 +228,7 @@
 
   .btn-primary {
     background-color: theme("colors.signal.500");
-    color: theme("colors.ink.950");
+    color: #090807;
     box-shadow: 0 12px 32px -16px rgba(255, 77, 26, 0.85);
   }
 
@@ -251,13 +251,13 @@
   .btn-ghost {
     border: 1px solid theme("colors.ink.600");
     background-color: rgba(23, 21, 18, 0.55);
-    color: theme("colors.bone.50");
+    color: var(--ink-1);
   }
 
   @media (hover: hover) {
     .btn-ghost:hover {
       border-color: theme("colors.signal.500");
-      color: theme("colors.signal.300");
+      color: #FF4D1A;
       transform: translateY(-2px);
     }
   }
@@ -268,7 +268,7 @@
 
   .link-underline {
     position: relative;
-    color: theme("colors.signal.300");
+    color: #FF4D1A;
     transition: color 0.3s var(--ease-soft);
   }
 
@@ -293,7 +293,7 @@
   .nav-link {
     position: relative;
     padding: 0.35rem 0;
-    color: theme("colors.mist.200");
+    color: var(--ink-2);
     transition: color 0.3s var(--ease-soft);
   }
 
@@ -312,7 +312,7 @@
 
   .nav-link:hover,
   .nav-link[aria-current="true"] {
-    color: theme("colors.bone.50");
+    color: var(--ink-1);
   }
 
   .nav-link:hover::after,
@@ -373,7 +373,7 @@
     border: 1px solid theme("colors.ink.600");
     background-color: rgba(9, 8, 7, 0.62);
     padding: 0.85rem 1rem;
-    color: theme("colors.bone.50");
+    color: var(--ink-1);
     font-size: 0.975rem;
     min-height: 3rem;
     transition:
@@ -383,7 +383,7 @@
   }
 
   .field::placeholder {
-    color: theme("colors.mist.400");
+    color: var(--ink-3);
   }
 
   .field:hover {
@@ -404,12 +404,12 @@
   .field-label {
     display: block;
     margin-bottom: 0.45rem;
-    font-family: theme("fontFamily.mono");
+    font-family: "Geist Mono";
     font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: theme("colors.mist.300");
+    color: var(--ink-2);
   }
 
   select.field {
@@ -422,7 +422,7 @@
 
   select.field option {
     background-color: theme("colors.ink.800");
-    color: theme("colors.bone.50");
+    color: var(--ink-1);
   }
 
   .faq-item summary {

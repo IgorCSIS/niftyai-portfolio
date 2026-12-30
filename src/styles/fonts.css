@@ -7,9 +7,9 @@
   --ink-4: rgba(247, 243, 235, 0.46);
   --stage: #090807;
   --vermilion: #FF4D1A;
-  --font-display: "Clash Display", system-ui, -apple-system, sans-serif;
-  --font-body: "Satoshi", system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Clash Display";
+  --font-body: "Satoshi";
+  --font-mono: "Geist Mono";
 }
 
 @font-face {
@@ -62,20 +62,6 @@
   font-display: swap;
 }
 /* Brand system specimen fonts (Ridgeview & HyperReceipt only) */
-@font-face {
-  font-family: "Fraunces";
-  src: url("/fonts/fraunces-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
 
 /* Smooth focus rings & consistent section rhythm */
 html {

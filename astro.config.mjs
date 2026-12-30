@@ -47,6 +47,7 @@ export default defineConfig({
       priority: 0.7,
       serialize(item) {
         if (!item.url.endsWith("/")) item.url += "/";
+            item.lastmod = new Date().toISOString();
         if (item.url === homeUrl) {
           item.priority = 1;
         }

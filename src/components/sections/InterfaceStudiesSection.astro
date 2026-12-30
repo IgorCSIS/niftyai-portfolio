@@ -88,7 +88,7 @@
     <!-- Mobile (< 768px): Horizontal 4:5 scroll-snap carousel, one plinth per slide -->
     <div class="mobile-gallery" aria-label="Interface Studies carousel">
       <header class="mobile-heading">
-        <h2 id="ns-gal-mobileStudiesHeading">Interface Studies</h2>
+        <p id="ns-gal-mobileStudiesHeading" class="ns-heading-copy">Interface Studies</p>
         <p class="section-subline" id="ns-gal-mobileStudiesSubline">Interfaces you can feel.</p>
       </header>
 
@@ -130,7 +130,7 @@
         </article>
       </div>
 
-      <div class="carousel-dots" role="tablist" aria-label="Choose study slide">
+      <div class="carousel-dots" role="group" aria-label="Choose study slide">
         <button type="button" class="carousel-dot" data-target="0" aria-label="Show Now Playing" aria-current="true"></button>
         <button type="button" class="carousel-dot" data-target="1" aria-label="Show Crystal Rating" aria-current="false"></button>
         <button type="button" class="carousel-dot" data-target="2" aria-label="Show Currency Swap" aria-current="false"></button>
@@ -154,10 +154,10 @@
       --vermilion-mid: #FF6A3D;
       --vermilion-hot: #FFB199;
       --bone: #F7F3EB;
-      --bone-muted: #D9D0C2;
-      --caption-title: #F2EEE9;
-      --caption-detail: #A8A29B;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bone-muted: var(--ink-2);
+      --caption-title: var(--ink-1);
+      --caption-detail: var(--ink-3);
+      --font-sans: "Satoshi";
       --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
 
       
@@ -179,8 +179,8 @@
       width: 100%;
       min-height: 100%;
       background-color: var(--stage-deep);
-      color: var(--bone);
-      font-family: var(--font-sans);
+      color: var(--ink-1);
+      font-family: "Satoshi";
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
@@ -229,7 +229,7 @@
     .ns-gal .section-heading {
       position: absolute;
       z-index: 12;
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: clamp(32px, 3.4vw, 50px);
       font-weight: 400;
       letter-spacing: -0.022em;
@@ -518,7 +518,7 @@
 
 
       .ns-gal .mobile-heading {
-        font-family: var(--font-sans);
+        font-family: "Satoshi";
         font-size: 34px;
         font-weight: 400;
         letter-spacing: -0.022em;
@@ -716,7 +716,7 @@
 
 
     
-    .ns-gal .section-heading h2, .ns-gal .mobile-heading h2 {
+    .ns-gal .section-heading h2, .ns-gal .mobile-heading h2, .ns-gal .mobile-heading .ns-heading-copy {
       font: inherit;
       letter-spacing: inherit;
       color: inherit;
@@ -725,12 +725,12 @@
 
 
     .ns-gal .section-subline {
-      font-family: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: "Satoshi";
       font-size: clamp(16px, 1.02vw, 17px);
       font-weight: 400;
       line-height: 1.55;
       letter-spacing: 0;
-      color: #BDB4A6;
+      color: var(--ink-2);
       margin-top: clamp(10px, 0.9vw, 14px);
       max-width: 64ch;
       text-wrap: pretty;
@@ -762,7 +762,7 @@
       position: absolute;
       left: clamp(24px, 5vw, 52px);
       top: 0;
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: clamp(32px, 4.8vw, 46px);
       font-weight: 400;
       letter-spacing: -0.022em;
@@ -893,8 +893,9 @@
 .ns-gal { background: #090807; }
 
 .ns-gal .ns-gal-cta { position: relative; z-index: 6; text-align: center; padding: 0.75rem 1rem 2.5rem; }
-.ns-gal .ns-gal-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.15rem; border-radius: 999px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; color: var(--ink-1); text-decoration: none; border: 1px solid rgba(247,243,235,0.22); transition: border-color 180ms ease; }
+.ns-gal .ns-gal-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.15rem; border-radius: 999px; font-family: "Satoshi"; font-size: 0.9rem; font-weight: 500; color: var(--ink-1); text-decoration: none; border: 1px solid rgba(247,243,235,0.22); transition: border-color 180ms ease; }
 .ns-gal .ns-gal-link:hover { border-color: var(--vermilion); }
+
 
 </style>
 <script is:inline>
@@ -1187,7 +1188,7 @@ function createGalleryWidget(root, VW, VH, crop) {
 
         // Scale controls proportionally with plate width relative to 1440px reference
         const ctrlScale = tablet ? dispW / 1440 : Math.max(0.76, Math.min(1.18, dispW / 1440));
-        const subSpace = heading.offsetHeight - heading.querySelector("h2").offsetHeight;
+        const subSpace = heading.offsetHeight - heading.querySelector("h2, .ns-heading-copy").offsetHeight;
         const headingGap = tablet
           ? Math.min(44, Math.max(30, Math.round(dispH * 0.075)))
           : Math.max(24, 64 - subSpace);
@@ -1398,7 +1399,7 @@ function createGalleryWidget(root, VW, VH, crop) {
           const base = mobileHeading.getBoundingClientRect();
           const currentMargin = parseFloat(mobileHeading.dataset.shift || '0');
           const naturalBottom = base.bottom - currentMargin;
-          const mobileSubSpace = mobileHeading.offsetHeight - mobileHeading.querySelector("h2").offsetHeight;
+          const mobileSubSpace = mobileHeading.offsetHeight - mobileHeading.querySelector("h2, .ns-heading-copy").offsetHeight;
           const shift = highest - Math.max(24, 64 - mobileSubSpace) - naturalBottom;
           mobileHeading.dataset.shift = String(shift);
           mobileHeading.style.transform = 'translateY(' + shift + 'px)';
@@ -1958,20 +1959,20 @@ function createGalleryWidget(root, VW, VH, crop) {
     ctx.textAlign = 'left';
 
     // Track index micro-label
-    ctx.font = `600 ${Math.round(h * 0.042)}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif`;
+    ctx.font = `600 ${Math.round(h * 0.042)}px "Satoshi"`;
     ctx.fillStyle = 'rgba(238, 224, 250, 0.60)';
     ctx.fillText(`0${track.id + 1} / 0${TRACKS.length}`, leftPt.x, leftPt.y);
 
     // Subtle right-aligned "STUDIO MASTER" / BPM spec micro-badge
     ctx.textAlign = 'right';
-    ctx.font = `580 ${Math.round(h * 0.036)}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif`;
+    ctx.font = `580 ${Math.round(h * 0.036)}px "Satoshi"`;
     ctx.fillStyle = 'rgba(228, 210, 246, 0.46)';
     ctx.fillText(`${track.bpm} BPM  ·  24-BIT`, rightPt.x, leftPt.y);
 
     // Razor-sharp Track Title
     ctx.textAlign = 'left';
     const titlePt = cardToHudPx(LAYOUT.scrubber.x0, 0.174, w, h);
-    ctx.font = `700 ${Math.round(h * 0.118)}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif`;
+    ctx.font = `700 ${Math.round(h * 0.118)}px "Satoshi"`;
     ctx.shadowColor = 'rgba(10, 3, 18, 0.44)';
     ctx.shadowBlur = Math.round(h * 0.010);
     ctx.shadowOffsetY = Math.round(h * 0.004);
@@ -1983,7 +1984,7 @@ function createGalleryWidget(root, VW, VH, crop) {
     ctx.shadowColor = 'rgba(10, 3, 18, 0.30)';
     ctx.shadowBlur = Math.round(h * 0.007);
     ctx.shadowOffsetY = Math.round(h * 0.002);
-    ctx.font = `520 ${Math.round(h * 0.064)}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif`;
+    ctx.font = `520 ${Math.round(h * 0.064)}px "Satoshi"`;
     ctx.fillStyle = 'rgba(228, 214, 246, 0.90)';
     ctx.fillText(`${track.artist}  ·  ${track.album}`, artistPt.x, artistPt.y);
 
@@ -1991,7 +1992,7 @@ function createGalleryWidget(root, VW, VH, crop) {
     ctx.shadowColor = 'rgba(10, 3, 18, 0.28)';
     ctx.shadowBlur = Math.round(h * 0.005);
     ctx.shadowOffsetY = Math.round(h * 0.002);
-    ctx.font = `560 ${Math.round(h * 0.044)}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif`;
+    ctx.font = `560 ${Math.round(h * 0.044)}px "Satoshi"`;
     ctx.fillStyle = 'rgba(230, 218, 246, 0.76)';
     const tsY = cardToHudPx(0, -0.114, w, h).y;
     ctx.textAlign = 'left';
@@ -3654,8 +3655,8 @@ out vec4 fragColor;
     var subText = state.countText;
     var rollT = easeOutCubic(state.rollProgress);
 
-    var mainFont = '600 572px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif';
-    var subFont = '400 216px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+    var mainFont = '600 572px "Satoshi"';
+    var subFont = '400 216px "Satoshi"';
 
     textCtx.textBaseline = 'alphabetic';
     textCtx.textAlign = 'left';
@@ -4529,11 +4530,11 @@ out vec4 fragColor;
     }
     fbCtx.fillStyle = '#ffffff';
     fbCtx.textBaseline = 'middle';
-    fbCtx.font = '600 ' + Math.round(pillH * 0.44) + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    fbCtx.font = '600 ' + Math.round(pillH * 0.32) + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    fbCtx.font = '600 ' + Math.round(pillH * 0.44) + 'px "Satoshi"';
+    fbCtx.font = '600 ' + Math.round(pillH * 0.32) + 'px "Satoshi"';
     fbCtx.fillText(state.ratingText, pillW * 0.30, 2);
     fbCtx.fillStyle = 'rgba(244,245,248,0.86)';
-    fbCtx.font = '400 ' + Math.round(pillH * 0.17) + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    fbCtx.font = '400 ' + Math.round(pillH * 0.17) + 'px "Satoshi"';
     
     fbCtx.restore();
     fbCtx.restore();
@@ -4932,7 +4933,7 @@ out vec4 fragColor;
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, w, h);
 
-    var fontFamily = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", "Segoe UI", Arial, sans-serif';
+    var fontFamily = '"Satoshi"';
     var weight = isTop ? "600" : "500";
     var baseCy = isTop ? h * 0.35 : h * 0.66;
 
@@ -5882,7 +5883,7 @@ out vec4 fragColor;
     ctx.roundRect(-160, -148 - rec, 320, 114, 14);
     ctx.fill();
     ctx.fillStyle = "#24282c";
-    ctx.font = "600 40px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.font = "600 40px Satoshi";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(d.topCode + "  " + d.topNum, 0, -96 - rec);

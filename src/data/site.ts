@@ -38,9 +38,9 @@ export const site = {
 } as const;
 
 export const meta = {
-  title: "Igor Lima | Branding and Websites in San Diego / East County",
+  title: "Brand and Web Design for Small Businesses | Nifty Studio",
   description:
-    "Custom branding, vector logos, and interactive websites for San Diego and East County. Local SEO, AI Search, and automation from Nifty Studio.",
+    "Igor Lima of Nifty Studio designs brands and interactive websites for small businesses in San Diego and worldwide. Fixed quotes, files you own.",
   keywords: [
     "branding San Diego",
     "logo design East County",
@@ -66,8 +66,8 @@ export const nav = [
 export const hero = {
   eyebrow: "Igor Lima / Nifty Studio / El Cajon, CA",
   headline: "Brand and websites for local businesses that want more calls.",
-  subcopy: "I build logos, brands and websites for contractors and local businesses in El Cajon and San Diego. You get a fixed quote, and you own everything I make.",
-  proof: "Based in El Cajon. Fixed quotes. Reply within one business day. English, Portuguese and Spanish.",
+  subcopy: "I design logos, brands and interactive websites for small businesses in San Diego and for clients anywhere. You get a fixed quote, and you own everything I make.",
+  proof: "Based in El Cajon. Clients in San Diego and worldwide. Fixed quotes. Reply within one business day.",
   headlinePre: "Brands and websites that",
   headlineAccent: "win the first three seconds.",
   sub: "Custom branding, vector logo craft, and interactive websites for San Diego and East County businesses that want to show up on Google and in AI Search. Python automation stays on the bench when the busywork is the real problem.",
@@ -97,14 +97,14 @@ export const trustStrip = [
 ] as const;
 
 export const lanes = {
-  label: "Two lanes",
+  label: "Services",
   title: "The public face of the business, and the work behind it.",
   intro:
-    "Most local owners come for a brand and a site that win the search. Some already have that and need the office work to stop eating the week. Both lanes are mine. You talk to the person building it.",
+    "Most owners come to me for a brand and a site that show up on Google and in AI search. Some already have that and need office work to stop eating the week. Either way, you talk to the person building it.",
   primary: {
-    kicker: "Primary lane",
+    kicker: "Brand, site and search",
     name: "Brand, site, and local search",
-    body: "A vector logo pack, a custom interactive Astro site, and the LocalBusiness markup Google and AI Search actually read. Built for contractors, clinics, shops, and professional firms across San Diego County.",
+    body: "A vector logo pack, a custom interactive site, and the details Google and AI search read. Built for contractors, clinics, shops and professional firms in San Diego County and anywhere else.",
     points: [
       "Vector-traced logo kit: SVG, PNG, favicon, social and Google Business Profile cover",
       "Custom interactive site on $0/mo hosting",
@@ -114,7 +114,7 @@ export const lanes = {
     cta: "See brand and site packages",
   },
   secondary: {
-    kicker: "Secondary lane",
+    kicker: "Automation",
     name: "Python and workflow automation",
     body: "I ran stores before I wrote software. Quotes, invoices, job reports, intake, the weekly spreadsheet nobody wants to touch. If a person on payroll is moving the same data between the same four places, that is the work I take off the table.",
     points: [
@@ -227,7 +227,7 @@ export const estimator = {
   label: "Quote estimator",
   title: "Tap what you need. See a range before you write.",
   intro:
-    "These are the same ranges as the packages below. Nothing is hidden behind a call. Pick the pieces, then send the estimate with the form already filled in.",
+    "These are the same ranges as my packages. Nothing is hidden behind a call. Pick what you need, then send the estimate with the form already filled in.",
   cards: [
     {
       id: "brand",
@@ -284,7 +284,7 @@ export const packages = {
       price: "$750 to $1,000",
       duration: "About 10 to 14 days",
       featured: true,
-      badge: "Most local owners start here",
+      badge: "A good place to start",
       body: "The full public face: a vector logo pack, a brand guide, and a custom interactive site that can take a lead the same day it goes live.",
       bullets: [
         "Vector-traced logo pack: SVG, PNG, favicon, social and Google Business Profile cover",
@@ -369,7 +369,7 @@ export const work = {
   label: "Selected work",
   title: "Live work you can open and judge.",
   intro:
-    "Sharp previews of the real projects, not a wall of text. The contractor pieces follow one East County job from the first enquiry through the books.",
+    "Real projects you can open on your phone. The contractor pieces follow one job from the first inquiry to the books.",
   note: "These are studio showcases and live tools, not client case studies. Ridgeview Remodeling is a demo brand. Instant Lead Response, Review Ask, and Job Cost Odd-One-Out are labeled demos on their own pages. Nothing here invents a testimonial or a revenue number.",
   projects: [
     {
@@ -497,7 +497,7 @@ export const about = {
     { k: "Based in", v: "El Cajon, California" },
     { k: "Languages", v: "English, Portuguese, Spanish" },
     { k: "Studying", v: "Applied AI at Grossmont College" },
-    { k: "Works with", v: "San Diego businesses and remote US clients" },
+    { k: "Works with", v: "Small businesses in San Diego and clients anywhere, remote" },
     { k: "Reply time", v: "Within one business day" },
   ],
   stack: [
@@ -517,7 +517,7 @@ export const faq = {
   items: [
   {
     "q": "What do you build for local businesses?",
-    "a": "Logos, brands and websites for contractors and local businesses in El Cajon, East County and San Diego. I also set up local search so people can find you on Google and in AI Search. If office work is the real problem, I build automation too."
+    "a": "Logos, brands and interactive websites for contractors and small businesses in El Cajon, East County and San Diego, and for clients anywhere who work with me remotely. I also set up local search so people can find you on Google and in AI search. If office work is the real problem, I build automation too."
   },
   {
     "q": "How much does a website or brand cost?",
@@ -532,8 +532,8 @@ export const faq = {
     "a": "Yes. Send me the link and I will tell you what works and what gets in the way of calls. If the site is fine, I will say so. If it needs work, I can rebuild it. I can also fix the parts that lose people, like a hidden phone number or a hard form."
   },
   {
-    "q": "Will a new website bring me more calls?",
-    "a": "No honest builder can promise a number of calls. What I can do is build the parts that help. That means a clear offer, your service area, and honest price ranges. It also means a quote form that reaches you, and pages Google can read. Full Local Authority adds service pages, city pages and a QR review card."
+    "q": "Do you work with clients outside San Diego?",
+    "a": "Yes. I work remotely with small businesses across the US and in other countries, in English, and also in Portuguese and Spanish. Everything happens by email, a video or phone call, and shared files. You get the same fixed quote and the same one business day reply."
   },
   {
     "q": "How long does a brand and site take?",
@@ -616,13 +616,13 @@ export const contact = {
 } as const;
 
 export const brandingPage = {
-  title: "Brand Identity and Vector Logos in San Diego | Igor Lima",
+  title: "Brand Identity and Vector Logo Design | Nifty Studio",
   description:
-    "Custom brand identity and vector logo tracing for San Diego and East County businesses. SVG packs, color and type guides, and files you own.",
+    "Vector logo kits and brand identity for small businesses in San Diego and remote. SVG, PNG, favicon, social covers and a color and font guide. $350 to $500.",
   eyebrow: "Brand identity",
   headline: "A logo that holds at favicon size and on a truck door.",
   answer:
-    "Igor Lima of Nifty Studio draws and vector-traces logos for San Diego and East County businesses. A Brand + Vector Logo Kit includes SVG, PNG, favicon, social and Google Business Profile covers, plus an extracted color and font guide. Most local owners pair it with a flagship site in the $750 to $1,000 range.",
+    "Igor Lima of Nifty Studio draws and vector-traces logos for small businesses in San Diego and for clients anywhere. A Brand + Vector Logo Kit ($350 to $500) includes SVG, PNG, favicon, social and Google Business Profile covers, plus an extracted color and font guide. Most owners pair it with a flagship site in the $750 to $1,000 range.",
   sections: [
     {
       title: "What you get",
@@ -640,13 +640,13 @@ export const brandingPage = {
 } as const;
 
 export const websitesPage = {
-  title: "Interactive Websites for San Diego Businesses | Igor Lima",
+  title: "Interactive Website Design for Small Business | Nifty Studio",
   description:
-    "Custom interactive websites for San Diego and East County businesses. Astro sites, lead forms, local SEO, and AI Search setup, hosted at $0/mo.",
+    "Custom interactive websites for small businesses, built in San Diego for clients anywhere. Lead forms, local SEO and AI Search setup, $0/mo hosting.",
   eyebrow: "Interactive websites",
   headline: "A site a local owner can send, and a search engine can read.",
   answer:
-    "Igor Lima of Nifty Studio builds custom interactive websites for San Diego and East County businesses. A Brand + Flagship Site runs $750 to $1,000 and includes a working lead form, $0/mo hosting, and an interactive Before/After or quote estimator. Full Local Authority runs $1,200 to $1,800 and adds service pages, city pages, and LocalBusiness schema for Google and AI Search.",
+    "Igor Lima of Nifty Studio builds custom interactive websites for small businesses in San Diego and for clients anywhere. A Brand + Flagship Site runs $750 to $1,000 and includes a working lead form, $0/mo hosting, and an interactive Before/After or quote estimator. Full Local Authority runs $1,200 to $1,800 and adds service pages, city pages, and LocalBusiness schema for Google and AI search.",
   sections: [
     {
       title: "What the site has to do",

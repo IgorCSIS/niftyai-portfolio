@@ -8,10 +8,12 @@
  */
 import "../styles/fonts.css";
 import "../styles/global.css";
+import "../styles/consistency.css";
 import Nav from "@components/Nav.astro";
 import Footer from "@components/Footer.astro";
-import { site, meta, faq, packages, automation } from "../data/site";
+import { site, meta, faq } from "../data/site";
 import { canonicalHref, withBase } from "../lib/paths";
+import homeJsonLd from "../data/jsonld-home.json";
 
 interface Props {
   title?: string;
@@ -19,6 +21,8 @@ interface Props {
   image?: string;
   includeFaq?: boolean;
   isHome?: boolean;
+  extraJsonLd?: unknown;
+  noindex?: boolean;
 }
 
 const {
@@ -27,188 +31,22 @@ const {
   image,
   includeFaq = false,
   isHome = false,
+  extraJsonLd,
+  noindex = false,
 } = Astro.props;
 
 const canonicalUrl = canonicalHref(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(image ?? withBase("images/og-image.png"), Astro.site).href;
 const homeUrl = canonicalHref(withBase(), Astro.site);
 
-const personSchema = {
-  "@type": "Person",
-  "@id": `${homeUrl}#person`,
-  name: site.name,
-  url: homeUrl,
-  image: ogImageUrl,
-  jobTitle: "Brand designer, web developer, and automation engineer",
-  email: site.email,
-  knowsLanguage: ["en", "pt", "es"],
-  knowsAbout: [
-    "Brand Identity",
-    "Vector Logo Design",
-    "Interactive Websites",
-    "Local SEO",
-    "AI Search Optimization",
-    "Python",
-    "Business Process Automation",
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: site.city,
-    addressRegion: site.region,
-    addressCountry: site.country,
-  },
-  sameAs: [site.linkedin, site.github],
-};
-
-const businessSchema = {
-  "@type": "ProfessionalService",
-  "@id": `${homeUrl}#business`,
-  name: `${site.studio} / ${site.name}`,
-  url: homeUrl,
-  image: ogImageUrl,
-  description: meta.description,
-  priceRange: "$$",
-  founder: { "@id": `${homeUrl}#person` },
-  email: site.email,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: site.city,
-    addressRegion: site.region,
-    addressCountry: site.country,
-  },
-  areaServed: [
-    { "@type": "Place", name: site.serviceArea },
-    { "@type": "Place", name: site.eastCounty },
-    { "@type": "AdministrativeArea", name: site.region },
-    { "@type": "Country", name: "United States" },
-  ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Nifty Studio services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Brand Identity",
-          description:
-            "Vector-traced logo packs, favicon, social and Google Business Profile covers, and an extracted color and font guide.",
-          url: canonicalHref(withBase("branding/"), Astro.site),
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: "350",
-          maxPrice: "500",
-          priceCurrency: "USD",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Interactive Websites",
-          description:
-            "Custom interactive Astro sites with lead forms, $0/mo hosting, and optional Before/After or quote estimators.",
-          url: canonicalHref(withBase("websites/"), Astro.site),
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: "400",
-          maxPrice: "550",
-          priceCurrency: "USD",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Local SEO and AI Search",
-          description:
-            "Service and city pages, LocalBusiness schema, listing sync checklist, and a printable QR review card.",
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: "450",
-          maxPrice: "800",
-          priceCurrency: "USD",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Workflow Automation",
-          description:
-            "Python and workflow automation starting with a $500 audit, then custom builds from $2,000 to $5,000.",
-        },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: "500",
-          maxPrice: "5000",
-          priceCurrency: "USD",
-        },
-      },
-    ],
-  },
-  makesOffer: [
-    {
-      "@type": "Offer",
-      name: packages.items[0].name,
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        minPrice: "750",
-        maxPrice: "1000",
-        priceCurrency: "USD",
-      },
-    },
-    {
-      "@type": "Offer",
-      name: packages.items[1].name,
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        minPrice: "1200",
-        maxPrice: "1800",
-        priceCurrency: "USD",
-      },
-    },
-    {
-      "@type": "Offer",
-      name: automation.steps[0].name,
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        price: "500",
-        priceCurrency: "USD",
-      },
-    },
-  ],
-  availableLanguage: [
-    { "@type": "Language", name: "English", alternateName: "en" },
-    { "@type": "Language", name: "Portuguese", alternateName: "pt" },
-    { "@type": "Language", name: "Spanish", alternateName: "es" },
-  ],
-};
-
-const graph: Record<string, unknown>[] = [personSchema, businessSchema];
-
-if (includeFaq) {
-  graph.push({
-    "@type": "FAQPage",
-    "@id": `${homeUrl}#faq`,
-    mainEntity: faq.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  });
-}
-
-const jsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": graph,
-});
+const seoGraph: any[] = (isHome ? homeJsonLd["@graph"] : ((extraJsonLd as any)?.["@graph"] ?? homeJsonLd["@graph"].filter((n: any) => ["WebSite", "Person", "ProfessionalService"].includes(n["@type"]))))
+  .filter((n: any) => n["@type"] !== "FAQPage" || includeFaq)
+  .map((n: any) => n["@type"] === "FAQPage"
+    ? { ...n, mainEntity: faq.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }
+    : n);
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": seoGraph }).replace(/</g, "\\u003c");
+const ogAlt = "Nifty Studio. Brand and websites for local businesses that want more calls. Igor Lima, El Cajon, CA.";
+const isPreviewBuild = Boolean(process.env.CF_PAGES) && Boolean(process.env.CF_PAGES_BRANCH) && process.env.CF_PAGES_BRANCH !== "main";
 ---
 
 <!doctype html>
@@ -221,18 +59,34 @@ const jsonLd = JSON.stringify({
     <meta name="keywords" content={meta.keywords} />
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#090807" />
-    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content={noindex || isPreviewBuild ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+    <script is:inline>
+      (function () {
+        if (location.hostname.endsWith(".niftystudio.pages.dev")) {
+          var m = document.querySelector('meta[name="robots"]');
+          if (m) m.setAttribute("content", "noindex, nofollow");
+        }
+      })();
+    </script>
+    <!-- Search Console verification: add a meta tag named google-site-verification when a token exists. -->
+    <!-- Bing verification: add a meta tag named msvalidate.01 when a token exists. -->
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
 
+    {isHome && <link rel="preload" as="image" type="image/webp" imagesrcset="/images/hero/plate-1344.webp 1344w, /images/hero/plate-2016.webp 2016w, /images/hero/plate-2688.webp 2688w" imagesizes="(max-width: 900px) 186vw, 100vw" fetchpriority="high" />}
     <link rel="preload" href={withBase("fonts/clash-display-600.woff2")} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={withBase("fonts/satoshi-400.woff2")} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.studio} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -240,6 +94,7 @@ const jsonLd = JSON.stringify({
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogAlt} />
 
     <script type="application/ld+json" set:html={jsonLd} />
   </head>

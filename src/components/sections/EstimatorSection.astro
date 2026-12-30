@@ -30,7 +30,7 @@ const sitePricesJson = JSON.stringify({
     <div class="head" id="ns-est-head">
       <p class="label">Quote estimator</p>
       <h2 id="ns-est-estHeading">Tap what you need. See a range before you write.</h2>
-      <p class="lead">These are the same ranges as the packages below. Nothing is hidden behind a call. Pick the pieces, then send the estimate with the form already filled in.</p>
+      <p class="lead">These are the same ranges as my packages. Nothing is hidden behind a call. Pick what you need, then send the estimate with the form already filled in.</p>
     </div>
 
     <img class="layer keyov" id="ns-est-keyov0" src="/images/sections/estimator/img-08.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
@@ -60,7 +60,7 @@ const sitePricesJson = JSON.stringify({
         <div class="sweep" id="ns-est-sweep" aria-hidden="true"></div>
         <div class="view" id="ns-est-viewEstimate">
           <p class="vk">Live estimate</p>
-          <p class="price etch is-empty" id="ns-est-priceOut" aria-hidden="true"><span class="roll">Pick a card</span></p>
+          <p class="price etch is-empty" id="ns-est-priceOut" aria-hidden="true"><span class="roll">Tap a key to start</span></p>
           <p class="timeline etch-soft" id="ns-est-timeOut" aria-hidden="true"><span class="roll">Timeline appears here once you choose.</span></p>
           <p class="note etch-soft" id="ns-est-noteOut">Brand + Flagship Site is $750 to $1,000. Full Local Authority is $1,200 to $1,800. Automation starts with the $500 audit.</p>
           <ul class="picked etch-soft" id="ns-est-pickedList" aria-label="Selected services"></ul>
@@ -80,7 +80,7 @@ const sitePricesJson = JSON.stringify({
               <p class="pkg-dur etch-soft">About 10 to 14 days</p>
               <h4 class="pkg-name etch">Brand + Flagship Site</h4>
               <p class="pkg-price">$750 to $1,000</p>
-              <span class="pkg-badge">Most local owners start here</span>
+              <span class="pkg-badge">A good place to start</span>
               <ul class="etch-soft">
                 <li>Vector-traced logo pack: SVG, PNG, favicon, social and Google Business Profile cover</li>
                 <li>Extracted brand color and font guide</li>
@@ -239,7 +239,7 @@ const sitePricesJson = JSON.stringify({
     <ol class="m-pkgs" id="ns-est-mPkgs" hidden>
       <li>
         <p class="m-pkg-h"><span>Brand + Flagship Site</span><b>$750 to $1,000</b></p>
-        <p class="m-pkg-d">About 10 to 14 days. Most local owners start here.</p>
+        <p class="m-pkg-d">About 10 to 14 days. A good place to start.</p>
         <ul>
           <li>Vector-traced logo pack: SVG, PNG, favicon, social and Google Business Profile cover</li>
           <li>Extracted brand color and font guide</li>
@@ -276,19 +276,19 @@ const sitePricesJson = JSON.stringify({
   <style>
     .m-detail { position: relative; z-index: 12; padding: 6px 22px 30px; }
     .m-detail[hidden] { display: none; }
-    .m-note { font-size: 14px; line-height: 1.5; color: #BDB4A6; }
-    .m-picked { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 12px; color: rgba(226, 219, 207, 0.8); }
+    .m-note { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+    .m-picked { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: "Geist Mono"; font-size: 12px; color: var(--ink-2); }
     .m-picked li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #FF4D1A; margin-right: 7px; vertical-align: 1px; }
     .m-pkgs { list-style: none; }
     .m-pkgs[hidden] { display: none; }
     .m-pkgs li { padding: 10px 0 12px; border-top: 1px solid rgba(255, 240, 228, 0.10); }
-    .m-pkg-h { display: flex; justify-content: space-between; gap: 12px; font-family: "Syne", sans-serif; font-weight: 700; font-size: 17px; }
-    .m-pkg-h b { font-family: "IBM Plex Mono", monospace; font-weight: 400; font-size: 14px; color: #FF7A52; white-space: nowrap; }
-    .m-pkg-d { margin-top: 2px; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #A9A093; }
+    .m-pkg-h { display: flex; justify-content: space-between; gap: 12px; font-family: "Clash Display"; font-weight: 700; font-size: 17px; }
+    .m-pkg-h b { font-family: "Geist Mono"; font-weight: 400; font-size: 14px; color: #FF4D1A; white-space: nowrap; }
+    .m-pkg-d { margin-top: 2px; font-family: "Geist Mono"; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
     .m-pkgs ul { list-style: none; margin-top: 6px; }
-    .m-pkgs ul li { border: 0; padding: 2px 0 2px 14px; position: relative; font-size: 13.5px; line-height: 1.4; color: #C9C0B2; }
+    .m-pkgs ul li { border: 0; padding: 2px 0 2px 14px; position: relative; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
     .m-pkgs ul li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: #FF4D1A; }
-    .m-pkgs a { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: #FF7A52; text-underline-offset: 3px; }
+    .m-pkgs a { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: #FF4D1A; text-underline-offset: 3px; }
     .m-pkgs a:focus-visible { outline: 2px solid #FFD2BE; outline-offset: 3px; }
   </style>
   <style>
@@ -333,7 +333,7 @@ const sitePricesJson = JSON.stringify({
     .est:not(.is-mobile) #viewPackages .pkg-name { grid-row: 1; margin: 0; font-size: clamp(14px, 1.1vw, 20px); line-height: 1.15; }
     .est:not(.is-mobile) #viewPackages .pkg-price { grid-row: 2; margin-top: 3px; font-size: clamp(12px, .95vw, 17px); line-height: 1.2; }
     .est:not(.is-mobile) #viewPackages .pkg-badge { display: none; }
-    .est:not(.is-mobile) #viewPackages .pkg ul { display: block; grid-row: 4; margin-top: 6px; color: #eee6da; }
+    .est:not(.is-mobile) #viewPackages .pkg ul { display: block; grid-row: 4; margin-top: 6px; color: var(--ink-1); }
     .est:not(.is-mobile) #viewPackages .pkg li { font-size: 12px; line-height: 15px; margin-top: 2px; padding-left: 11px; }
     .est:not(.is-mobile) #viewPackages .pkg-ask { display: block; grid-row: 5; justify-self: start; margin-top: 6px; font-size: 12px; line-height: 16px; }
 
@@ -363,7 +363,7 @@ const sitePricesJson = JSON.stringify({
     .ns-est {
       --stage: #090807;
       --vermilion: #FF4D1A;
-      --vermilion-soft: #FF7A52;
+      --vermilion-soft: #FF4D1A;
       --bone: #F7F3EB;
       --s: 0.5;
       --gs: 0.5;
@@ -375,8 +375,8 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est {
       background: var(--stage);
-      color: var(--bone);
-      font-family: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink-1);
+      font-family: "Satoshi";
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
@@ -464,7 +464,7 @@ const sitePricesJson = JSON.stringify({
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-size: clamp(10px, 0.72vw, 12px);
       font-weight: 500;
       letter-spacing: 0.2em;
@@ -476,12 +476,12 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .head h2 {
       margin-top: clamp(8px, 1.1vw, 16px);
-      font-family: "Clash Display", "Satoshi", sans-serif;
+      font-family: "Clash Display";
       font-weight: 700;
       font-size: clamp(24px, 2.75vw, 46px);
       line-height: 1.08;
       letter-spacing: -0.02em;
-      color: var(--bone);
+      color: var(--ink-1);
       text-wrap: balance;
     }
 
@@ -490,7 +490,7 @@ const sitePricesJson = JSON.stringify({
       max-width: 70ch;
       font-size: clamp(13px, 1.02vw, 17px);
       line-height: 1.55;
-      color: #BDB4A6;
+      color: var(--ink-2);
       text-wrap: pretty;
     }
 
@@ -516,19 +516,19 @@ const sitePricesJson = JSON.stringify({
       position: absolute;
       z-index: 9;
       transform: translate(-50%, -50%);
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       white-space: nowrap;
-      color: rgba(214, 204, 190, 0.62);
+      color: var(--ink-3);
       text-shadow: 0 calc(-1.5 * var(--s) * 1px) 0 rgba(0, 0, 0, 0.85), 0 calc(1.5 * var(--s) * 1px) 0 rgba(255, 236, 220, 0.16);
       pointer-events: none;
       transition: color 260ms ease, text-shadow 260ms ease;
     }
 
     .ns-est .keylbl.is-lit {
-      color: rgba(255, 150, 112, 0.95);
+      color: #FF4D1A;
       text-shadow: 0 calc(-1.5 * var(--s) * 1px) 0 rgba(0, 0, 0, 0.85), 0 0 calc(18 * var(--s) * 1px) rgba(255, 77, 26, 0.55);
     }
 
@@ -559,28 +559,28 @@ const sitePricesJson = JSON.stringify({
     .ns-est .view[hidden] { display: none; }
 
     .ns-est .vk {
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-weight: 500;
       font-size: max(10px, calc(20 * var(--gs) * 1px));
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(255, 138, 100, 0.9);
+      color: #FF4D1A;
       text-shadow: 0 calc(1.5 * var(--gs) * 1px) 0 rgba(255, 236, 220, 0.10), 0 calc(-1.5 * var(--gs) * 1px) 0 rgba(0, 0, 0, 0.55);
     }
 
     .ns-est .etch {
-      color: rgba(247, 243, 235, 0.9);
+      color: var(--ink-1);
       text-shadow: 0 calc(2 * var(--gs) * 1px) 0 rgba(255, 240, 228, 0.13), 0 calc(-2 * var(--gs) * 1px) 0 rgba(0, 0, 0, 0.6), 0 0 calc(22 * var(--gs) * 1px) rgba(255, 226, 204, 0.10);
     }
 
     .ns-est .etch-soft {
-      color: rgba(226, 219, 207, 0.76);
+      color: var(--ink-3);
       text-shadow: 0 calc(1.5 * var(--gs) * 1px) 0 rgba(255, 240, 228, 0.08), 0 calc(-1.5 * var(--gs) * 1px) 0 rgba(0, 0, 0, 0.5);
     }
 
     .ns-est .price {
       margin-top: calc(12 * var(--gs) * 1px);
-      font-family: "Clash Display", "Satoshi", sans-serif;
+      font-family: "Clash Display";
       font-weight: 700;
       font-size: max(24px, calc(84 * var(--gs) * 1px));
       line-height: 1.05;
@@ -588,11 +588,11 @@ const sitePricesJson = JSON.stringify({
       min-height: 1.05em;
     }
 
-    .ns-est .price.is-empty { font-size: max(20px, calc(64 * var(--gs) * 1px)); color: rgba(247, 243, 235, 0.62); }
+    .ns-est .price.is-empty { font-size: max(20px, calc(64 * var(--gs) * 1px)); color: var(--ink-3); }
 
     .ns-est .timeline {
       margin-top: calc(10 * var(--gs) * 1px);
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-size: max(12px, calc(30 * var(--gs) * 1px));
       line-height: 1.3;
     }
@@ -611,7 +611,7 @@ const sitePricesJson = JSON.stringify({
       flex-wrap: wrap;
       gap: calc(4 * var(--gs) * 1px) calc(26 * var(--gs) * 1px);
       list-style: none;
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-size: max(10px, calc(21 * var(--gs) * 1px));
       letter-spacing: 0.04em;
     }
@@ -631,10 +631,10 @@ const sitePricesJson = JSON.stringify({
     .ns-est .send {
       position: relative;
       cursor: pointer;
-      font-family: "Satoshi", sans-serif;
+      font-family: "Satoshi";
       font-weight: 700;
       font-size: max(12px, calc(24 * var(--gs) * 1px));
-      color: #1a0c06;
+      color: #090807;
       padding: calc(11 * var(--gs) * 1px) calc(30 * var(--gs) * 1px);
       border-radius: calc(10 * var(--gs) * 1px);
       background: linear-gradient(180deg, #FF7A4D 0%, #FF4D1A 55%, #D93A0E 100%);
@@ -650,7 +650,7 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .accent-link {
       position: relative;
-      color: #FF7A52;
+      color: #FF4D1A;
       font-weight: 600;
       font-size: max(12px, calc(23 * var(--gs) * 1px));
       text-decoration: none;
@@ -680,7 +680,7 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .pk-title {
       margin-top: calc(6 * var(--gs) * 1px);
-      font-family: "Clash Display", "Satoshi", sans-serif;
+      font-family: "Clash Display";
       font-weight: 700;
       font-size: max(15px, calc(40 * var(--gs) * 1px));
       line-height: 1.1;
@@ -701,7 +701,7 @@ const sitePricesJson = JSON.stringify({
     .ns-est .pkg:first-child { border-left: 0; padding-left: 0; }
 
     .ns-est .pkg-dur {
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-size: max(9px, calc(17 * var(--gs) * 1px));
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -709,7 +709,7 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .pkg-name {
       margin-top: calc(5 * var(--gs) * 1px);
-      font-family: "Clash Display", "Satoshi", sans-serif;
+      font-family: "Clash Display";
       font-weight: 700;
       font-size: max(13px, calc(30 * var(--gs) * 1px));
       line-height: 1.12;
@@ -718,20 +718,20 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .pkg-price {
       margin-top: calc(3 * var(--gs) * 1px);
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-size: max(12px, calc(26 * var(--gs) * 1px));
-      color: #FF7A52;
+      color: #FF4D1A;
       text-shadow: 0 0 calc(16 * var(--gs) * 1px) rgba(255, 77, 26, 0.35);
     }
 
     .ns-est .pkg-badge {
       display: inline-block;
       margin-top: calc(5 * var(--gs) * 1px);
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-size: max(8px, calc(15 * var(--gs) * 1px));
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 170, 140, 0.85);
+      color: #FF4D1A;
     }
 
     .ns-est .pkg ul { list-style: none; margin-top: calc(7 * var(--gs) * 1px); flex: 1; }
@@ -751,13 +751,13 @@ const sitePricesJson = JSON.stringify({
       align-self: flex-start;
       font-size: max(11px, calc(20 * var(--gs) * 1px));
       font-weight: 600;
-      color: rgba(247, 243, 235, 0.86);
+      color: var(--ink-2);
       text-decoration: underline;
       text-decoration-color: rgba(255, 122, 82, 0.6);
       text-underline-offset: 3px;
     }
 
-    .ns-est .pkg-ask:hover { color: #FF7A52; }
+    .ns-est .pkg-ask:hover { color: #FF4D1A; }
 
 
     
@@ -771,16 +771,16 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .mode-btn {
       cursor: pointer;
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Geist Mono";
       font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(214, 204, 190, 0.55);
+      color: var(--ink-3);
       padding: 0.3em 0.2em;
       border-bottom: 1px solid transparent;
     }
 
-    .ns-est .mode-btn[aria-pressed="true"] { color: rgba(255, 150, 112, 0.95); border-bottom-color: rgba(255, 77, 26, 0.7); }
+    .ns-est .mode-btn[aria-pressed="true"] { color: #FF4D1A; border-bottom-color: rgba(255, 77, 26, 0.7); }
 
 
     .ns-est .sweep {
@@ -984,9 +984,9 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .m-detail[hidden] { display: none; }
 
-    .ns-est .m-note { font-size: 14px; line-height: 1.5; color: #BDB4A6; }
+    .ns-est .m-note { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
 
-    .ns-est .m-picked { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: "Geist Mono", ui-monospace, Menlo, monospace; font-size: 12px; color: rgba(226, 219, 207, 0.8); }
+    .ns-est .m-picked { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: "Geist Mono"; font-size: 12px; color: var(--ink-2); }
 
     .ns-est .m-picked li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #FF4D1A; margin-right: 7px; vertical-align: 1px; }
 
@@ -996,19 +996,19 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .m-pkgs li { padding: 10px 0 12px; border-top: 1px solid rgba(255, 240, 228, 0.10); }
 
-    .ns-est .m-pkg-h { display: flex; justify-content: space-between; gap: 12px; font-family: "Clash Display", sans-serif; font-weight: 700; font-size: 17px; }
+    .ns-est .m-pkg-h { display: flex; justify-content: space-between; gap: 12px; font-family: "Clash Display"; font-weight: 700; font-size: 17px; }
 
-    .ns-est .m-pkg-h b { font-family: "Geist Mono", monospace; font-weight: 400; font-size: 14px; color: #FF7A52; white-space: nowrap; }
+    .ns-est .m-pkg-h b { font-family: "Geist Mono"; font-weight: 400; font-size: 14px; color: #FF4D1A; white-space: nowrap; }
 
-    .ns-est .m-pkg-d { margin-top: 2px; font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #A9A093; }
+    .ns-est .m-pkg-d { margin-top: 2px; font-family: "Geist Mono"; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 
     .ns-est .m-pkgs ul { list-style: none; margin-top: 6px; }
 
-    .ns-est .m-pkgs ul li { border: 0; padding: 2px 0 2px 14px; position: relative; font-size: 13.5px; line-height: 1.4; color: #C9C0B2; }
+    .ns-est .m-pkgs ul li { border: 0; padding: 2px 0 2px 14px; position: relative; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
 
     .ns-est .m-pkgs ul li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: #FF4D1A; }
 
-    .ns-est .m-pkgs a { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: #FF7A52; text-underline-offset: 3px; }
+    .ns-est .m-pkgs a { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: #FF4D1A; text-underline-offset: 3px; }
 
     .ns-est .m-pkgs a:focus-visible { outline: 2px solid #FFD2BE; outline-offset: 3px; }
 
@@ -1090,7 +1090,7 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .est:not(.is-mobile) #ns-est-viewPackages .pkg-badge { display: none; }
 
-    .ns-est .est:not(.is-mobile) #ns-est-viewPackages .pkg ul { display: block; grid-row: 4; margin-top: 6px; color: #eee6da; }
+    .ns-est .est:not(.is-mobile) #ns-est-viewPackages .pkg ul { display: block; grid-row: 4; margin-top: 6px; color: var(--ink-1); }
 
     .ns-est .est:not(.is-mobile) #ns-est-viewPackages .pkg li { font-size: 12px; line-height: 15px; margin-top: 2px; padding-left: 11px; }
 
@@ -1233,7 +1233,7 @@ const sitePricesJson = JSON.stringify({
         ? "This matches Full Local Authority: brand, flagship site, and local search setup."
         : brandSite
           ? "This matches Brand + Flagship Site. Add Local SEO to move into Full Local Authority."
-          : "Ranges stay aligned with the packages. A fixed quote still comes after a short call.";
+          : "These are the same ranges as my packages. Your fixed quote comes after a short call.";
       var message = "I used the quote estimator. Selected: " + names.join(", ") + ". Estimated range: " + price + ". Timeline: " + timeline + ".";
       return { price: price, timeline: timeline, note: note, need: need, message: message, names: names };
     }
@@ -1659,7 +1659,7 @@ const sitePricesJson = JSON.stringify({
       if (ids.length === 0) {
         section.dataset.estimateNeed = "";
         priceOut.classList.add("is-empty");
-        setRoll(priceOut, "Pick a card", animate);
+        setRoll(priceOut, "Tap a key to start", animate);
         setRoll(timeOut, "Timeline appears here once you choose.", animate);
         noteOut.textContent = "Brand + Flagship Site is $750 to $1,000. Full Local Authority is $1,200 to $1,800. Automation starts with the $500 audit.";
         mNote.textContent = noteOut.textContent;
@@ -1692,7 +1692,7 @@ const sitePricesJson = JSON.stringify({
       var s = renderEstimate(true);
       if (view === "packages") setView("estimate");
       if (s) announce(CARD_PRICES[id].name + (on ? " added. " : " removed. ") + "Estimated range " + s.price + ". Timeline " + s.timeline + ".");
-      else announce(CARD_PRICES[id].name + " removed. Pick a card.");
+      else announce(CARD_PRICES[id].name + " removed. Tap a key to start.");
     }
 
     keys.forEach(function (k, i) {

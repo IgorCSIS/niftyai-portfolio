@@ -121,7 +121,7 @@
           <div class="m-field f-msg">
             <label class="etch l-msg pc" for="cf-message">What do you need help with?</label>
             <div class="well m-well tall d-msg pc">
-              <textarea wrap="soft" id="cf-message" class="ctl" name="message" required rows="3" placeholder="One paragraph is plenty. The business, the city, and what you want the brand, site, or automation to do." aria-describedby="cf-message-error"></textarea>
+              <textarea wrap="soft" id="cf-message" class="ctl" name="message" required rows="3" placeholder="One paragraph is plenty. The business, where you are, and what you want the brand, site, or automation to do." aria-describedby="cf-message-error"></textarea>
               <span class="shade" aria-hidden="true"></span>
               <span class="glow" aria-hidden="true"></span>
             </div>
@@ -223,7 +223,7 @@
         </div>
         <div>
           <h3>Elsewhere</h3>
-          <p class="where">Monday to Friday, Pacific time. Based in El Cajon, San Diego.</p>
+          <p class="where">Monday to Friday, Pacific time. Based in El Cajon. Working with clients worldwide.</p>
           <p class="where">Email: <a class="mail-link" href="mailto:niftystudiodesigns@gmail.com">niftystudiodesigns@gmail.com</a></p>
           <div class="else">
             <a href="https://www.linkedin.com/in/mrigorlima" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -246,7 +246,7 @@
 </svg>
             <span>Igor Lima</span>
           </a>
-          <p class="foot-desc">Custom branding, vector logos, and interactive websites for businesses in El Cajon, San Diego, and East County. Python automation when the week is the problem.</p>
+          <p class="foot-desc">Brand, vector logos and interactive websites for small businesses in El Cajon, San Diego and worldwide. Automation when the week is the problem.</p><p class="ns-service-area">Serving El Cajon, La Mesa, Santee, Lakeside, Alpine, Spring Valley and San Diego County, and clients anywhere remotely.</p>
         </div>
         <nav aria-label="Footer">
           <p class="foot-h">Sections</p>
@@ -272,7 +272,7 @@
       </div>
       <div class="legal">
         <p>&copy; 2026 Igor Lima. Nifty Studio.</p>
-        <p>Made in El Cajon. Fixed quotes, and you own what I build.</p>
+        <p>Made in El Cajon. Working worldwide. Fixed quotes, and you own what I build.</p>
       </div>
     </div>
   </footer>
@@ -290,7 +290,7 @@
   --stage: #090807;
   --vermilion: #FF4D1A;
   --bone: #F7F3EB;
-  --bone-dim: rgba(247, 243, 235, 0.72);
+  --bone-dim: var(--ink-2);
   --bone-faint: rgba(247, 243, 235, 0.5);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -302,8 +302,8 @@
 .ns-contact, .ns-contact { margin: 0; padding: 0; background: var(--stage); }
 
 .ns-contact {
-  color: var(--bone);
-  font-family: "Satoshi", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink-1);
+  font-family: "Satoshi";
   -webkit-font-smoothing: antialiased;
   
 }
@@ -360,7 +360,7 @@
 
 .ns-contact .eyebrow {
   margin: 0 0 1.1cqw;
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-size: max(11px, 0.78cqw);
   font-weight: 500;
   letter-spacing: 0.26em;
@@ -372,12 +372,12 @@
 .ns-contact .title {
   margin: 0;
   max-width: 62cqw;
-  font-family: "Clash Display", "Satoshi", system-ui, sans-serif;
+  font-family: "Clash Display";
   font-weight: 700;
   font-size: clamp(26px, 3.05cqw, 60px);
   line-height: 1.08;
   letter-spacing: -0.015em;
-  color: var(--bone);
+  color: var(--ink-1);
   text-shadow: 0 2px 18px rgba(0,0,0,0.55);
   text-wrap: balance;
 }
@@ -400,7 +400,7 @@
   width: 52%;
   padding: 0.7cqw 1.1cqw;
   background: linear-gradient(180deg, rgba(30, 28, 25, 0.82), rgba(14, 13, 11, 0.88));
-  color: rgba(247, 243, 235, 0.88);
+  color: var(--ink-2);
   border-radius: 0.35cqw;
   box-shadow: 0 0.6cqw 1.4cqw rgba(0,0,0,0.6), inset 0 1px 0 rgba(255, 236, 214, 0.16), inset 0 0 0 1px rgba(255, 236, 214, 0.08);
   transform: rotate(-0.6deg);
@@ -409,7 +409,7 @@
 
 .ns-contact .brief[hidden] { display: none; }
 
-.ns-contact .brief h3 { margin: 0 0 0.3cqw; font-family: "Geist Mono", monospace; font-size: max(10px, 0.66cqw); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
+.ns-contact .brief h3 { margin: 0 0 0.3cqw; font-family: "Geist Mono"; font-size: max(10px, 0.66cqw); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
 
 .ns-contact .brief dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.2cqw 1cqw; }
 
@@ -433,8 +433,8 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--bone);
-  font-family: "Satoshi", system-ui, sans-serif;
+  color: var(--ink-1);
+  font-family: "Satoshi";
   font-weight: 500;
   font-size: max(16px, 1.2cqw);
   line-height: 1.35;
@@ -451,7 +451,7 @@
 }
 
 .ns-contact .well .ctl::placeholder {
-  color: rgba(247, 243, 235, 0.36);
+  color: var(--ink-4);
   font-weight: 400;
 }
 
@@ -490,12 +490,12 @@
 .ns-contact .etch {
   position: absolute;
   margin: 0;
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-weight: 500;
   font-size: max(10px, 0.76cqw);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(10, 8, 7, 0.86);
+  color: #090807;
   text-shadow: 0 1px 0 rgba(255, 236, 214, 0.34), 0 -1px 0 rgba(0,0,0,0.6);
   white-space: nowrap;
   cursor: pointer;
@@ -512,11 +512,11 @@
 .ns-contact .err {
   position: absolute;
   margin: 0;
-  font-family: "Satoshi", system-ui, sans-serif;
+  font-family: "Satoshi";
   font-weight: 600;
   font-size: max(11px, 0.74cqw);
   line-height: 1.25;
-  color: #ffd9cc;
+  color: var(--ink-1);
   text-shadow: 0 1px 2px rgba(0,0,0,0.9), 0 0 0.6cqw rgba(255, 77, 26, 0.45);
   pointer-events: none;
 }
@@ -625,7 +625,7 @@
 
 .ns-contact .s-website { left: 62.3%; width: 23.5%; }
 
-.ns-contact .l-business, .ns-contact .l-need, .ns-contact .l-website { top: 73.0%; color: rgba(10, 9, 8, 0.8); }
+.ns-contact .l-business, .ns-contact .l-need, .ns-contact .l-website { top: 73.0%; color: #090807; }
 
 .ns-contact .l-business { left: 14.6%; }
 
@@ -646,7 +646,7 @@
   text-overflow: ellipsis;
 }
 
-.ns-contact select.ctl option { background: #15130f; color: var(--bone); }
+.ns-contact select.ctl option { background: #15130f; color: var(--ink-1); }
 
 
 
@@ -730,13 +730,13 @@
   left: 50%;
   top: 104%;
   transform: translateX(-50%);
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-weight: 500;
   font-size: max(10px, 0.66cqw);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(10, 8, 7, 0.88);
+  color: #090807;
   text-shadow: 0 1px 0 rgba(255, 236, 214, 0.34);
   pointer-events: none;
 }
@@ -750,20 +750,20 @@
   top: 82.1%;
   margin: 0;
   text-align: center;
-  font-family: "Satoshi", system-ui, sans-serif;
+  font-family: "Satoshi";
   font-weight: 500;
   font-size: max(12px, 0.98cqw);
   line-height: 1.4;
   letter-spacing: 0.005em;
-  color: rgba(247, 243, 235, 0.9);
+  color: var(--ink-1);
   text-shadow: 0 1px 2px rgba(0,0,0,0.9);
 }
 
 .ns-contact .status:empty { display: none; }
 
-.ns-contact .status[data-tone="ok"] { color: rgba(247, 243, 235, 0.94); }
+.ns-contact .status[data-tone="ok"] { color: var(--ink-1); }
 
-.ns-contact .status[data-tone="error"] { color: #ffb59e; }
+.ns-contact .status[data-tone="error"] { color: #FF4D1A; }
 
 .ns-contact .status[data-tone="ok"]::before, .ns-contact .status[data-tone="error"]::before {
   content: "";
@@ -806,11 +806,11 @@
   right: 6%;
   top: 46%;
   text-align: center;
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-weight: 500;
   font-size: max(9px, 0.86cqw);
   letter-spacing: 0.01em;
-  color: rgba(28, 25, 22, 0.92);
+  color: #090807;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55), 0 -1px 0 rgba(0, 0, 0, 0.35);
   white-space: nowrap;
   transition: opacity 0.2s ease;
@@ -821,12 +821,12 @@
   left: 6%; right: 6%;
   top: 46%;
   text-align: center;
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-weight: 500;
   font-size: max(9px, 0.8cqw);
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(120, 30, 6, 0.95);
+  color: #090807;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
   opacity: 0;
   transition: opacity 0.2s ease;
@@ -866,11 +866,11 @@
   width: 13.382%;
   margin: 0;
   text-align: center;
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-size: max(9px, 0.6cqw);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(14, 12, 10, 0.7);
+  color: #090807;
   text-shadow: 0 1px 0 rgba(255, 236, 214, 0.2);
   pointer-events: none;
 }
@@ -920,11 +920,11 @@
   display: flex;
   align-items: center;
   gap: 0.8cqw;
-  font-family: "Clash Display", "Satoshi", sans-serif;
+  font-family: "Clash Display";
   font-weight: 700;
   font-size: clamp(17px, 1.3cqw, 24px);
   letter-spacing: -0.01em;
-  color: rgba(247, 243, 235, 0.9);
+  color: var(--ink-1);
   text-decoration: none;
   text-shadow: 0 1px 0 rgba(0,0,0,0.9), 0 -1px 0 rgba(255,255,255,0.06);
 }
@@ -936,18 +936,18 @@
   max-width: 30cqw;
   font-size: clamp(13px, 0.95cqw, 17px);
   line-height: 1.6;
-  color: rgba(247, 243, 235, 0.62);
+  color: var(--ink-3);
   text-shadow: 0 1px 0 rgba(0,0,0,0.9);
 }
 
 .ns-contact .foot-h {
   margin: 0;
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-weight: 500;
   font-size: max(10px, 0.66cqw);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(247, 243, 235, 0.5);
+  color: var(--ink-3);
 }
 
 .ns-contact .foot-links { list-style: none; margin: 0.9cqw 0 0; padding: 0; columns: 2; column-gap: 1.6cqw; }
@@ -956,13 +956,13 @@
 
 .ns-contact .foot-links a, .ns-contact .foot-social a {
   font-size: clamp(13px, 0.95cqw, 17px);
-  color: rgba(247, 243, 235, 0.78);
+  color: var(--ink-2);
   text-decoration: none;
   text-shadow: 0 1px 0 rgba(0,0,0,0.9);
   transition: color 0.25s var(--ease-out);
 }
 
-.ns-contact .foot-links a:hover, .ns-contact .foot-social a:hover { color: #ff8a66; }
+.ns-contact .foot-links a:hover, .ns-contact .foot-social a:hover { color: #FF4D1A; }
 
 .ns-contact .foot-cta {
   display: inline-block;
@@ -970,7 +970,7 @@
   padding: 0.7cqw 1.4cqw;
   font-weight: 600;
   font-size: clamp(13px, 0.95cqw, 17px);
-  color: var(--bone);
+  color: var(--ink-1);
   text-decoration: none;
   border-radius: 0.45cqw;
   background: linear-gradient(180deg, #2c2926, #1a1816);
@@ -996,12 +996,12 @@
   justify-content: space-between;
   gap: 1cqw;
   font-size: max(11px, 0.78cqw);
-  color: rgba(247, 243, 235, 0.5);
+  color: var(--ink-3);
 }
 
 .ns-contact .legal p { margin: 0; }
 
-.ns-contact .legal .mono { font-family: "Geist Mono", ui-monospace, Menlo, monospace; }
+.ns-contact .legal .mono { font-family: "Geist Mono"; }
 
 
 .ns-contact :focus-visible { outline: 2px solid var(--vermilion); outline-offset: 3px; }
@@ -1019,11 +1019,11 @@
   text-align: center;
   font-size: max(11px, 0.82cqw);
   line-height: 1.45;
-  color: rgba(247, 243, 235, 0.56);
+  color: var(--ink-3);
   text-shadow: 0 1px 1px rgba(0,0,0,0.9);
 }
 
-.ns-contact .form-note a { color: rgba(247, 243, 235, 0.82); text-decoration: underline; text-decoration-color: rgba(255, 77, 26, 0.6); text-underline-offset: 0.2em; }
+.ns-contact .form-note a { color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(255, 77, 26, 0.6); text-underline-offset: 0.2em; }
 
 .ns-contact .scene:has(.status:not(:empty)) .form-note { visibility: hidden; }
 
@@ -1042,12 +1042,12 @@
 
 .ns-contact .notes h3 {
   margin: 0 0 0.8cqw;
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-weight: 500;
   font-size: max(10px, 0.66cqw);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(247, 243, 235, 0.5);
+  color: var(--ink-3);
 }
 
 .ns-contact .notes ol, .ns-contact .notes ul { list-style: none; margin: 0; padding: 0; }
@@ -1058,16 +1058,16 @@
   margin: 0 0 0.45cqw;
   font-size: clamp(12.5px, 0.9cqw, 16px);
   line-height: 1.5;
-  color: rgba(247, 243, 235, 0.74);
+  color: var(--ink-2);
   text-shadow: 0 1px 0 rgba(0,0,0,0.9);
 }
 
 .ns-contact .notes .n {
   flex: none;
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-size: 0.82em;
   padding-top: 0.15em;
-  color: #ff7a52;
+  color: #FF4D1A;
 }
 
 .ns-contact .notes .dot {
@@ -1079,13 +1079,13 @@
   box-shadow: 0 0 0.5em rgba(255, 77, 26, 0.7);
 }
 
-.ns-contact .notes .where { margin: 0 0 0.7cqw; font-size: clamp(12.5px, 0.9cqw, 16px); line-height: 1.5; color: rgba(247, 243, 235, 0.74); }
+.ns-contact .notes .where { margin: 0 0 0.7cqw; font-size: clamp(12.5px, 0.9cqw, 16px); line-height: 1.5; color: var(--ink-2); }
 
 .ns-contact .notes .else { display: flex; flex-wrap: wrap; gap: 0.5cqw 1.2cqw; }
 
-.ns-contact .notes .else a { font-size: clamp(12.5px, 0.9cqw, 16px); color: rgba(247, 243, 235, 0.82); text-decoration: underline; text-decoration-color: rgba(247,243,235,0.25); text-underline-offset: 0.25em; }
+.ns-contact .notes .else a { font-size: clamp(12.5px, 0.9cqw, 16px); color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(247,243,235,0.25); text-underline-offset: 0.25em; }
 
-.ns-contact .notes .else a:hover { color: #ff8a66; }
+.ns-contact .notes .else a:hover { color: #FF4D1A; }
 
 
 
@@ -1231,7 +1231,7 @@
     margin-top: 14px;
     text-align: left;
     font-size: 12.5px;
-    font-family: "Satoshi", system-ui, sans-serif;
+    font-family: "Satoshi";
     letter-spacing: 0;
   }
 
@@ -1309,7 +1309,7 @@
 @media (min-width: 1100px) {
 
   .ns-contact .l-name, .ns-contact .l-email, .ns-contact .l-msg {
-    color: rgba(247, 243, 235, 0.62);
+    color: var(--ink-3);
     text-shadow: 0 1px 0 rgba(0,0,0,0.85), 0 -1px 0 rgba(255, 236, 214, 0.10);
   }
 
@@ -1324,11 +1324,11 @@
 
 
 .ns-contact {
-  --etch: #fff4e6;
+  --etch: var(--ink-1);
 }
 
 .ns-contact .etch, .ns-contact .knob-label, .ns-contact .tag-note {
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-weight: 500;
   font-size: max(12px, 0.94cqw);
   line-height: 1;
@@ -1348,12 +1348,12 @@
 
 .ns-contact .well .ctl {
   font-size: max(16px, 1.1cqw);
-  color: var(--bone);
+  color: var(--ink-1);
   text-overflow: ellipsis;
 }
 
 .ns-contact .well .ctl::placeholder {
-  color: rgba(247,243,235,0.78);
+  color: var(--ink-4);
   opacity: 1;
   font-weight: 400;
 }
@@ -1494,7 +1494,7 @@
 
   .ns-contact .form-note {
     top: 82.2%;
-    color: rgba(247,243,235,0.8);
+    color: var(--ink-2);
     font-size: max(12px,0.86cqw);
   }
 
@@ -1547,13 +1547,13 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  font-family: "Satoshi", system-ui, sans-serif;
+  font-family: "Satoshi";
   font-weight: 700;
   font-size: 1.02cqw;
   line-height: 1.12;
   letter-spacing: 0;
   white-space: nowrap;
-  color: #211a14;
+  color: #090807;
   text-shadow: 0 1px 0 rgba(255,255,255,0.8), 0 -1px 0 rgba(0,0,0,0.42);
   transform: perspective(500px) rotateX(0deg);
 }
@@ -1561,35 +1561,35 @@
 .ns-contact .tag .tag-text > span { display: block; margin: 0; padding: 0; }
 
 .ns-contact .tag .tag-copied {
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: "Geist Mono";
   font-size: 1.02cqw;
   letter-spacing: 0.08em;
   padding-left: 0.08em;
-  color: #5c1b08;
+  color: #090807;
 }
 
 
 .ns-contact .mail-link {
-  color: rgba(247,243,235,0.88);
+  color: var(--ink-2);
   text-decoration: underline;
   text-decoration-color: rgba(247,243,235,0.3);
   text-underline-offset: 0.25em;
   overflow-wrap: anywhere;
 }
 
-.ns-contact .mail-link:hover { color: #ff8a66; }
+.ns-contact .mail-link:hover { color: #FF4D1A; }
 
-.ns-contact .foot-contact { margin: 0.9cqw 0 0; font-size: clamp(13px,0.9cqw,16px); line-height: 1.5; color: rgba(247,243,235,0.78); }
+.ns-contact .foot-contact { margin: 0.9cqw 0 0; font-size: clamp(13px,0.9cqw,16px); line-height: 1.5; color: var(--ink-2); }
 
-.ns-contact .foot-h, .ns-contact .notes h3 { color: rgba(247,243,235,0.72); font-size: max(12px,0.78cqw); letter-spacing: 0.12em; }
+.ns-contact .foot-h, .ns-contact .notes h3 { color: var(--ink-2); font-size: max(12px,0.78cqw); letter-spacing: 0.12em; }
 
-.ns-contact .legal { color: rgba(247,243,235,0.7); font-size: max(12px,0.82cqw); }
+.ns-contact .legal { color: var(--ink-2); font-size: max(12px,0.82cqw); }
 
 .ns-contact .brief h3 { font-size: max(12px,0.78cqw); letter-spacing: 0.12em; }
 
 .ns-contact .brief dt { opacity: 0.8; }
 
-.ns-contact .err { color: #ffe0d4; }
+.ns-contact .err { color: var(--ink-1); }
 
 
 @media (max-width: 1099px) {
@@ -1635,7 +1635,7 @@
   }
 
   .ns-contact .m-field .err {
-    color: #fff0e8;
+    color: var(--ink-1);
     text-shadow: 0 1px 2px #000;
     font-size: 13px;
   }
@@ -1682,12 +1682,12 @@
     margin-top: 0;
     text-align: center;
     font-size: 14px;
-    color: var(--bone);
+    color: var(--ink-1);
   }
 
-  .ns-contact .status[data-tone="error"] { color: #ffe0d4; }
+  .ns-contact .status[data-tone="error"] { color: var(--ink-1); }
 
-  .ns-contact .form-note { color: rgba(247,243,235,0.8); }
+  .ns-contact .form-note { color: var(--ink-2); }
 
   .ns-contact .foot-contact { margin: 14px 0 0; font-size: 14px; }
 
@@ -1745,11 +1745,11 @@
     display: flex;
     align-items: center;
     pointer-events: none;
-    font-family: "Satoshi", system-ui, sans-serif;
+    font-family: "Satoshi";
     font-size: 16px;
     font-weight: 500;
     line-height: 1.25;
-    color: var(--bone);
+    color: var(--ink-1);
     overflow-wrap: anywhere;
   }
 
@@ -1760,8 +1760,8 @@
   }
 
   .ns-contact .s-need select.ctl option {
-    color: #F7F3EB;
-    -webkit-text-fill-color: #F7F3EB;
+    color: var(--ink-1);
+    -webkit-text-fill-color: var(--ink-1);
     background: #15130f;
   }
 
@@ -1783,11 +1783,11 @@
    inset: 1px 2.2cqw 1px 0.73cqw;
    align-items: center;
    pointer-events: none;
-   font-family: "Satoshi", system-ui, sans-serif;
+   font-family: "Satoshi";
    font-size: max(16px, 1.1cqw);
    font-weight: 500;
    line-height: 1.12;
-   color: var(--bone);
+   color: var(--ink-1);
  }
 
  .ns-contact .s-need select.ctl {
@@ -1797,8 +1797,8 @@
  }
 
  .ns-contact .s-need select.ctl option {
-   color: #F7F3EB;
-   -webkit-text-fill-color: #F7F3EB;
+   color: var(--ink-1);
+   -webkit-text-fill-color: var(--ink-1);
    background: #15130f;
  }
 
@@ -1913,8 +1913,8 @@
  .ns-contact .need-display { display:none; }
 
  .ns-contact .s-need select.ctl {
-   color:var(--bone);
-   -webkit-text-fill-color:var(--bone);
+   color:var(--ink-1);
+   -webkit-text-fill-color:var(--ink-1);
    z-index:auto;
  }
 
@@ -1944,7 +1944,7 @@
 }
 
 
-.ns-contact .tag .tag-text { color: #080706; }
+.ns-contact .tag .tag-text { color: #090807; }
 
 @media (max-width: 1099px) {
 
@@ -1973,27 +1973,14 @@
 
 
 .ns-contact .etch, .ns-contact .knob-label, .ns-contact .m-actions > .tag-note {
-  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none;
-  background-image:
-    repeating-linear-gradient(180deg, rgba(247,243,235,.025) 0, rgba(247,243,235,.025) 1px, transparent 1px, transparent 3px),
-    linear-gradient(105deg,
-      rgba(247,243,235,.63) 0%,
-      rgba(247,243,235,.65) 24%,
-      rgba(247,243,235,.63) 47%,
-      rgba(247,243,235,.65) 72%,
-      rgba(247,243,235,.61) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  filter: url(#ns-contact-engrave-light);
+ font-family: "Geist Mono";
+ font-size: 11px;
+ font-weight: 400;
+ letter-spacing: 0.18em;
+ text-transform: uppercase;
+ text-shadow: none;
+ color:var(--ink-3);
+ -webkit-text-fill-color:var(--ink-3);
 }
 
 .ns-contact .knob-label, .ns-contact .m-actions > .tag-note, .ns-contact .tag-note {
@@ -2003,33 +1990,30 @@
 }
 
 .ns-contact .etch .opt, .ns-contact .l-business .opt, .ns-contact .l-website .opt {
-  display: inline-block;
-  margin-left: .15em;
-  padding-right: .15em;
-  font-family: "Satoshi", system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0;
-  text-transform: none;
-  opacity: 1;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none;
-  background-image: linear-gradient(105deg, rgba(247,243,235,.60), rgba(247,243,235,.63) 50%, rgba(247,243,235,.60));
-  -webkit-background-clip: text;
-  background-clip: text;
-  line-height: inherit;
-  vertical-align: baseline;
+ display: inline-block;
+ margin-left: .15em;
+ padding-right: .15em;
+ font-family: "Satoshi";
+ font-size: 12px;
+ font-weight: 400;
+ font-style: normal;
+ letter-spacing: 0;
+ text-transform: none;
+ opacity: 1;
+ text-shadow: none;
+ line-height: inherit;
+ vertical-align: baseline;
+ color:var(--ink-3);
+ -webkit-text-fill-color:var(--ink-3);
 }
 
 
 .ns-contact .well .ctl, .ns-contact .well .ctl:focus {
-  font-family: "Satoshi", system-ui, sans-serif;
+  font-family: "Satoshi";
   font-size: 16px;
   font-weight: 450;
   letter-spacing: -.004em;
-  color: rgba(247,243,235,.92);
+  color: var(--ink-1);
   caret-color: var(--vermilion);
   outline: none;
 }
@@ -2037,20 +2021,20 @@
 .ns-contact .well .slot .ctl, .ns-contact .slot select.ctl { font-size:16px; }
 
 .ns-contact .well .ctl::placeholder {
-  font-family: "Satoshi", system-ui, sans-serif;
+  font-family: "Satoshi";
   font-size: 16px;
   font-weight: 400;
-  color: rgba(247,243,235,.39);
-  -webkit-text-fill-color: rgba(247,243,235,.39);
+  color: var(--ink-4);
+  -webkit-text-fill-color: var(--ink-4);
   opacity: 1;
 }
 
 .ns-contact .need-display {
-  font-family: "Satoshi", system-ui, sans-serif;
+  font-family: "Satoshi";
   font-size: 16px;
   font-weight: 450;
   letter-spacing: -.004em;
-  color: rgba(247,243,235,.92);
+  color: var(--ink-1);
 }
 
 @media (max-width:1099px) {
@@ -2080,28 +2064,20 @@
 
 }
 
-.ns-contact ::selection { background:rgba(255,77,26,.36); color:#fff4e6; }
+.ns-contact ::selection { background:rgba(255,77,26,.36); color:var(--ink-1); }
 
 
 .ns-contact .tag .tag-text, .ns-contact .tag .tag-copied {
- font-family:"Satoshi",system-ui,sans-serif;
+ font-family:"Satoshi";
  font-weight:650;
  letter-spacing:-.005em;
- color:transparent;
- -webkit-text-fill-color:transparent;
  text-shadow:none;
- background-image:
-   repeating-linear-gradient(180deg,rgba(20,15,11,.10) 0 1px,transparent 1px 3px),
-   linear-gradient(180deg,#100d0a 0%,#1d1712 45%,#282019 100%);
- -webkit-background-clip:text;
- background-clip:text;
- -webkit-box-decoration-break:clone;
- box-decoration-break:clone;
- filter:url(#ns-contact-deboss-steel);
+ color:var(--stage);
+ -webkit-text-fill-color:var(--stage);
 }
 
 .ns-contact .tag .tag-copied {
- font-family:"Geist Mono",ui-monospace,Menlo,monospace;
+ font-family:"Geist Mono";
  font-weight:500;
  letter-spacing:.18em;
  padding-left:.18em;
@@ -2137,7 +2113,7 @@
 
 
 .ns-contact .eyebrow {
- font-family:"Geist Mono",ui-monospace,Menlo,monospace;
+ font-family:"Geist Mono";
  font-size:11px;
  font-weight:500;
  letter-spacing:.32em;
@@ -2147,20 +2123,20 @@
 }
 
 .ns-contact .title {
- font-family:"Clash Display","Satoshi",system-ui,sans-serif;
+ font-family:"Clash Display";
  font-weight:650;
  letter-spacing:-.02em;
  line-height:1.06;
- color:rgba(247,243,235,.94);
+ color:var(--ink-1);
  text-wrap:balance;
  text-shadow:0 1px 0 rgba(0,0,0,.75),0 3px 20px rgba(0,0,0,.45);
 }
 
 .ns-contact .intro {
- font-family:"Satoshi",system-ui,sans-serif;
+ font-family:"Satoshi";
  font-weight:400;
  line-height:1.7;
- color:rgba(247,243,235,.70);
+ color:var(--ink-2);
  text-wrap:balance;
  letter-spacing:0;
  max-width:min(52cqw,680px);
@@ -2184,43 +2160,43 @@
 }
 
 .ns-contact .brief h3, .ns-contact .brief dt {
- font-family:"Geist Mono",ui-monospace,Menlo,monospace;
+ font-family:"Geist Mono";
  font-weight:400;
  letter-spacing:.16em;
  text-transform:uppercase;
 }
 
-.ns-contact .brief h3 { color:rgba(247,243,235,.82); }
+.ns-contact .brief h3 { color:var(--ink-2); }
 
-.ns-contact .brief dt { color:rgba(247,243,235,.60); opacity:1; }
+.ns-contact .brief dt { color:var(--ink-3); opacity:1; }
 
-.ns-contact .brief dd { font-family:"Satoshi",system-ui,sans-serif; font-weight:500; color:rgba(247,243,235,.92); }
+.ns-contact .brief dd { font-family:"Satoshi"; font-weight:500; color:var(--ink-1); }
 
 
 
 .ns-contact .footer .notes h3, .ns-contact .footer .foot-h {
- font-family:"Geist Mono",ui-monospace,Menlo,monospace;
+ font-family:"Geist Mono";
  font-size:11px;
  font-weight:400;
  line-height:1.4;
  letter-spacing:.18em;
  text-transform:uppercase;
- color:rgba(247,243,235,.45);
+ color:var(--ink-3);
  text-shadow:none;
 }
 
 .ns-contact .footer .notes li, .ns-contact .footer .notes .where, .ns-contact .footer .notes .else a, .ns-contact .footer .foot-desc, .ns-contact .footer .foot-links a, .ns-contact .footer .foot-social a, .ns-contact .footer .foot-contact, .ns-contact .footer .foot-contact a {
- font-family:"Satoshi",system-ui,sans-serif;
+ font-family:"Satoshi";
  font-weight:400;
  line-height:1.6;
- color:rgba(247,243,235,.75);
+ color:var(--ink-2);
  letter-spacing:0;
  text-shadow:0 1px 0 rgba(0,0,0,.8);
  text-wrap:pretty;
 }
 
 .ns-contact .notes .n {
- color:rgba(255,112,73,.88);
+ color:#FF4D1A;
  font-weight:400;
  font-size:11px;
  line-height:1.6;
@@ -2246,7 +2222,7 @@
 }
 
 .ns-contact .footer a:not(.foot-cta):not(.foot-brand):hover, .ns-contact .footer a:not(.foot-cta):not(.foot-brand):focus-visible, .ns-contact .form-note a:hover, .ns-contact .form-note a:focus-visible {
- color:rgba(247,243,235,.94);
+ color:var(--ink-1);
  text-decoration-color:rgba(255,77,26,.78);
  outline:none;
 }
@@ -2254,7 +2230,7 @@
 .ns-contact .foot-brand {
  font-weight:650;
  letter-spacing:-.02em;
- color:rgba(247,243,235,.92);
+ color:var(--ink-1);
 }
 
 .ns-contact .foot-brand svg { filter:none; }
@@ -2269,9 +2245,9 @@
 .ns-contact .foot-brand:hover span, .ns-contact .foot-brand:focus-visible span { text-decoration-color:rgba(255,77,26,.78); }
 
 .ns-contact .foot-cta {
- font-family:"Satoshi",system-ui,sans-serif;
+ font-family:"Satoshi";
  font-weight:550;
- color:rgba(247,243,235,.92);
+ color:var(--ink-1);
  border-radius:7px;
  background:
    repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
@@ -2287,7 +2263,7 @@
 
 .ns-contact .foot-cta:hover, .ns-contact .foot-cta:focus-visible {
  outline:none;
- color:#fff4e6;
+ color:var(--ink-1);
  text-decoration:underline;
  text-decoration-color:rgba(255,77,26,.75);
  text-underline-offset:.28em;
@@ -2302,8 +2278,8 @@
 .ns-contact .foot-brand:focus-visible { outline:none; }
 
 .ns-contact .legal {
- font-family:"Satoshi",system-ui,sans-serif;
- color:rgba(247,243,235,.52);
+ font-family:"Satoshi";
+ color:var(--ink-3);
  letter-spacing:.005em;
 }
 
@@ -2393,7 +2369,7 @@
 
  .ns-contact .m-field:has(.well:focus-within) .well-contour { opacity:1; }
 
- .ns-contact .m-field:has(.well.is-invalid) .well-contour { opacity:1; color:#c96b4c; }
+ .ns-contact .m-field:has(.well.is-invalid) .well-contour { opacity:1; color:#FF4D1A; }
 
 }
 
@@ -2438,18 +2414,14 @@
 
 
 .ns-contact .err, .ns-contact .err.pc, .ns-contact #ns-contact-error-summary .err.pc, .ns-contact .m-field .err {
- font-family:"Satoshi",system-ui,sans-serif;
+ font-family:"Satoshi";
  font-size:12px;
  font-weight:500;
  line-height:1.45;
  letter-spacing:.002em;
- color:transparent;
- -webkit-text-fill-color:transparent;
- background-image:linear-gradient(100deg,#e6a58c,#f0b49d 45%,#e3a184);
- -webkit-background-clip:text;
- background-clip:text;
  text-shadow:none;
- filter:url(#ns-contact-engrave-error);
+ color:var(--vermilion);
+ -webkit-text-fill-color:var(--vermilion);
 }
 
 .ns-contact .err::before {
@@ -2484,21 +2456,21 @@
 }
 
 .ns-contact .form-note {
- font-family:"Satoshi",system-ui,sans-serif;
- color:rgba(247,243,235,.72);
+ font-family:"Satoshi";
+ color:var(--ink-2);
  font-weight:400;
 }
 
-.ns-contact .form-note a { color:rgba(247,243,235,.86); }
+.ns-contact .form-note a { color:var(--ink-2); }
 
 .ns-contact .status {
- font-family:"Satoshi",system-ui,sans-serif;
+ font-family:"Satoshi";
  font-weight:450;
- color:rgba(247,243,235,.88);
+ color:var(--ink-2);
  text-shadow:0 -1px 0 rgba(0,0,0,.9),0 1px 0 rgba(255,236,214,.16);
 }
 
-.ns-contact .status[data-tone="error"] { color:#eeb09a; }
+.ns-contact .status[data-tone="error"] { color:var(--ink-2); }
 
 .ns-contact .status[data-tone="ok"]::before, .ns-contact .status[data-tone="error"]::before {
  width:5px;height:5px;
@@ -2572,10 +2544,11 @@
 .ns-contact footer h4,
 .ns-contact .ft-head,
 .ns-contact .ft-kicker,
-.ns-contact .foot-h { color: var(--ink-2) !important; opacity: 1 !important; }
+.ns-contact .foot-h { color: var(--ink-1) !important; opacity: 1 !important; }
 .ns-contact input::placeholder,
 .ns-contact textarea::placeholder { color: var(--ink-4) !important; opacity: 1 !important; }
 
+.ns-contact .ns-service-area { margin: 12px 0 0; max-width: 38ch; font-family: "Satoshi"; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); }
 </style>
 <script is:inline>
 

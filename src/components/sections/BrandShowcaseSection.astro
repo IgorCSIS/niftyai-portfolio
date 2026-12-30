@@ -42,7 +42,7 @@
       <div class="brand" data-brand="nifty">
         <div class="deboss deboss-aa font-syne">Aa</div>
         <div class="deboss deboss-line font-syne">Websites that feel built, not templated.</div>
-        <div class="deboss deboss-font">Syne</div>
+        <div class="deboss deboss-font">Clash Display</div>
       </div>
       <div class="brand is-hidden" data-brand="ridgeview">
         <div class="deboss deboss-aa font-fraunces">Aa</div>
@@ -436,7 +436,7 @@
 
     <div class="caption" id="ns-bs-caption">
       <span class="caption-title" id="ns-bs-captionTitle">Nifty Studio</span>
-      <span class="caption-detail" id="ns-bs-captionDetail">Mark, type and material</span>
+      <span class="caption-detail" id="ns-bs-captionDetail">My own studio brand.</span>
     </div>
     <div class="sr-only" id="ns-bs-brandPanel" role="group" aria-label="Selected brand"></div>
     <div class="sr-only" aria-live="polite" id="ns-bs-live"></div>
@@ -456,9 +456,9 @@
       --vermilion-mid: #FF6A3D;
       --vermilion-hot: #FFB199;
       --bone: #F7F3EB;
-      --caption-title: #F2EEE9;
-      --caption-detail: #A8A29B;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --caption-title: var(--ink-1);
+      --caption-detail: var(--ink-3);
+      --font-sans: "Satoshi";
       --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-sink: cubic-bezier(0.55, 0, 0.8, 0.4);
 
@@ -477,8 +477,8 @@
       width: 100%;
       min-height: 100%;
       background-color: var(--stage-deep);
-      color: var(--bone);
-      font-family: var(--font-sans);
+      color: var(--ink-1);
+      font-family: "Satoshi";
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
@@ -530,7 +530,7 @@
     .ns-bs .section-heading {
       position: absolute;
       z-index: 12;
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: clamp(32px, 3.4vw, 50px);
       font-weight: 400;
       letter-spacing: -0.022em;
@@ -720,7 +720,7 @@
 
     
     .ns-bs .deboss {
-      color: rgba(14, 12, 10, 0.62);
+      color: #090807;
       text-shadow:
         0 calc(-1.6 * var(--s) * 1px) calc(1.4 * var(--s) * 1px) rgba(0, 0, 0, 0.72),
         0 calc(-0.6 * var(--s) * 1px) 0 rgba(0, 0, 0, 0.45),
@@ -730,7 +730,7 @@
 
     
     .ns-bs .deboss-aa {
-      color: #d2c8b9;
+      color: var(--ink-2);
       text-shadow: none;
       filter: url("#ns-bs-ceramicDeboss");
       padding: 0.04em 0.06em 0.08em;
@@ -738,19 +738,19 @@
     }
 
     .ns-bs .deboss-line, .ns-bs .deboss-font {
-      color: #c4baac;
+      color: var(--ink-2);
       text-shadow:
         0 -1px 1px rgba(0, 0, 0, 0.9),
         0 1px 0 rgba(255, 235, 218, 0.25);
     }
 
-    .ns-bs .deboss-font { color: #b1a798; }
+    .ns-bs .deboss-font { color: var(--ink-3); }
 
-    .ns-bs .font-syne { font-family: "Clash Display", var(--font-sans); font-weight: 700; }
+    .ns-bs .font-syne { font-family: "Clash Display"; font-weight: 700; }
 
-    .ns-bs .font-fraunces { font-family: "Fraunces", Georgia, serif; font-weight: 560; font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 120; }
+    .ns-bs .font-fraunces { font-family: "Clash Display"; font-weight: 560; font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 120; }
 
-    .ns-bs .font-inter { font-family: "Inter", var(--font-sans); font-weight: 600; }
+    .ns-bs .font-inter { font-family: "Satoshi"; font-weight: 600; }
 
     .ns-bs .deboss-line.font-syne { font-weight: 600; }
 
@@ -758,7 +758,7 @@
 
     .ns-bs .deboss-line.font-inter { font-weight: 500; }
 
-    .ns-bs .deboss-font { font-family: var(--font-sans); font-weight: 500; }
+    .ns-bs .deboss-font { font-family: "Satoshi"; font-weight: 500; }
 
 
     
@@ -799,16 +799,16 @@
       right: calc(12 * var(--s) * 1px);
       bottom: calc(9 * var(--s) * 1px);
       z-index: 4;
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: max(12px, calc(17 * var(--s) * 1px));
       font-weight: 500;
       letter-spacing: 0.08em;
       line-height: 1;
     }
 
-    .ns-bs .swatch--light .swatch-hex { color: rgba(20, 16, 12, 0.62); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); }
+    .ns-bs .swatch--light .swatch-hex { color: #090807; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); }
 
-    .ns-bs .swatch--dark .swatch-hex { color: rgba(255, 244, 236, 0.70); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45); }
+    .ns-bs .swatch--dark .swatch-hex { color: var(--ink-2); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45); }
 
 
     
@@ -1084,12 +1084,12 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      font-family: var(--font-sans);
+      font-family: "Satoshi";
       font-size: 12px;
       font-weight: 500;
       letter-spacing: .015em;
       line-height: 1;
-      color: #c9c1b6;
+      color: var(--ink-2);
       cursor: pointer;
       white-space: nowrap;
       border-radius: 2px;
@@ -1099,9 +1099,9 @@
 
     .ns-bs .detent.is-dragging, .ns-bs .detent.is-dragging .detent-key { cursor: grabbing; }
 
-    .ns-bs .detent-key:hover { color: #f4efe8; }
+    .ns-bs .detent-key:hover { color: var(--ink-1); }
 
-    .ns-bs .detent-key[aria-checked="true"] { color: #fff8ee; }
+    .ns-bs .detent-key[aria-checked="true"] { color: var(--ink-1); }
 
     .ns-bs .key-notch {
       position: absolute;
@@ -1329,7 +1329,7 @@
 .ns-bs { background: #090807; }
 
 .ns-bs .ns-bs-footer-cta { position: relative; z-index: 6; text-align: center; padding: 0.75rem 1rem 2.5rem; }
-.ns-bs .ns-bs-price-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.15rem; border-radius: 999px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; color: var(--ink-1); text-decoration: none; border: 1px solid rgba(247,243,235,0.22); transition: border-color 180ms ease; }
+.ns-bs .ns-bs-price-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.15rem; border-radius: 999px; font-family: "Satoshi"; font-size: 0.9rem; font-weight: 500; color: var(--ink-1); text-decoration: none; border: 1px solid rgba(247,243,235,0.22); transition: border-color 180ms ease; }
 .ns-bs .ns-bs-price-link:hover { border-color: var(--vermilion); }
 
 </style>
@@ -1362,9 +1362,9 @@
     var MOB_PARTS = {"ns-bs-glass": {"x0": 1113, "y0": 497, "tx": 231, "ty": 18, "k": 0.6854838709677419}, "left": {"x0": 649, "y0": 584, "tx": 78, "ty": 556, "k": 0.6282245827010622}, "right": {"x0": 1645, "y0": 584, "tx": 455, "ty": 556, "k": 0.6282245827010622}};
 
     var BRANDS = [
-      { id: "nifty", name: "Nifty Studio", detail: "Mark, type and material", accent: "#FF4D1A", rgb: "255, 77, 26" },
-      { id: "ridgeview", name: "Ridgeview Remodeling", detail: "Mark, type and material", accent: "#E39A3C", rgb: "227, 154, 60" },
-      { id: "hyper", name: "HyperReceipt", detail: "Mark, type and material", accent: "#97FCE4", rgb: "151, 252, 228" }
+      { id: "nifty", name: "Nifty Studio", detail: "My own studio brand.", accent: "#FF4D1A", rgb: "255, 77, 26" },
+      { id: "ridgeview", name: "Ridgeview Remodeling", detail: "Demo brand for a remodeler.", accent: "#E39A3C", rgb: "227, 154, 60" },
+      { id: "hyper", name: "HyperReceipt", detail: "Brand for a tool I am building.", accent: "#97FCE4", rgb: "151, 252, 228" }
     ];
 
     var section = document.getElementById("ns-bs-brandSystems");
