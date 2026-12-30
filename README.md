@@ -1,165 +1,121 @@
 <div align="center">
 
-![Igor Lima of Nifty Studio: branding, websites, and automation in San Diego](public/images/og-image.png)
+<img src="public/images/og-image.png" alt="Nifty Studio: brand and websites for local businesses that want more calls" width="100%" />
 
-# Igor Lima / Nifty Studio
+# Nifty Studio
 
-**Custom branding, vector logos, and interactive websites for San Diego and East County businesses. Local SEO, AI Search, and Python automation.**
+**Brand and websites for local businesses that want more calls.**
 
-### [Live site](https://niftyai-portfolio.pages.dev/)
+Custom logos, brand systems, interactive websites, local SEO, AI Search setup, and Python workflow automation for businesses in El Cajon, East County, and San Diego.
 
-[Start a project](https://niftyai-portfolio.pages.dev/#contact) / [Work](https://niftyai-portfolio.pages.dev/#work) / [Packages](https://niftyai-portfolio.pages.dev/#packages)
+### [niftystudio.pages.dev](https://niftystudio.pages.dev/)
 
-![Astro](https://img.shields.io/badge/Astro-4-FF5D01?logo=astro&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Cloudflare Pages](https://img.shields.io/badge/Hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflare&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-22D3EE)
+[Get a fixed quote](https://niftystudio.pages.dev/#contact) · [Selected work](https://niftystudio.pages.dev/#work) · [Services](https://niftystudio.pages.dev/#services) · [Packages](https://niftystudio.pages.dev/#packages)
+
+![Astro](https://img.shields.io/badge/Astro-4-090807?style=flat-square&logo=astro&logoColor=FF4D1A)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-090807?style=flat-square&logo=tailwindcss&logoColor=FF4D1A)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-090807?style=flat-square&logo=typescript&logoColor=FF4D1A)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-Live-FF4D1A?style=flat-square&logo=cloudflarepages&logoColor=090807)
+![License](https://img.shields.io/badge/License-MIT-090807?style=flat-square)
 
 </div>
 
-## What this is
+## What Nifty Studio is
 
-A flagship services site for Igor Lima, operating as Nifty Studio. Static Astro, deployed to Cloudflare Pages. The page has one job: a stranger should know within three seconds that this studio draws brands and builds websites that win local search, and that Python automation is available when the week is the real problem.
-
-English, Portuguese, Spanish. Based in El Cajon, California. Remote US clients welcome.
+Nifty Studio is the design and engineering studio of Igor Lima, based in El Cajon, California. Every project comes with a fixed quote, direct communication in English, Portuguese, or Spanish, and full ownership of all source files, logos, and code at handover.
 
 Contact: [niftystudiodesigns@gmail.com](mailto:niftystudiodesigns@gmail.com)
 
-## The offer
+## Services and fixed ranges
 
-| Package | Price | Time | What you get |
-|---|---|---|---|
-| Brand + Flagship Site | $750 to $1,000 | About 10 to 14 days | Vector logo pack, brand guide, interactive Astro site, lead form, $0/mo hosting. |
-| Full Local Authority | $1,200 to $1,800 | About 2 to 3 weeks | Everything above plus service and city pages, schema, listing sync checklist, QR review card. |
-| Care Plan | $75 to $150/mo | Month to month | Photo and review updates, seasonal promos, listing upkeep. |
-| Automation audit | $500 | About one week | Written map of repetitive workflows, ranked plan, fixed prices. Credited toward the first build. |
-| Automation build | $2,000 to $5,000 | Two to four weeks | One item off the audit, handed over with the code and documentation. |
+All prices on the live site read from a single source of truth in `src/data/site.ts`.
 
-## Featured work
-
-The live site is the canonical list, rendered from `work.projects` in `src/data/site.ts`.
-
-Studio showcases and live tools, not client case studies:
-
-- Ridgeview Remodeling
-- Instant Lead Response
-- Lead Follow-up
-- Review Ask
-- Job Cost Odd-One-Out
-- NiftyStats
-- MASTER Prompt Library
-
-See them at https://niftyai-portfolio.pages.dev/#work
-
-Dedicated service pages:
-
-- https://niftyai-portfolio.pages.dev/branding/
-- https://niftyai-portfolio.pages.dev/websites/
-
-More at [github.com/IgorCSIS](https://github.com/IgorCSIS).
+| Service or package | Range | Typical timeline |
+|---|---|---|
+| Brand + Vector Logo Kit | $350 to $500 | 4 to 6 days |
+| Interactive Flagship Site | $400 to $550 | 5 to 8 days |
+| Local SEO + AI Search Setup | $450 to $800 | 4 to 7 days |
+| Brand + Flagship Site package | $750 to $1,000 | About 10 to 14 days |
+| Full Local Authority package | $1,200 to $1,800 | About 2 to 3 weeks |
+| Care Plan (optional) | $75 to $150/mo | Month to month |
+| Workflow Automation audit | $500 (credited toward first build) | About one week |
+| Custom automation build | $2,000 to $5,000 | Two to four weeks |
 
 ## Stack
 
 | Layer | Choice |
 |---|---|
 | Static site generator | Astro 4 |
-| Styling | Tailwind CSS 3 |
-| Typed scripts | TypeScript 5 |
-| Motion | GSAP 3.13+ (ScrollTrigger, SplitText, DrawSVG) and Lenis |
-| Contact form | Web3Forms (free tier) |
-| Hosting | Cloudflare Pages |
-| CI / Deploy | Cloudflare Pages |
-| Structured data | JSON-LD (Person, ProfessionalService, Service catalog, FAQPage) |
+| Styling | Tailwind CSS 3 plus scoped section stylesheets |
+| Typed data and scripts | TypeScript 5 (`src/data/site.ts` as single source of truth) |
+| Fonts | Self-hosted WOFF2 (Clash Display, Satoshi, Geist Mono; Fraunces and Inter for brand specimens; licenses in `public/fonts/LICENSES/`) |
+| Media | Local WebP plates and sprites with lazy loading below the fold |
+| Contact form | Web3Forms POST with hidden brief fields and honeypot |
+| Hosting | Cloudflare Pages (`https://niftystudio.pages.dev/`) |
+| Structured data | JSON-LD (`Person`, `ProfessionalService`, `FAQPage`) |
 
-No UI framework and no client framework. Client JavaScript covers nav, motion, the before/after slider, the brand systems showcase, the quote estimator, and the contact form.
+## Local development and build
 
-## Run locally
-
-Requires Node 18 or newer (built on Node 22).
+Requires Node 20 or newer.
 
 ```bash
-npm install
+npm ci
 
-# Dev server at http://localhost:4321/
+# Start local dev server at http://localhost:4321/
 npm run dev
 
-# Production build, then serve dist/ exactly as Cloudflare Pages will
+# Build static output to dist/
 npm run build
+
+# Preview the production build locally
 npm run preview
 ```
 
-## Project layout
+## Deployment notes
+
+- **Production host:** Cloudflare Pages at `https://niftystudio.pages.dev/`.
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Environment variables:** `SITE_URL=https://niftystudio.pages.dev` (also set as the default in `astro.config.mjs`).
+- **Legacy GitHub Pages URL:** `https://igorcsis.github.io/niftyai-portfolio/` is retired in favor of `https://niftystudio.pages.dev/`. A static redirect (`index.html` and `404.html`) is prepared for the `gh-pages` branch so old links forward cleanly without requiring GitHub Actions.
+
+## Project structure
 
 ```
 niftyai-portfolio/
-├── public/                # favicon, robots.txt, images/og-image.png, work previews
+├── public/
+│   ├── fonts/               # Self-hosted WOFF2 fonts loaded once site-wide
+│   ├── images/
+│   │   ├── og-image.png     # Social preview card (1200x630)
+│   │   ├── sections/        # Optimized WebP plates and sprites per section
+│   │   └── work/            # Project thumbnails
+│   ├── favicon.svg
+│   └── robots.txt
 ├── scripts/
-│   └── og-image.html      # source for the OG card, rendered to PNG
+│   └── og-image.html        # Source HTML for public/images/og-image.png
 ├── src/
-│   ├── components/        # one file per page section
-│   ├── data/site.ts       # ALL page copy lives here
-│   ├── layouts/           # Layout.astro: head, meta, JSON-LD, shell
-│   ├── pages/             # index, branding, websites
-│   ├── scripts/           # nav, motion, form, transform, estimator
-│   └── styles/global.css  # design tokens, type scale, surfaces, buttons
+│   ├── components/
+│   │   ├── Nav.astro        # Desktop nav shell, mobile dock, and menu sheet
+│   │   ├── Footer.astro     # Footer for subpages (/branding/, /websites/)
+│   │   └── sections/        # Scoped Astro section components (Hero through Contact)
+│   ├── data/
+│   │   └── site.ts          # Single source of truth for copy, prices, work, and FAQs
+│   ├── layouts/
+│   │   └── Layout.astro     # Head, font preloads, OG meta, and JSON-LD
+│   ├── lib/
+│   │   └── paths.ts         # Base-path and canonical URL helpers
+│   ├── pages/
+│   │   ├── index.astro      # Main landing page
+│   │   ├── branding.astro   # Branding detail page
+│   │   └── websites.astro   # Websites detail page
+│   ├── scripts/             # Typed client helpers
+│   └── styles/
+│       ├── fonts.css        # Site-wide @font-face declarations
+│       └── global.css       # Shared tokens and subpage styles
 ├── astro.config.mjs
-├── tailwind.config.mjs
-└── .github/workflows/     # Pages deploy
+├── package.json
+└── tailwind.config.mjs
 ```
-
-## Editing content
-
-Almost every edit is a one-line change in `src/data/site.ts`.
-
-| What | Where in `src/data/site.ts` |
-|---|---|
-| Name, studio, city, email, Web3Forms key | `site` |
-| Page title, description, keywords | `meta` |
-| Nav links | `nav` |
-| Headline, subcopy, CTAs, Ridgeview panel | `hero` |
-| Before/after stages | `transform` |
-| Curated brand systems showcase | `showcase` |
-| Quote estimator cards and package ranges | `estimator` |
-| Brand and site packages | `packages` |
-| Automation lane | `automation` |
-| Case studies and preview images | `work.projects` |
-| Bio, facts, stack chips | `about` |
-| FAQ questions | `faq` |
-| Contact copy and form options | `contact` |
-| Branding and websites service pages | `brandingPage`, `websitesPage` |
-
-Before editing copy, read [CONVENTIONS.md](CONVENTIONS.md). No em dashes in user-facing copy, no invented testimonials or metrics.
-
-### Regenerating the OG image
-
-```bash
-npx playwright screenshot --viewport-size=1200,630 scripts/og-image.html public/images/og-image.png
-```
-
-## Contact form
-
-The form posts to Web3Forms at `https://api.web3forms.com/submit` using the public access key in `src/data/site.ts`. Mail lands at `niftystudiodesigns@gmail.com`. A hidden `botcheck` field is the honeypot. `src/scripts/form.ts` upgrades the form to an inline fetch submit with field-level validation.
-
-The public email is the fallback if the form does not go through.
-
-## Deploy
-
-Production is hosted on Cloudflare Pages.
-
-Production URL: `https://niftyai-portfolio.pages.dev/`
-
-`SITE_URL` and `BASE_PATH` can override the defaults in `astro.config.mjs` if a build ever needs a different origin or subpath.
-
-## Accessibility and performance notes
-
-- Every interactive target is at least 48px tall
-- Visible focus rings, and a skip link as the first tab stop
-- `prefers-reduced-motion` skips Lenis and GSAP entrances so every element renders immediately
-- Above-the-fold copy stays visible if JavaScript is slow or disabled
-- The FAQ is built on `<details>`, so it works with JavaScript disabled
-- Sticky mobile CTA bar after the hero
-- Work previews are compressed WebP screenshots of the live projects
 
 ## License
 

@@ -1,37 +1,24 @@
 ---
-/**
- * Home page.
- *
- * Order follows the questions a stranger asks:
- *   Hero, trust, transformation, lanes, work, estimator, packages,
- *   automation, about, FAQ, contact.
- */
 import Layout from "@layouts/Layout.astro";
-import Hero from "@components/Hero.astro";
-import TrustStrip from "@components/TrustStrip.astro";
-import Transform from "@components/Transform.astro";
-import Showcase from "@components/Showcase.astro";
-import Lanes from "@components/Lanes.astro";
-import Work from "@components/Work.astro";
-import Estimator from "@components/Estimator.astro";
-import Packages from "@components/Packages.astro";
-import Automation from "@components/Automation.astro";
-import About from "@components/About.astro";
-import Faq from "@components/Faq.astro";
-import Contact from "@components/Contact.astro";
+import HeroSection from "@components/sections/HeroSection.astro";
+import BeforeAfterSection from "@components/sections/BeforeAfterSection.astro";
+import WorkSection from "@components/sections/WorkSection.astro";
+import ServicesSection from "@components/sections/ServicesSection.astro";
+import EstimatorSection from "@components/sections/EstimatorSection.astro";
+import BrandShowcaseSection from "@components/sections/BrandShowcaseSection.astro";
+import InterfaceStudiesSection from "@components/sections/InterfaceStudiesSection.astro";
+import AboutFaqSection from "@components/sections/AboutFaqSection.astro";
+import ContactSection from "@components/sections/ContactSection.astro";
 ---
 
-<Layout includeFaq={true}>
-  <Hero />
-  <TrustStrip />
-  <Transform />
-  <Showcase />
-  <Lanes />
-  <Work />
-  <Estimator />
-  <Packages />
-  <Automation />
-  <About />
-  <Faq />
-  <Contact />
+<Layout includeFaq={true} isHome={true}>
+  <HeroSection />
+  <BeforeAfterSection />
+  <WorkSection />
+  <ServicesSection />
+  <EstimatorSection />
+  <BrandShowcaseSection />
+  <InterfaceStudiesSection />
+  <AboutFaqSection />
+  <ContactSection />
 </Layout>

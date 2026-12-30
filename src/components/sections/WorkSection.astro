@@ -1,0 +1,922 @@
+---
+
+---
+<div class="ns-sec ns-work ns-sec--defer">
+<section class="work" id="work" aria-labelledby="ns-work-workTitle">
+    <div class="head-m">
+      <p class="label">Selected work</p>
+      <h2 class="title" id="ns-work-workTitle">Live work you can open and judge.</h2>
+      <p class="intro">Sharp previews of the real projects, not a wall of text. The contractor pieces follow one East County job from the first enquiry through the books.</p>
+    </div>
+
+    <div class="scene-wrap" id="ns-work-sceneWrap">
+      <div class="scene" id="ns-work-scene">
+        <img class="plate" id="ns-work-plate" src="/images/sections/work/img-00.webp" alt="" aria-hidden="true" width="2720" height="1530" draggable="false" loading="lazy" decoding="async">
+        <canvas id="ns-work-gl" aria-hidden="true"></canvas>
+        <img class="hl" id="ns-work-hl" src="/images/sections/work/img-01.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
+        <a class="front-link" id="ns-work-frontLink" href="https://ridgeview-demo.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open the demo: Ridgeview Remodeling"></a>
+        <div class="dial" id="ns-work-dial" role="slider" tabindex="0" aria-label="Optical iris dial, turn to bring the next project forward" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-valuetext="Ridgeview Remodeling" aria-orientation="horizontal"></div>
+        
+      </div>
+    </div>
+
+    <div class="panel" id="ns-work-panel">
+      <div class="head-d" id="ns-work-headD">
+        <p class="label">Selected work</p>
+        <h2 class="title" id="ns-work-workTitleD">Live work you can open and judge.</h2>
+        <p class="intro">Sharp previews of the real projects, not a wall of text. The contractor pieces follow one East County job from the first enquiry through the books.</p>
+      </div>
+      <div class="stack" id="ns-work-stack">
+        <div class="pinfo" id="ns-work-pinfo"></div>
+      </div>
+    </div>
+
+    <div class="also" id="ns-work-also">
+      <p class="also-title">Also built</p>
+      <ul>
+        <li><b>NiftyVid</b><span> / Video generation tooling and pipelines</span></li>
+        <li><b>PolicyGuard</b><span> / Defensive log classifier compiled into a DFA</span></li>
+      </ul>
+    </div>
+
+    <p class="sr-only" id="ns-work-live" aria-live="polite"></p>
+    <div class="film-grain" aria-hidden="true"></div>
+  </section>
+</div>
+
+<style is:global>
+
+    
+    
+    
+    
+    .ns-work {
+      --stage: #090807;
+      --vermilion: #FF4D1A;
+      --vermilion-soft: #FF7A52;
+      --bone: #F7F3EB;
+      --mist: #BDB4A6;
+      --s: 0.5;
+    }
+
+    .ns-work *, .ns-work *::before, .ns-work *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .ns-work { background: var(--stage); }
+
+    .ns-work {
+      background: var(--stage);
+      color: var(--bone);
+      font-family: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    .ns-work a { color: inherit; }
+
+    .ns-work button { font: inherit; color: inherit; background: none; border: 0; }
+
+    .ns-work img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+
+    .ns-work .sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    .ns-work .work {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--stage);
+    }
+
+    .ns-work .scene { position: absolute; left: 0; top: 0; }
+
+    .ns-work .scene img.plate { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+    .ns-work .scene canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .ns-work .scene img.hl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .ns-work .front-link {
+      position: absolute;
+      left: 0; top: 0;
+      display: block;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+      touch-action: pan-y;
+    }
+
+    .ns-work .front-link:focus-visible { outline: 2px solid var(--vermilion-soft); outline-offset: 3px; }
+
+    .ns-work .dial {
+      position: absolute;
+      border-radius: 50%;
+      cursor: grab;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    .ns-work .dial.is-drag { cursor: grabbing; }
+
+    .ns-work .dial:focus-visible { outline: none; }
+
+    .ns-work .dial:focus-visible::after {
+      content: "";
+      position: absolute;
+      left: 8.64%;
+      top: 10.0%;
+      width: 84.85%;
+      height: 51.35%;
+      border-radius: 50%;
+      border: 2px solid var(--vermilion-soft);
+      box-shadow: 0 0 10px rgba(255, 122, 82, 0.55), inset 0 0 6px rgba(255, 122, 82, 0.35);
+      pointer-events: none;
+    }
+
+    .ns-work .dial-hint {
+      position: absolute;
+      transform: translate(-50%, 0);
+      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(214, 204, 190, 0.66);
+      pointer-events: none;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.8);
+    }
+
+
+    .ns-work .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--vermilion-soft);
+    }
+
+    .ns-work .label::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; opacity: 0.8; }
+
+    .ns-work h2.title {
+      font-family: "Clash Display", "Satoshi", sans-serif;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--bone);
+      text-wrap: balance;
+    }
+
+    .ns-work .intro { color: var(--mist); line-height: 1.55; text-wrap: pretty; }
+
+
+    .ns-work .panel { position: absolute; z-index: 12; }
+
+    .ns-work .panel .stack { position: relative; }
+
+    .ns-work .pinfo {
+      transition: opacity 420ms ease, transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 420ms ease;
+    }
+
+    .ns-work .pinfo.is-out { opacity: 0; transform: translateY(-6px); filter: blur(3px); }
+
+    .ns-work .pinfo.is-in { opacity: 0; transform: translateY(8px); filter: blur(3px); transition: none; }
+
+    .ns-work .pmeta {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(214, 204, 190, 0.78);
+    }
+
+    .ns-work .pmeta .status { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+    .ns-work .pmeta .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--bone); opacity: 0.75; }
+
+    .ns-work .pmeta .status.is-live::before { background: var(--vermilion); opacity: 1; box-shadow: 0 0 8px rgba(255, 77, 26, 0.7); }
+
+    .ns-work .pname {
+      margin-top: 10px;
+      font-family: "Clash Display", "Satoshi", sans-serif;
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--bone);
+    }
+
+    .ns-work .ptag { margin-top: 10px; color: #D8D0C3; line-height: 1.5; }
+
+    .ns-work .plinks { margin-top: 16px; display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+
+    .ns-work .plinks a { position: relative; text-decoration: none; font-weight: 600; font-size: 15px; padding-bottom: 3px; }
+
+    .ns-work .plinks a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: 0.5; transition: opacity 200ms ease; }
+
+    .ns-work .plinks a:hover::after { opacity: 1; }
+
+    .ns-work .plinks a.primary { color: var(--vermilion-soft); }
+
+    .ns-work .plinks a.secondary { color: rgba(247, 243, 235, 0.82); font-weight: 500; }
+
+    .ns-work .plinks a:focus-visible { outline: 2px solid var(--vermilion-soft); outline-offset: 4px; }
+
+
+    .ns-work .also {
+      position: absolute;
+      z-index: 12;
+      display: flex;
+      gap: 28px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .ns-work .also .also-title {
+      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(189, 180, 166, 0.9);
+    }
+
+    .ns-work .also ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 28px; }
+
+    .ns-work .also li { font-size: 14px; color: #CFC7BA; }
+
+    .ns-work .also li b { font-weight: 600; color: var(--bone); }
+
+    .ns-work .also li span { color: rgba(189, 180, 166, 0.95); }
+
+
+    .ns-work .film-grain {
+      position: absolute; inset: 0; z-index: 40; pointer-events: none;
+      opacity: 0.03; mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+
+    
+    .ns-work .work.is-mob .head-m { position: relative; z-index: 12; padding: 26px 20px 0; }
+
+    .ns-work .work.is-mob .panel { position: relative; padding: 0 20px; }
+
+    .ns-work .work.is-mob .scene-wrap { position: relative; width: 100%; touch-action: pan-y; }
+
+    .ns-work .work.is-mob .also { position: relative; padding: 0 20px 22px; flex-direction: column; gap: 10px; margin-top: 14px; }
+
+    .ns-work .work:not(.is-mob) .head-m { display: none; }
+
+    .ns-work .work.is-mob .head-d { display: none; }
+
+    .ns-work .work.is-mob .panel { margin-top: 18px; margin-bottom: 6px; }
+
+    .ns-work .work.is-mob .pname { font-size: 28px; }
+
+    .ns-work .work.is-mob .ptag { font-size: 15px; }
+
+    .ns-work .work.is-mob .scene-wrap { overflow: hidden; }
+
+    .ns-work .work.is-mob h2.title { font-size: 30px; margin-top: 12px; }
+
+    .ns-work .work.is-mob .intro { font-size: 14px; margin-top: 10px; }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .ns-work .pinfo { transition: none; }
+
+    }
+
+  
+.ns-work { background: #090807; }
+@media (max-width: 900px) {
+  .ns-work #work, .ns-work section { min-height: 0 !important; padding-bottom: 2.5rem !important; }
+}
+
+</style>
+<script is:inline>
+
+(function() {
+  var started = false;
+  function boot() {
+    if (started) return;
+    started = true;
+    
+  (function () {
+    "use strict";
+    var NAT_W = 2720, NAT_H = 1530;
+    // Inner glass face corners in plate pixels, order TL, TR, BR, BL. Slot 0 is the front block.
+    // Inner glass face corners in plate pixels, order TL, TR, BR, BL. Slot 0 is the front block. Right edges re-measured on each block own inner face.
+    var QUADS = [
+      [[1685.1, 628.7], [2178.8, 586.7], [2159.8, 1173.5], [1686.6, 1187.8]],
+      [[1343.0, 554.8], [1489.0, 541.3], [1489.0, 1008.2], [1347.5, 1013.8]],
+      [[1046.9, 491.3], [1199.0, 477.9], [1199.0, 882.5], [1047.7, 895.5]],
+      [[758.4, 437.9], [948.0, 423.9], [948.0, 827.5], [775.0, 838.0]],
+      [[533.2, 387.8], [721.0, 375.5], [721.0, 760.0], [530.0, 770.0]],
+    ];
+    var DIAL = { cx: 820, cy: 1215, rx: 330, ry: 185 };
+    var PROJECTS = [
+      { name: "Ridgeview Remodeling", tag: "Brand and lead-capture site for an East County remodeler", status: "Demo brand", live: false, img: "/images/sections/work/img-02.webp", alt: "Homepage preview of the Ridgeview Remodeling studio showcase", links: [{ label: "Open the demo", href: "https://ridgeview-demo.pages.dev/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/ridgeview-remodeling-demo" }] },
+      { name: "Instant Lead Response", tag: "Instant customer reply and owner SMS notify for trades", status: "Demo", live: false, img: "/images/sections/work/img-03.webp", alt: "Homepage preview of the Instant Lead Response demo", links: [{ label: "Open the demo", href: "https://igorcsis.github.io/instant-lead-response/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/instant-lead-response" }] },
+      { name: "Lead Follow-up", tag: "Same-day text and email drafts for contractor leads", status: "Live tool", live: true, img: "/images/sections/work/img-04.webp", alt: "Homepage preview of the Lead Follow-up browser tool", links: [{ label: "Open the tool", href: "https://igorcsis.github.io/lead-followup/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/lead-followup" }] },
+      { name: "Review Ask", tag: "The after-job Google review ask for trades", status: "Demo", live: false, img: "/images/sections/work/img-05.webp", alt: "Homepage preview of the Review Ask demo", links: [{ label: "Open the demo", href: "https://igorcsis.github.io/review-ask/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/review-ask" }] },
+      { name: "Job Cost Odd-One-Out", tag: "The closed-job cost check for trades", status: "Demo", live: false, img: "/images/sections/work/img-06.webp", alt: "Homepage preview of the Job Cost Odd-One-Out demo", links: [{ label: "Open the demo", href: "https://igorcsis.github.io/job-cost-odd-one-out/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/job-cost-odd-one-out" }] },
+      { name: "NiftyStats", tag: "Statistics in the browser, no install", status: "Live", live: true, img: "/images/sections/work/img-07.webp", alt: "Homepage preview of NiftyStats, statistics in the browser", links: [{ label: "Open NiftyStats", href: "https://igorcsis.github.io/niftystats/" }] },
+      { name: "MASTER Prompt Library", tag: "A working library of prompts used in client builds", status: "Live", live: true, img: "/images/sections/work/img-08.webp", alt: "Homepage preview of the MASTER Prompt Library", links: [{ label: "Open the library", href: "https://igorcsis.github.io/prompt-library/" }] }
+    ];
+    var N = PROJECTS.length;
+    var SLOTS = 5;
+    var TEX = 1000;
+
+    var work = document.getElementById("work");
+    var scene = document.getElementById("ns-work-scene");
+    var wrap = document.getElementById("ns-work-sceneWrap");
+    var canvas = document.getElementById("ns-work-gl");
+    var frontLink = document.getElementById("ns-work-frontLink");
+    var dial = document.getElementById("ns-work-dial");
+    var panel = document.getElementById("ns-work-panel");
+    var pinfo = document.getElementById("ns-work-pinfo");
+    var also = document.getElementById("ns-work-also");
+    var live = document.getElementById("ns-work-live");
+    var headM = work.querySelector(".head-m");
+
+    var reducedMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function reduced() { return reducedMQ.matches; }
+
+    var current = 0;
+    var mobile = false;
+    var map = { s: 1, ox: 0, oy: 0 };
+
+    // ---------- GL ----------
+    var gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: true }) || canvas.getContext("experimental-webgl");
+    var textures = [];
+    var prog, buf, loc = {};
+    var ready = false;
+
+    function shader(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    }
+    function initGL() {
+      if (!gl) return;
+      var vs = "attribute vec2 aPos; attribute vec2 aUV; uniform vec2 uRes; uniform float uPS; varying vec2 vUV; varying vec2 vPlate;" +
+        "void main(){ vec2 c = vec2(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0); gl_Position = vec4(c, 0.0, 1.0); vUV = aUV; vPlate = aPos / uPS; }";
+      var fs = "precision mediump float; varying vec2 vUV; varying vec2 vPlate; uniform sampler2D uTex; uniform float uAlpha; uniform float uDim; uniform float uBlur; uniform float uMask; uniform vec2 uC[8];float side(vec2 a, vec2 b, vec2 p){ return (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x); }float inQuad(vec2 a, vec2 b, vec2 c, vec2 d, vec2 p){ float s1 = side(a,b,p); float s2 = side(b,c,p); float s3 = side(c,d,p); float s4 = side(d,a,p); float eps = 0.6; return (s1 >= -eps && s2 >= -eps && s3 >= -eps && s4 >= -eps) || (s1 <= eps && s2 <= eps && s3 <= eps && s4 <= eps) ? 1.0 : 0.0; }void main(){ if (uMask > 1.5) { float m = inQuad(uC[0], uC[1], uC[2], uC[3], vPlate); m = max(m, inQuad(uC[4], uC[5], uC[6], uC[7], vPlate)); if (m < 0.5) discard; } else if (uMask > 0.5) { if (inQuad(uC[0], uC[1], uC[2], uC[3], vPlate) < 0.5) discard; } vec4 c = texture2D(uTex, vUV); float e = min(min(vUV.x, 1.0 - vUV.x), min(vUV.y, 1.0 - vUV.y)); float edge = smoothstep(0.0, 0.035 + uBlur, e); c *= uAlpha * edge; c.rgb *= uDim; gl_FragColor = c; }";
+      prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      loc.aPos = gl.getAttribLocation(prog, "aPos");
+      loc.aUV = gl.getAttribLocation(prog, "aUV");
+      loc.uRes = gl.getUniformLocation(prog, "uRes");
+      loc.uTex = gl.getUniformLocation(prog, "uTex");
+      loc.uAlpha = gl.getUniformLocation(prog, "uAlpha");
+      loc.uDim = gl.getUniformLocation(prog, "uDim");
+      loc.uBlur = gl.getUniformLocation(prog, "uBlur");
+      loc.uMask = gl.getUniformLocation(prog, "uMask");
+      loc.uPS = gl.getUniformLocation(prog, "uPS");
+      loc.uC = gl.getUniformLocation(prog, "uC");
+      buf = gl.createBuffer();
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      var loaded = 0;
+      PROJECTS.forEach(function (p, i) {
+        var img = new Image();
+        img.onload = function () {
+          var t = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          textures[i] = t;
+          loaded++;
+          if (loaded === N) { ready = true; drawScaled(); }
+        };
+        img.src = p.img;
+      });
+    }
+
+    // Solve homography from unit square to quad. Returns 3x3 row-major.
+    function homography(q) {
+      var x0 = q[0][0], y0 = q[0][1], x1 = q[1][0], y1 = q[1][1], x2 = q[2][0], y2 = q[2][1], x3 = q[3][0], y3 = q[3][1];
+      var dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+      var dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+      var a, b, c, d, e, f, g, h;
+      if (Math.abs(dx3) < 1e-9 && Math.abs(dy3) < 1e-9) {
+        a = x1 - x0; b = x2 - x1; c = x0;
+        d = y1 - y0; e = y2 - y1; f = y0;
+        g = 0; h = 0;
+      } else {
+        var den = dx1 * dy2 - dx2 * dy1;
+        g = (dx3 * dy2 - dx2 * dy3) / den;
+        h = (dx1 * dy3 - dx3 * dy1) / den;
+        a = x1 - x0 + g * x1; b = x3 - x0 + h * x3; c = x0;
+        d = y1 - y0 + g * y1; e = y3 - y0 + h * y3; f = y0;
+      }
+      return [a, b, c, d, e, f, g, h, 1];
+    }
+    function applyH(H, u, v) {
+      var w = H[6] * u + H[7] * v + H[8];
+      return [(H[0] * u + H[1] * v + H[2]) / w, (H[3] * u + H[4] * v + H[5]) / w];
+    }
+
+    // inset quad toward its center by a fraction
+    function insetQuad(q, k) {
+      var cx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4;
+      var cy = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
+      return q.map(function (p) { return [cx + (p[0] - cx) * (1 - k), cy + (p[1] - cy) * (1 - k)]; });
+    }
+    function lerpQuad(a, b, t) {
+      return a.map(function (p, i) { return [p[0] + (b[i][0] - p[0]) * t, p[1] + (b[i][1] - p[1]) * t]; });
+    }
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    var GRID = 14;
+    function drawPrint(projIdx, quadPlate, alpha, dim, blur, clip) {
+      if (!textures[projIdx]) return;
+      var q = insetQuad(quadPlate, 0.035).map(function (p) { return [p[0] * map.s, p[1] * map.s]; });
+      var H = homography(q);
+      var verts = [];
+      for (var j = 0; j < GRID; j++) {
+        for (var i = 0; i < GRID; i++) {
+          var u0 = i / GRID, u1 = (i + 1) / GRID, v0 = j / GRID, v1 = (j + 1) / GRID;
+          var p00 = applyH(H, u0, v0), p10 = applyH(H, u1, v0), p11 = applyH(H, u1, v1), p01 = applyH(H, u0, v1);
+          verts.push(p00[0], p00[1], u0, v0, p10[0], p10[1], u1, v0, p11[0], p11[1], u1, v1);
+          verts.push(p00[0], p00[1], u0, v0, p11[0], p11[1], u1, v1, p01[0], p01[1], u0, v1);
+        }
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STREAM_DRAW);
+      gl.enableVertexAttribArray(loc.aPos);
+      gl.vertexAttribPointer(loc.aPos, 2, gl.FLOAT, false, 16, 0);
+      gl.enableVertexAttribArray(loc.aUV);
+      gl.vertexAttribPointer(loc.aUV, 2, gl.FLOAT, false, 16, 8);
+      gl.bindTexture(gl.TEXTURE_2D, textures[projIdx]);
+      gl.uniform1i(loc.uTex, 0);
+      gl.uniform1f(loc.uAlpha, alpha);
+      gl.uniform1f(loc.uDim, dim);
+      gl.uniform1f(loc.uBlur, blur);
+      var cn = clip ? clip.length : 0;
+      gl.uniform1f(loc.uMask, cn);
+      if (cn) {
+        var cf = [];
+        for (var ci = 0; ci < 2; ci++) {
+          var cq = clip[Math.min(ci, cn - 1)];
+          for (var cj = 0; cj < 4; cj++) cf.push(cq[cj][0], cq[cj][1]);
+        }
+        gl.uniform2fv(loc.uC, new Float32Array(cf));
+      }
+      gl.uniform1f(loc.uPS, map.s);
+      gl.drawArrays(gl.TRIANGLES, 0, verts.length / 4);
+    }
+
+    // depth style per slot position (can be fractional during animation)
+    var DIM = [1.0, 0.97, 0.93, 0.87, 0.74];
+    var ALPHA = [0.97, 0.96, 0.94, 0.9, 0.8];
+    function slotStyle(pos) {
+      var i = Math.max(0, Math.min(SLOTS - 1, pos));
+      var a = Math.floor(i), b = Math.min(SLOTS - 1, a + 1), t = i - a;
+      return { dim: DIM[a] + (DIM[b] - DIM[a]) * t, alpha: ALPHA[a] + (ALPHA[b] - ALPHA[a]) * t, blur: 0.003 * Math.max(0, i - 1) };
+    }
+
+    // animation state
+    var anim = null; // { dir: 1 or -1, t0, dur, from }
+    var dialAngle = 0; // accumulated plane rotation in radians
+
+    function mod(n, m) { return ((n % m) + m) % m; }
+
+    function draw() {
+      if (!gl) return;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      if (!ready) return;
+      gl.useProgram(prog);
+      gl.uniform2f(loc.uRes, canvas.width, canvas.height);
+      var items = [];
+      if (!anim) {
+        for (var s = 0; s < SLOTS; s++) {
+          var st = slotStyle(s);
+          items.push({ clip: [QUADS[s]], p: mod(current + s, N), q: QUADS[s], depth: s, alpha: st.alpha, dim: st.dim, blur: st.blur });
+        }
+      } else {
+        var t = anim.t;
+        var e = ease(t);
+        if (anim.dir === 1) {
+          // prints in slots 1..4 move forward one slot; slot 0 print leaves forward and fades; new print enters slot 4
+          for (var s1 = 1; s1 < SLOTS; s1++) {
+            var stA = slotStyle(s1), stB1 = slotStyle(s1 - 1);
+            var pp = mod(anim.from + s1, N);
+            items.push({ clip: [QUADS[s1]], p: pp, q: QUADS[s1], depth: s1 + 0.01, alpha: stA.alpha * (1 - e), dim: stA.dim + (stB1.dim - stA.dim) * e, blur: stA.blur + (stB1.blur - stA.blur) * e });
+            items.push({ clip: [QUADS[s1 - 1]], p: pp, q: QUADS[s1 - 1], depth: s1 - 1 + 0.01, alpha: stB1.alpha * e, dim: stA.dim + (stB1.dim - stA.dim) * e, blur: stA.blur + (stB1.blur - stA.blur) * e });
+          }
+          var out = QUADS[0];
+          var oq = insetQuad(out, -0.10 * e);
+          var fo = Math.max(0, 1 - t * 2.6);
+          items.push({ clip: [QUADS[0]], p: mod(anim.from, N), q: oq, depth: -1, alpha: 0.96 * fo, dim: 1, blur: 0 });
+          var back = QUADS[SLOTS - 1];
+          var bq = insetQuad(back, 0.08 * (1 - e));
+          var stB = slotStyle(SLOTS - 1);
+          items.push({ clip: [QUADS[SLOTS - 1]], p: mod(anim.from + SLOTS, N), q: bq, depth: SLOTS, alpha: stB.alpha * Math.min(1, t * 1.8), dim: stB.dim, blur: stB.blur });
+        } else {
+          // reverse: prints in slots 0..3 move back one slot; slot 4 print leaves back and fades; previous print enters slot 0
+          for (var s2 = 0; s2 < SLOTS - 1; s2++) {
+            var stC = slotStyle(s2), stD = slotStyle(s2 + 1);
+            var pp2 = mod(anim.from + s2, N);
+            items.push({ clip: [QUADS[s2]], p: pp2, q: QUADS[s2], depth: s2 + 0.01, alpha: stC.alpha * (1 - e), dim: stC.dim + (stD.dim - stC.dim) * e, blur: stC.blur + (stD.blur - stC.blur) * e });
+            items.push({ clip: [QUADS[s2 + 1]], p: pp2, q: QUADS[s2 + 1], depth: s2 + 1 + 0.01, alpha: stD.alpha * e, dim: stC.dim + (stD.dim - stC.dim) * e, blur: stC.blur + (stD.blur - stC.blur) * e });
+          }
+          var last = QUADS[SLOTS - 1];
+          var lq = insetQuad(last, 0.08 * e);
+          var stL = slotStyle(SLOTS - 1);
+          items.push({ clip: [QUADS[SLOTS - 1]], p: mod(anim.from + SLOTS - 1, N), q: lq, depth: SLOTS, alpha: stL.alpha * Math.max(0, 1 - t * 2.6), dim: stL.dim, blur: stL.blur });
+          var f = QUADS[0];
+          var fq = insetQuad(f, -0.10 * (1 - e));
+          items.push({ clip: [QUADS[0]], p: mod(anim.from - 1, N), q: fq, depth: -1, alpha: 0.96 * Math.min(1, t * 1.8), dim: 1, blur: 0 });
+        }
+      }
+      items.sort(function (a, b) { return b.depth - a.depth; });
+      items.forEach(function (it) { if (it.alpha > 0.003) drawPrint(it.p, it.q, it.alpha, it.dim, it.blur, it.clip); });
+    }
+
+    function tick(now) {
+      if (!anim) return;
+      var t = Math.min(1, (now - anim.t0) / anim.dur);
+      anim.t = t;
+      drawScaled();
+      updateDialVisual(anim);
+      if (t >= 1) {
+        current = mod(anim.from + anim.dir, N);
+        anim = null;
+        drawScaled();
+        updateDialVisual(null);
+        frontLink.style.pointerEvents = "";
+      } else {
+        requestAnimationFrame(tick);
+      }
+    }
+
+    function go(dir) {
+      if (anim) {
+        // finish current quickly
+        current = mod(anim.from + anim.dir, N);
+        anim = null;
+      }
+      if (reduced()) {
+        current = mod(current + dir, N);
+        dialAngle += dir * Math.PI / 5;
+        drawScaled();
+        updateDialVisual(null);
+        updateInfo(true);
+        return;
+      }
+      anim = { dir: dir, from: current, t0: performance.now(), dur: 760, t: 0 };
+      dialAngle += dir * Math.PI / 5;
+      frontLink.style.pointerEvents = "none";
+      updateInfo(false, mod(current + dir, N));
+      requestAnimationFrame(tick);
+    }
+
+    // ---------- dial sprite ----------
+    var dialCanvas = document.createElement("canvas");
+    dialCanvas.setAttribute("aria-hidden", "true");
+    dialCanvas.style.position = "absolute";
+    dialCanvas.style.pointerEvents = "none";
+    scene.appendChild(dialCanvas);
+    var dialImg = new Image();
+    var dialReady = false;
+    dialImg.onload = function () { dialReady = true; updateDialVisual(null); };
+    dialImg.src = "/images/sections/work/img-09.webp";
+
+    function updateDialVisual(a) {
+      if (!dialReady) return;
+      var extra = 0, open = 0;
+      if (a) {
+        var e = ease(a.t);
+        extra = a.dir * (Math.PI / 5) * (e - 1);
+        open = Math.sin(Math.PI * a.t);
+      }
+      drawDial(dialAngle + extra, open);
+    }
+
+
+    var DSPR = { x: 470, y: 990, w: 700, h: 430, cx: 822.8, cy: 1162.2, k: 189.7 / 572.0 };
+    function drawDial(theta, open) {
+      var dpr = mapDpr;
+      var w = Math.ceil(DSPR.w * map.s * dpr), h = Math.ceil(DSPR.h * map.s * dpr);
+      if (dialCanvas.width !== w || dialCanvas.height !== h) { dialCanvas.width = w; dialCanvas.height = h; }
+      dialCanvas.style.left = (DSPR.x * map.s) + "px";
+      dialCanvas.style.top = (DSPR.y * map.s) + "px";
+      dialCanvas.style.width = (DSPR.w * map.s) + "px";
+      dialCanvas.style.height = (DSPR.h * map.s) + "px";
+      var c = dialCanvas.getContext("2d");
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, w, h);
+      var moving = Math.abs(theta) > 1e-4 || open > 0.001;
+      dialCanvas.style.opacity = moving ? "1" : "0";
+      if (!moving) return;
+      var cx = (DSPR.cx - DSPR.x) * map.s * dpr, cy = (DSPR.cy - DSPR.y) * map.s * dpr;
+      var k = DSPR.k;
+      // keep the outer rim and side wall fixed from the plate, spin only the top face inside the vermilion ring
+      c.drawImage(dialImg, 0, 0, w, h);
+      var fr = 286 * map.s * dpr - 16 * map.s * dpr;
+      c.save();
+      c.beginPath();
+      c.ellipse(cx, cy, fr, fr * k, 0, 0, Math.PI * 2);
+      c.clip();
+      c.translate(cx, cy);
+      c.scale(1, k);
+      c.rotate(theta);
+      c.scale(1, 1 / k);
+      c.translate(-cx, -cy);
+      c.drawImage(dialImg, 0, 0, w, h);
+      c.restore();
+      if (open > 0.001) {
+        var ir = 150 * map.s * dpr;
+        c.save();
+        c.beginPath();
+        c.ellipse(cx, cy, ir, ir * k, 0, 0, Math.PI * 2);
+        c.clip();
+        c.translate(cx, cy);
+        c.scale(1, k);
+        c.rotate(theta + open * 0.16);
+        var sc = 1 + 0.045 * open;
+        c.scale(sc, sc);
+        c.scale(1, 1 / k);
+        c.translate(-cx, -cy);
+        c.drawImage(dialImg, 0, 0, w, h);
+        c.restore();
+      }
+    }
+
+    // ---------- layout ----------
+    function layout() {
+      var vw = work.clientWidth;
+      var vh = window.innerHeight;
+      mobile = vw < 900 || (vh > vw && vw < 1100);
+      work.classList.toggle("is-mob", mobile);
+      var dpr = Math.min(window.devicePixelRatio || 1, 3);
+      if (!mobile) {
+        work.style.height = vh + "px";
+        var s = Math.min(vw / NAT_W, vh / NAT_H);
+        var dw = NAT_W * s, dh = NAT_H * s;
+        var ox = (vw - dw) / 2, oy = (vh - dh) / 2;
+        map = { s: s, ox: ox, oy: oy };
+        wrap.style.position = "absolute";
+        wrap.style.left = "0"; wrap.style.top = "0"; wrap.style.width = "100%"; wrap.style.height = "100%";
+        placeScene(dw, dh, ox, oy);
+        // panel in the clear upper area, right of center
+        panel.style.left = (ox + 1560 * s) + "px";
+        panel.style.top = (oy + 64 * s) + "px";
+        panel.style.width = Math.min(1060 * s, vw - (ox + 1560 * s) - 20) + "px";
+        panel.style.right = "";
+        var hd = document.getElementById("ns-work-headD");
+        hd.querySelector(".title").style.fontSize = Math.max(24, 58 * s) + "px";
+        hd.querySelector(".intro").style.fontSize = Math.max(12, 23 * s) + "px";
+        hd.querySelector(".intro").style.marginTop = Math.max(6, 16 * s) + "px";
+        hd.querySelector(".label").style.fontSize = Math.max(10, 16 * s) + "px";
+        hd.style.marginBottom = Math.max(12, 30 * s) + "px";
+        setPanelScale(s);
+        // heading sits in the clear upper left, project text in the clear upper right
+        hd.style.position = "absolute";
+        if (hd.parentNode !== work) work.appendChild(hd);
+        hd.style.left = (ox + 120 * s) + "px";
+        hd.style.top = (oy + 80 * s) + "px";
+        hd.style.zIndex = "12";
+        hd.style.width = (1180 * s) + "px";
+        hd.style.marginBottom = "0";
+        also.style.left = (ox + 1240 * s) + "px";
+        also.style.top = "";
+        also.style.bottom = Math.max(18, (NAT_H - 1470) * s + oy) + "px";
+        also.style.right = "";
+        panel.style.top = (oy + 76 * s) + "px";
+      } else {
+        work.style.height = "";
+        wrap.style.position = "relative";
+        wrap.style.left = ""; wrap.style.top = ""; wrap.style.width = "100%";
+        var s2 = vw / NAT_W;
+        // crop only empty top and bottom floor of the plate, never the sides
+        var cropTop = 250, cropBot = 1470;
+        var dh2 = (cropBot - cropTop) * s2;
+        wrap.style.height = dh2 + "px";
+        map = { s: s2, ox: 0, oy: -cropTop * s2 };
+        placeScene(NAT_W * s2, NAT_H * s2, 0, -cropTop * s2);
+        panel.style.left = ""; panel.style.top = ""; panel.style.width = ""; panel.style.transform = "";
+        var hdM = document.getElementById("ns-work-headD"); if (hdM.parentNode !== panel) panel.insertBefore(hdM, panel.firstChild); hdM.style.zIndex = ""; hdM.style.position = ""; hdM.style.left = ""; hdM.style.top = ""; hdM.style.width = "";
+        also.style.left = ""; also.style.top = ""; also.style.bottom = "";
+        setPanelScale(Math.max(s2, 0.2));
+      }
+      var cw = Math.round(scene.offsetWidth * dpr), ch = Math.round(scene.offsetHeight * dpr);
+      if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+      // canvas pixel space equals plate display pixels times dpr
+      mapDpr = dpr;
+      drawScaled();
+      placeControls();
+      updateDialVisual(anim);
+    }
+    var mapDpr = 1;
+    function drawScaled() {
+      // draw in canvas pixels
+      var save = map;
+      map = { s: save.s * mapDpr, ox: save.ox * mapDpr, oy: save.oy * mapDpr };
+      draw();
+      map = save;
+    }
+    function placeScene(dw, dh, ox, oy) {
+      scene.style.width = dw + "px";
+      scene.style.height = dh + "px";
+      scene.style.left = ox + "px";
+      scene.style.top = oy + "px";
+    }
+    function setPanelScale(s) {
+      var n = pinfo.querySelector(".pname");
+      if (!n) return;
+      if (!mobile) {
+        n.style.fontSize = Math.max(24, 70 * s) + "px";
+        pinfo.querySelector(".ptag").style.fontSize = Math.max(13, 27 * s) + "px";
+      } else {
+        n.style.fontSize = "";
+        pinfo.querySelector(".ptag").style.fontSize = "";
+      }
+    }
+    function fitPanel(limit) {
+      panel.style.transform = "";
+      var bottom = panel.getBoundingClientRect().bottom;
+      if (bottom > limit) {
+        var k = Math.max(0.7, (limit - panel.offsetTop) / (bottom - panel.offsetTop));
+        panel.style.transformOrigin = "0 0";
+        panel.style.transform = "scale(" + k.toFixed(4) + ")";
+      }
+    }
+    function placeControls() {
+      var s = map.s;
+      var x = (DIAL.cx - DIAL.rx) * s, y = (DIAL.cy - DIAL.ry) * s;
+      dial.style.left = x + "px"; dial.style.top = y + "px";
+      dial.style.width = 2 * DIAL.rx * s + "px"; dial.style.height = 2 * DIAL.ry * s + "px";
+      var q = QUADS[0];
+      frontLink.style.left = (q[0][0] * s) + "px";
+      frontLink.style.top = (q[0][1] * s) + "px";
+      frontLink.style.width = (q[1][0] - q[0][0]) * s + "px";
+      frontLink.style.height = (q[3][1] - q[0][1]) * s + "px";
+      frontLink.style.clipPath = "polygon(" + q.map(function (p) {
+        var px = (map.ox + p[0] * s) - (map.ox + q[0][0] * s);
+        var py = (map.oy + p[1] * s) - (map.oy + q[0][1] * s);
+        return px + "px " + py + "px";
+      }).join(", ") + ")";
+    }
+
+    // ---------- info ----------
+    function infoHTML(i) {
+      var p = PROJECTS[i];
+      var links = p.links.map(function (l, k) {
+        return '<a class="' + (k === 0 ? "primary" : "secondary") + '" href="' + l.href + '" target="_blank" rel="noopener noreferrer">' + l.label + '</a>';
+      }).join("");
+      return '<div class="pmeta"><span>' + String(i + 1).padStart(2, "0") + ' / 0' + N + '</span><span class="status' + (p.live ? " is-live" : "") + '">' + p.status + '</span></div>' +
+        '<h3 class="pname">' + p.name + '</h3>' +
+        '<p class="ptag">' + p.tag + '</p>' +
+        '<div class="plinks">' + links + '</div>';
+    }
+    var shown = -1;
+    function updateInfo(instant, idx) {
+      var i = idx === undefined ? current : idx;
+      if (i === shown) return;
+      shown = i;
+      var p = PROJECTS[i];
+      frontLink.href = p.links[0].href;
+      frontLink.setAttribute("aria-label", p.links[0].label + ": " + p.name);
+      dial.setAttribute("aria-valuenow", String(i + 1));
+      dial.setAttribute("aria-valuetext", p.name);
+      live.textContent = p.name + ". " + p.tag;
+      if (instant || reduced()) {
+        pinfo.innerHTML = infoHTML(i);
+        pinfo.classList.remove("is-out", "is-in");
+        setPanelScale(map.s);
+        return;
+      }
+      pinfo.classList.add("is-out");
+      setTimeout(function () {
+        if (shown !== i) return;
+        pinfo.innerHTML = infoHTML(i);
+        setPanelScale(map.s);
+        pinfo.classList.remove("is-out");
+        pinfo.classList.add("is-in");
+        requestAnimationFrame(function () { requestAnimationFrame(function () { pinfo.classList.remove("is-in"); }); });
+      }, 300);
+    }
+
+    // ---------- input ----------
+    dial.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "ArrowUp" && false) { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); go(-1); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(1); }
+      else if (e.key === "Home") { e.preventDefault(); while (current !== 0) { current = mod(current - 1, N); } updateInfo(true); drawScaled(); }
+    });
+    var drag = null;
+    function angleOf(e) {
+      var r = dial.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var k = r.height / r.width;
+      return Math.atan2((e.clientY - cy) / k, e.clientX - cx);
+    }
+    dial.addEventListener("pointerdown", function (e) {
+      drag = { a0: angleOf(e), x0: e.clientX, y0: e.clientY, moved: false, acc: 0, last: angleOf(e) };
+      dial.classList.add("is-drag");
+      try { dial.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    dial.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var a = angleOf(e);
+      var d = a - drag.last;
+      if (d > Math.PI) d -= 2 * Math.PI;
+      if (d < -Math.PI) d += 2 * Math.PI;
+      drag.acc += d;
+      drag.last = a;
+      if (Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) > 6) drag.moved = true;
+      var step = Math.PI / 5;
+      if (drag.acc > step) { drag.acc -= step; go(1); }
+      else if (drag.acc < -step) { drag.acc += step; go(-1); }
+    });
+    function endDrag() {
+      if (!drag) return;
+      var moved = drag.moved;
+      drag = null;
+      dial.classList.remove("is-drag");
+      if (!moved) go(1);
+    }
+    dial.addEventListener("pointerup", endDrag);
+    dial.addEventListener("pointercancel", function () { drag = null; dial.classList.remove("is-drag"); });
+
+    var wheelLock = 0;
+    function onWheel(e) {
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(d) < 4) return;
+      e.preventDefault();
+      var now = performance.now();
+      if (now - wheelLock < 650) return;
+      wheelLock = now;
+      go(d > 0 ? 1 : -1);
+    }
+    dial.addEventListener("wheel", onWheel, { passive: false });
+    frontLink.addEventListener("wheel", onWheel, { passive: false });
+
+    var sw = null;
+    wrap.addEventListener("pointerdown", function (e) {
+      if (e.target === dial || dial.contains(e.target)) return;
+      sw = { x: e.clientX, y: e.clientY, id: e.pointerId, done: false };
+    });
+    wrap.addEventListener("pointermove", function (e) {
+      if (!sw || sw.done) return;
+      var dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        sw.done = true;
+        go(dx < 0 ? 1 : -1);
+        suppressClick = true;
+      }
+    });
+    wrap.addEventListener("pointerup", function () { sw = null; });
+    wrap.addEventListener("pointercancel", function () { sw = null; });
+    var suppressClick = false;
+    frontLink.addEventListener("click", function (e) {
+      if (suppressClick) { e.preventDefault(); suppressClick = false; }
+    });
+
+    window.addEventListener("resize", layout);
+    window.addEventListener("orientationchange", layout);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", layout);
+    initGL();
+    updateInfo(true);
+    layout();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+    window.__work = { go: go, state: function () { return { current: current, anim: anim ? anim.t : null, map: map, mobile: mobile }; }, setAnim: function (dir, t) { anim = { dir: dir, from: current, t0: 0, dur: 1, t: t }; drawScaled(); updateDialVisual(anim); updateInfo(true, mod(current + dir, N)); } };
+  })();
+  
+  }
+  var host = document.getElementById("work");
+  if (!host || !("IntersectionObserver" in window)) { boot(); return; }
+  var io = new IntersectionObserver(function(entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) { io.disconnect(); boot(); break; }
+    }
+  }, { rootMargin: "450px 0px" });
+  io.observe(host);
+})();
+
+</script>

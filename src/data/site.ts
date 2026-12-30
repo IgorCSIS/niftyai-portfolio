@@ -65,11 +65,14 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Igor Lima / Nifty Studio / El Cajon, CA",
+  headline: "Brand and websites for local businesses that want more calls.",
+  subcopy: "I build logos, brands and websites for contractors and local businesses in El Cajon and San Diego. You get a fixed quote, and you own everything I make.",
+  proof: "Based in El Cajon. Fixed quotes. Reply within one business day. English, Portuguese and Spanish.",
   headlinePre: "Brands and websites that",
   headlineAccent: "win the first three seconds.",
   sub: "Custom branding, vector logo craft, and interactive websites for San Diego and East County businesses that want to show up on Google and in AI Search. Python automation stays on the bench when the busywork is the real problem.",
-  primaryCta: { label: "Start a project", href: "#contact" },
-  secondaryCta: { label: "See the craft", href: "#showcase" },
+  primaryCta: { label: "Get a fixed quote", href: "#contact" },
+  secondaryCta: { label: "See a before and after", href: "#before-after" },
   panel: {
     label: "Studio Showcase",
     title: "Ridgeview Remodeling",
@@ -166,7 +169,7 @@ export const showcase = {
       trade: "Remodeling",
       style: "Ink, clay, and paper",
       kicker: "East County remodeling",
-      headline: "Kitchens and baths finished on a written schedule.",
+      headline: "Brand and websites for local businesses that want more calls.",
       sub: "A clear process, honest ranges, and a quote path that stays in reach on a phone.",
       display: "Fraunces",
       body: "Manrope",
@@ -512,35 +515,55 @@ export const faq = {
   label: "Questions",
   title: "The things people ask before they write.",
   items: [
-    {
-      q: "Do you only build websites, or do you still automate work?",
-      a: "Both. The front door is branding, vector logos, and interactive websites for San Diego and East County businesses. Python and workflow automation stay available as a second lane, starting with a $500 audit that is credited toward the first build.",
-    },
-    {
-      q: "How fast does a brand and site move?",
-      a: "Brand + Flagship Site usually lands in about 10 to 14 days. Full Local Authority runs about 2 to 3 weeks. If something is genuinely urgent, say so in your message and I will tell you honestly whether I can hit your date.",
-    },
-    {
-      q: "Are the projects on this site client work?",
-      a: "No. Ridgeview Remodeling is a studio showcase, a demo brand built to show the craft. The other contractor pieces are labeled demos or live tools. I do not invent testimonials, client logos, or revenue numbers.",
-    },
-    {
-      q: "What do you need from me?",
-      a: "For a brand and site: the business name, the services, the cities you cover, any existing logo files, and a handful of photos if you have them. For automation: roughly two hours during the audit, a walkthrough of how the work gets done today, and sample files.",
-    },
-    {
-      q: "Do I own what you build?",
-      a: "Yes. Logo files, site code, repository, documentation, all of it transfers to you at handover. Hosting can sit on GitHub Pages or Cloudflare Pages at $0/mo. No license to keep paying, and nothing that stops you from hiring someone else later.",
-    },
-    {
-      q: "Who is this not for?",
-      a: "Companies that want a full ERP replacement, a ten person team, or an enterprise rollout with a procurement process. I am one person who ships focused brand, site, and automation work. If you need a vendor with a sales department, I am the wrong call and I will say so on the first conversation.",
-    },
-    {
-      q: "What is not included?",
-      a: "Third party costs stay yours: domain names, paid ads, API usage, software licenses, and any vendor fees a build depends on. I tell you what those run before you commit. Hardware and ongoing staff training beyond the handover session are also outside the quote.",
-    },
-  ],
+  {
+    "q": "What do you build for local businesses?",
+    "a": "Logos, brands and websites for contractors and local businesses in El Cajon, East County and San Diego. I also set up local search so people can find you on Google and in AI Search. If office work is the real problem, I build automation too."
+  },
+  {
+    "q": "How much does a website or brand cost?",
+    "a": "A Brand + Vector Logo Kit is $350 to $500. An Interactive Flagship Site is $400 to $550. Most owners pick Brand + Flagship Site at $750 to $1,000. Full Local Authority is $1,200 to $1,800. You get a fixed quote before any work starts."
+  },
+  {
+    "q": "Are the projects on this site client work?",
+    "a": "No. Ridgeview Remodeling is a studio showcase, a demo brand built to show the craft. The other contractor pieces are labeled demos or live tools. I do not invent testimonials, client logos, or revenue numbers."
+  },
+  {
+    "q": "I already have a website. Can you still help?",
+    "a": "Yes. Send me the link and I will tell you what works and what gets in the way of calls. If the site is fine, I will say so. If it needs work, I can rebuild it. I can also fix the parts that lose people, like a hidden phone number or a hard form."
+  },
+  {
+    "q": "Will a new website bring me more calls?",
+    "a": "No honest builder can promise a number of calls. What I can do is build the parts that help. That means a clear offer, your service area, and honest price ranges. It also means a quote form that reaches you, and pages Google can read. Full Local Authority adds service pages, city pages and a QR review card."
+  },
+  {
+    "q": "How long does a brand and site take?",
+    "a": "Brand + Flagship Site usually lands in about 10 to 14 days. Full Local Authority runs about 2 to 3 weeks. If something is genuinely urgent, say so in your message and I will tell you honestly whether I can hit your date."
+  },
+  {
+    "q": "What do you need from me?",
+    "a": "For a brand and site: the business name, the services, the cities you cover, any existing logo files, and a handful of photos if you have them. For automation: roughly two hours during the audit, a walkthrough of how the work gets done today, and sample files."
+  },
+  {
+    "q": "What happens after I send the form?",
+    "a": "I read it myself and reply within one business day. If it looks like a fit, we have a 30 minute call. Then you get a fixed quote. Work starts when you say yes."
+  },
+  {
+    "q": "Do I own what you build, and what do I pay each month?",
+    "a": "Yes, you own it. Logo files, site code, repository and documentation all transfer to you at handover. Hosting can sit on GitHub Pages or Cloudflare Pages at $0/mo. There is no license to keep paying. The Care Plan at $75 to $150/mo is optional, and you can cancel whenever."
+  },
+  {
+    "q": "Who is this not for?",
+    "a": "Companies that want a full ERP replacement, a ten person team, or an enterprise rollout with a procurement process. I am one person who ships focused brand, site, and automation work. If you need a vendor with a sales department, I am the wrong call and I will say so on the first conversation."
+  },
+  {
+    "q": "What is not included?",
+    "a": "Third party costs stay yours: domain names, paid ads, API usage, software licenses, and any vendor fees a build depends on. I tell you what those run before you commit. Hardware and ongoing staff training beyond the handover session are also outside the quote."
+  },
+  {
+    "q": "Do you still automate office work?",
+    "a": "Yes. Automation starts with a $500 audit that is credited toward the first build. Custom builds run $2,000 to $5,000 after the map is written. You own the code and the repository at handover."
+  }
+],
 } as const;
 
 export const contact = {

@@ -10,7 +10,7 @@ import path from "node:path";
 // import.meta.url instead.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const site = (process.env.SITE_URL ?? "https://niftyai-portfolio.pages.dev").replace(/\/$/, "");
+const site = (process.env.SITE_URL ?? "https://niftystudio.pages.dev").replace(/\/$/, "");
 
 function normalizeBase(value) {
   if (!value || value === "/") return "/";

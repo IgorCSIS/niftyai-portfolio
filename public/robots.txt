@@ -1,5 +1,5 @@
 # robots.txt for Igor Lima (Nifty Studio)
-# https://niftyai-portfolio.pages.dev/
+# https://niftystudio.pages.dev/
 #
 # Every crawler may index every page. The Astro sitemap integration
 # generates the sitemap at build time.
@@ -16,4 +16,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://niftyai-portfolio.pages.dev/sitemap-index.xml
+Sitemap: https://niftystudio.pages.dev/sitemap-index.xml

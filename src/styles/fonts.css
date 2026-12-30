@@ -1,0 +1,96 @@
+/* Self-hosted studio fonts loaded once site-wide (zero external CDN requests) */
+/* Licenses in public/fonts/LICENSES/ (ITF Free Font License & SIL OFL 1.1) */
+:root {
+  --ink-1: #F7F3EB;
+  --ink-2: rgba(247, 243, 235, 0.82);
+  --ink-3: rgba(247, 243, 235, 0.60);
+  --ink-4: rgba(247, 243, 235, 0.46);
+  --stage: #090807;
+  --vermilion: #FF4D1A;
+  --font-display: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-body: "Satoshi", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Brand system specimen fonts (Ridgeview & HyperReceipt only) */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Smooth focus rings & consistent section rhythm */
+html {
+  scroll-behavior: smooth;
+  background: var(--stage);
+  color: var(--ink-1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.ns-sec :focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+}
+.ns-sec--defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

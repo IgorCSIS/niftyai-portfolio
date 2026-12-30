@@ -2,13 +2,14 @@
 /**
  * Document shell for every page.
  *
- * Owns head, sticky nav, footer, and client scripts. Canonical URLs
- * always carry a trailing slash so they match the sitemap.
+ * Owns head, self-hosted fonts, structured data (Person, ProfessionalService,
+ * FAQPage), sticky nav, and page slot. Canonical URLs always carry a trailing
+ * slash so they match the sitemap.
  */
+import "../styles/fonts.css";
 import "../styles/global.css";
 import Nav from "@components/Nav.astro";
 import Footer from "@components/Footer.astro";
-import MobileCta from "@components/MobileCta.astro";
 import { site, meta, faq, packages, automation } from "../data/site";
 import { canonicalHref, withBase } from "../lib/paths";
 
@@ -17,6 +18,7 @@ interface Props {
   description?: string;
   image?: string;
   includeFaq?: boolean;
+  isHome?: boolean;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   description = meta.description,
   image,
   includeFaq = false,
+  isHome = false,
 } = Astro.props;
 
 const canonicalUrl = canonicalHref(Astro.url.pathname, Astro.site);
@@ -92,6 +95,12 @@ const businessSchema = {
             "Vector-traced logo packs, favicon, social and Google Business Profile covers, and an extracted color and font guide.",
           url: canonicalHref(withBase("branding/"), Astro.site),
         },
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: "350",
+          maxPrice: "500",
+          priceCurrency: "USD",
+        },
       },
       {
         "@type": "Offer",
@@ -104,8 +113,8 @@ const businessSchema = {
         },
         priceSpecification: {
           "@type": "PriceSpecification",
-          minPrice: "750",
-          maxPrice: "1000",
+          minPrice: "400",
+          maxPrice: "550",
           priceCurrency: "USD",
         },
       },
@@ -119,8 +128,8 @@ const businessSchema = {
         },
         priceSpecification: {
           "@type": "PriceSpecification",
-          minPrice: "1200",
-          maxPrice: "1800",
+          minPrice: "450",
+          maxPrice: "800",
           priceCurrency: "USD",
         },
       },
@@ -177,150 +186,78 @@ const businessSchema = {
     { "@type": "Language", name: "Portuguese", alternateName: "pt" },
     { "@type": "Language", name: "Spanish", alternateName: "es" },
   ],
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "Sales",
-    email: site.email,
-    url: `${homeUrl}#contact`,
-    availableLanguage: ["English", "Portuguese", "Spanish"],
-    areaServed: ["US"],
-  },
 };
 
-const faqSchema = includeFaq
-  ? {
-      "@type": "FAQPage",
-      "@id": `${canonicalUrl}#faq`,
-      mainEntity: faq.items.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.a,
-        },
-      })),
-    }
-  : null;
+const graph: Record<string, unknown>[] = [personSchema, businessSchema];
 
-const jsonLd = {
+if (includeFaq) {
+  graph.push({
+    "@type": "FAQPage",
+    "@id": `${homeUrl}#faq`,
+    mainEntity: faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  });
+}
+
+const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
-  "@graph": [personSchema, businessSchema, ...(faqSchema ? [faqSchema] : [])],
-};
+  "@graph": graph,
+});
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0F0E0C" />
-    <meta name="color-scheme" content="dark" />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={meta.keywords.join(", ")} />
+    <meta name="keywords" content={meta.keywords} />
     <meta name="author" content={site.name} />
-
-    <meta
-      name="robots"
-      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-    />
-
-    <meta name="geo.region" content={site.regionCode} />
-    <meta name="geo.placename" content={`${site.city}, ${site.region}`} />
-    <meta name="geo.position" content="32.7948;-116.9625" />
-    <meta name="ICBM" content="32.7948, -116.9625" />
-
+    <meta name="theme-color" content="#090807" />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+
+    <link rel="preload" href={withBase("fonts/clash-display-600.woff2")} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase("fonts/satoshi-400.woff2")} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.studio} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content={`${site.name} / ${site.studio}`} />
-    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content={`${site.name} of ${site.studio}: branding, interactive websites, local SEO, and automation in San Diego and East County`}
-    />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
-
-    <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-    />
-    <noscript>
-      <style>
-        .reveal,
-        [data-split],
-        [data-hero-fade],
-        [data-hero-showcase] {
-          opacity: 1 !important;
-          transform: none !important;
-          filter: none !important;
-        }
-      </style>
-    </noscript>
-    <script is:inline>
-      (function () {
-        try {
-          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          document.documentElement.classList.add("motion");
-          window.setTimeout(function () {
-            if (window.__niftyMotionReady) return;
-            document.documentElement.classList.remove("motion");
-          }, 2500);
-        } catch (e) {}
-      })();
-    </script>
+    <script type="application/ld+json" set:html={jsonLd} />
   </head>
 
-  <body class="relative antialiased">
+  <body class="relative antialiased bg-[#090807] text-[#F7F3EB] overflow-x-clip">
     <a
-      href="#main"
-      class="sr-only rounded-full focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-signal-500 focus:px-5 focus:py-3 focus:font-semibold focus:text-ink-950"
+      href="#main-content"
+      class="sr-only rounded-full focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[#FF4D1A] focus:px-5 focus:py-3 focus:font-semibold focus:text-[#090807]"
     >
       Skip to content
     </a>
 
     <Nav />
 
-    <main id="main" class="relative z-10">
+    <main id="main-content" class="relative z-10">
       <slot />
     </main>
 
-    <Footer />
-    <MobileCta />
-
-    <script>
-      import { initMotion } from "../scripts/motion";
-      import { initNav } from "../scripts/nav";
-      import { initContactForm, initNeedPrefill } from "../scripts/form";
-      import { initTransform } from "../scripts/transform";
-      import { initEstimator } from "../scripts/estimator";
-      import { initShowcase, initSpotlight } from "../scripts/showcase";
-
-      initMotion();
-      initNav();
-      initContactForm();
-      initNeedPrefill();
-      initTransform();
-      initShowcase();
-      initEstimator();
-      initSpotlight();
-    </script>
+    {!isHome && <Footer />}
   </body>
 </html>

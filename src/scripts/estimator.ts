@@ -75,11 +75,19 @@ function summarize(selected: string[]): {
   }
 
   if (has("automation") && (authority || brandSite || has("brand") || has("site") || has("seo"))) {
-    if (!(selected.length === 1 && has("automation"))) {
-      min += 500;
-      max += 5000;
-      timeline = `${timeline} plus automation`;
+    // Bundles set a fixed price, so automation is added here.
+    // The fallback sum already includes the automation card exactly once.
+    if (authority || brandSite) {
+      min += CARD_PRICES.automation.min;
+      max += CARD_PRICES.automation.max;
+    } else {
+      timeline = selected
+        .filter((id) => id !== "automation")
+        .map((id) => CARD_PRICES[id]?.timeline)
+        .filter(Boolean)
+        .join(" / ");
     }
+    timeline = timeline + " plus automation";
   }
 
   const price = min === max ? money(min) : `${money(min)} to ${money(max)}`;
