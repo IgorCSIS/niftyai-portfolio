@@ -28,23 +28,20 @@ import { lanes, automation, packages } from "../../data/site";
           <ul class="svc-list">
             <li>
               <span class="svc-name">Brand + Vector Logo Kit</span>
-              <span class="svc-price">$350 to $500</span>
               <span class="svc-note">Traced SVG pack, favicon, social and Google Business Profile cover, color and font guide. 4 to 6 days</span>
             </li>
             <li>
               <span class="svc-name">Interactive Flagship Site</span>
-              <span class="svc-price">$400 to $550</span>
-              <span class="svc-note">Custom Astro site, $0/mo hosting, working lead form, and a Before/After or quote estimator. 5 to 8 days</span>
+              <span class="svc-note">Custom Astro site, working lead form, and a Before/After or quote estimator. 5 to 8 days</span>
             </li>
             <li>
               <span class="svc-name">Local SEO + AI Search Setup</span>
-              <span class="svc-price">$450 to $800</span>
               <span class="svc-note">Service and city pages, LocalBusiness schema, listing sync checklist, printable QR review card. 4 to 7 days</span>
             </li>
           </ul>
-          <p class="svc-note bundles">Packages: Brand + Flagship Site $750 to $1,000. Full Local Authority $1,200 to $1,800. Optional Care Plan $75 to $150/mo.</p>
+          <p class="svc-note bundles">Packages: Brand + Flagship Site, Full Local Authority, and an optional Care Plan. See pricing for the ranges.</p>
           <div class="panel-links">
-            <a href="#packages" class="ns-svc-pkg-link">See packages and prices</a> <a class="accent-link" href="/websites/">See website work</a>
+            <a href="#packages" class="ns-svc-pkg-link">See pricing</a> <a class="plain-link" href="/websites/">See website work</a>
             <a class="plain-link" href="/branding/">See branding work</a>
           </div>
         </div>
@@ -52,16 +49,14 @@ import { lanes, automation, packages } from "../../data/site";
         <div class="panel" id="ns-svc-panelB" data-pos="1" role="group" aria-labelledby="ns-svc-panelBTitle">
           <p class="panel-kicker">Automation</p>
           <h3 id="ns-svc-panelBTitle">Python and workflow automation</h3>
-          <p class="panel-body">I ran stores before I wrote software. Quotes, invoices, job reports, intake, the weekly spreadsheet nobody wants to touch. If a person on payroll is moving the same data between the same four places, that is the work I take off the table.</p>
+          <p class="panel-body">Quotes, invoices, job reports, intake, the weekly spreadsheet nobody wants to touch. If a person on payroll is moving the same data between the same four places, that is the work I take off the table.</p>
           <ul class="svc-list">
             <li>
               <span class="svc-name">Automation audit</span>
-              <span class="svc-price">$500</span>
               <span class="svc-note">A written map of every repetitive workflow, the hours it burns, and a ranked list of what to automate first with a fixed price on each item. About one week. Credited toward your first build.</span>
             </li>
             <li>
               <span class="svc-name">Custom automation build</span>
-              <span class="svc-price">$2,000 to $5,000</span>
               <span class="svc-note">Fixed quote agreed before I start, working software every week, and at handover the code, the documentation, and a walkthrough. Usually two to four weeks.</span>
             </li>
           </ul>
@@ -1234,7 +1229,10 @@ import { lanes, automation, packages } from "../../data/site";
   
 .ns-svc { background: #090807; }
 
-.ns-svc .ns-svc-pkg-link { color: var(--vermilion); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,77,26,0.45); padding-bottom: 2px; margin-right: 0.9rem; }
+/* All three panel links share one tertiary style. */
+.ns-svc .panel-links a.ns-svc-pkg-link, .ns-svc .panel-links a.plain-link, .ns-svc .panel-links a.accent-link { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; padding: 2px 0; margin-right: 0; color: var(--ink-2); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(226, 219, 207, 0.3); text-underline-offset: 3px; border-bottom: 0; text-shadow: none; }
+.ns-svc .panel-links a.ns-svc-pkg-link:hover, .ns-svc .panel-links a.plain-link:hover, .ns-svc .panel-links a.accent-link:hover { color: var(--ink-1); }
+.ns-svc .panel-links a.accent-link::after { display: none; }
 .ns-svc .ns-svc-pkg-link:hover { color: var(--ink-1); border-color: var(--ink-1); }
 
 </style>

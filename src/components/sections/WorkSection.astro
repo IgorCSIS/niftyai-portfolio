@@ -8,7 +8,7 @@
         <div class="wv-head">
           <p class="label">Selected work</p>
           <h2 class="title" id="ns-work-title">Live work you can open and judge.</h2>
-          <p class="intro">Real projects you can open on your phone. The contractor pieces follow one job from the first inquiry to the books.</p>
+          <p class="intro">Live builds you can open on your phone. The contractor pieces follow one job from the first call to the final invoice.</p>
         </div>
 
         <div class="wv-feature" id="ns-work-feature" aria-live="polite">
@@ -26,7 +26,7 @@
           <li><button type="button" data-i="1" aria-pressed="false"><span class="n">02</span><span class="t">Instant Lead Response</span></button></li>
           <li><button type="button" data-i="2" aria-pressed="false"><span class="n">03</span><span class="t">Lead Follow-up</span></button></li>
           <li><button type="button" data-i="3" aria-pressed="false"><span class="n">04</span><span class="t">Review Ask</span></button></li>
-          <li><button type="button" data-i="4" aria-pressed="false"><span class="n">05</span><span class="t">Job Cost Odd-One-Out</span></button></li>
+          <li><button type="button" data-i="4" aria-pressed="false"><span class="n">05</span><span class="t">Job Cost Check</span></button></li>
           <li><button type="button" data-i="5" aria-pressed="false"><span class="n">06</span><span class="t">NiftyStats</span></button></li>
           <li><button type="button" data-i="6" aria-pressed="false"><span class="n">07</span><span class="t">MASTER Prompt Library</span></button></li>
         </ol>
@@ -266,7 +266,7 @@
     { key: "instant", name: "Instant Lead Response", tag: "Instant customer reply and owner SMS notify for trades", status: "Demo", live: false, alt: "Homepage preview of the Instant Lead Response demo", links: [{ label: "Open the demo", href: "https://igorcsis.github.io/instant-lead-response/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/instant-lead-response" }] },
     { key: "followup", name: "Lead Follow-up", tag: "Same-day text and email drafts for contractor leads", status: "Live tool", live: true, alt: "Homepage preview of the Lead Follow-up browser tool", links: [{ label: "Open the tool", href: "https://igorcsis.github.io/lead-followup/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/lead-followup" }] },
     { key: "review", name: "Review Ask", tag: "The after-job Google review ask for trades", status: "Demo", live: false, alt: "Homepage preview of the Review Ask demo", links: [{ label: "Open the demo", href: "https://igorcsis.github.io/review-ask/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/review-ask" }] },
-    { key: "jobcost", name: "Job Cost Odd-One-Out", tag: "The closed-job cost check for trades", status: "Demo", live: false, alt: "Homepage preview of the Job Cost Odd-One-Out demo", links: [{ label: "Open the demo", href: "https://igorcsis.github.io/job-cost-odd-one-out/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/job-cost-odd-one-out" }] },
+    { key: "jobcost", name: "Job Cost Check", tag: "The closed-job cost check for trades", status: "Demo", live: false, alt: "Homepage preview of the Job Cost Odd-One-Out demo", links: [{ label: "Open the demo", href: "https://igorcsis.github.io/job-cost-odd-one-out/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/job-cost-odd-one-out" }] },
     { key: "niftystats", name: "NiftyStats", tag: "Statistics in the browser, no install", status: "Live", live: true, alt: "Homepage preview of NiftyStats, statistics in the browser", links: [{ label: "Open NiftyStats", href: "https://igorcsis.github.io/niftystats/" }] },
     { key: "prompts", name: "MASTER Prompt Library", tag: "A working library of prompts used in client builds", status: "Live", live: true, alt: "Homepage preview of the MASTER Prompt Library", links: [{ label: "Open the library", href: "https://igorcsis.github.io/prompt-library/" }] }
   ];
@@ -336,8 +336,16 @@
       }, 240);
     });
   }
+  var phoneMQ = window.matchMedia("(max-width: 899px)");
   buttons.forEach(function (b, k) {
-    b.addEventListener("click", function () { select(k); });
+    b.addEventListener("click", function () {
+      select(k);
+      // On phones the project list sits below the device preview, so bring the preview back into view.
+      if (phoneMQ.matches && stage) {
+        var top = stage.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--anchor-offset")) || 76);
+        window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
+      }
+    });
     b.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); select(cur + 1, true); }
       if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); select(cur - 1, true); }

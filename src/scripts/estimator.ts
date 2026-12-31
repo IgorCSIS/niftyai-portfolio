@@ -8,6 +8,7 @@
 
 import { writeSalesBrief } from "./brief";
 import { scrollToId } from "./motion";
+import { packages, automation } from "../data/site";
 
 interface CardPrice {
   min: number;
@@ -91,11 +92,21 @@ function summarize(selected: string[]): {
   }
 
   const price = min === max ? money(min) : `${money(min)} to ${money(max)}`;
+  const pkgLabel = (name: string): string => {
+    const pkg = packages.items.find((item) => item.name === name);
+    return pkg ? `${pkg.name} (${pkg.price})` : name;
+  };
+  const auditPrice = automation.steps[0]?.price ?? money(CARD_PRICES.automation.min);
+  const withAutomation = has("automation") && (authority || brandSite);
   const note = authority
-    ? "This matches Full Local Authority: brand, flagship site, and local search setup."
+    ? withAutomation
+      ? `${pkgLabel("Full Local Authority")} plus automation (starts with the ${auditPrice} audit).`
+      : "This matches Full Local Authority: brand, flagship site, and local search setup."
     : brandSite
-      ? "This matches Brand + Flagship Site. Add Local SEO to move into Full Local Authority."
-      : "Ranges stay aligned with the packages. A fixed quote still comes after a short call.";
+      ? withAutomation
+        ? `${pkgLabel("Brand + Flagship Site")} plus automation (starts with the ${auditPrice} audit).`
+        : "This matches Brand + Flagship Site. Add Local SEO to move into Full Local Authority."
+      : "Ranges match the packages. Your fixed quote comes back in writing within one business day.";
 
   const message = `I used the quote estimator. Selected: ${names.join(", ")}. Estimated range: ${price}. Timeline: ${timeline}.`;
 

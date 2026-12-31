@@ -358,11 +358,6 @@ import { hero } from "../../data/site";
 
       <div class="hero-scrim" aria-hidden="true"></div>
 
-      <div class="plate-telemetry" aria-hidden="true">
-        <span class="telemetry-item">PWR <span class="telemetry-val" id="nsTelPwr">ON</span></span>
-        <span class="telemetry-item">WARM <span class="telemetry-val" id="nsTelDial">54%</span></span>
-        <span class="telemetry-item">SIG <span class="telemetry-val" id="nsTelSlider">68%</span></span>
-      </div>
     </section>
   </div>
 
@@ -628,7 +623,7 @@ import { hero } from "../../data/site";
     .ns-hero .hero-copy {
       position: relative;
       z-index: 8;
-      width: min(100%, 600px);
+      width: min(100%, 800px);
       padding: clamp(48px, 7vh, 88px) clamp(24px, 4vw, 48px) clamp(48px, 7vh, 88px) clamp(28px, 5.8vw, 96px);
       display: flex;
       flex-direction: column;
@@ -670,7 +665,7 @@ import { hero } from "../../data/site";
       line-height: 1.04;
       letter-spacing: -0.025em;
       color: var(--ink-1);
-      max-width: 14.5ch;
+      max-width: 640px;
       text-wrap: balance;
       margin-bottom: clamp(18px, 2.4vh, 26px);
     }
@@ -804,7 +799,7 @@ import { hero } from "../../data/site";
       font-size: clamp(11.5px, 0.82vw, 12.5px);
       line-height: 1.6;
       letter-spacing: 0.02em;
-      color: var(--ink-4);
+      color: var(--ink-3);
       max-width: 48ch;
       padding-top: 16px;
       border-top: 1px solid rgba(247, 243, 235, 0.09);

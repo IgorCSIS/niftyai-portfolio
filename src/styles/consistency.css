@@ -29,7 +29,24 @@ code, kbd, samp, pre { font-family: "Geist Mono"; }
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.025em;
+  word-spacing: 0.1em;
   text-wrap: balance;
+}
+
+/* Before/After heading: the section sets it in Satoshi 400; keep it on the shared Clash Display style. */
+.ns-ba .ns-ba-intro h2.section-heading {
+  font-family: "Clash Display";
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* Clash Display sets tight side bearings, so word spaces collapse at display sizes.
+   Open the word spacing on every display heading, including the hero headline. */
+.ns-about .about h2,
+.ns-about .faq-head h2,
+.ns-hero .hero-headline,
+.ns-est .pk-title {
+  word-spacing: 0.1em;
 }
 
 :root {
@@ -74,3 +91,51 @@ footer .foot-h, footer p.font-mono { font-family: "Geist Mono"; }
 
 input::-moz-placeholder, textarea::-moz-placeholder,
 input::placeholder, textarea::placeholder { color: var(--ink-4); opacity: 1; }
+
+/* Section eyebrows share one Geist Mono size and tracking. */
+.ns-work .label,
+.ns-svc .head .label,
+.ns-est .head .label,
+.ns-ba .ns-ba-kicker,
+.ns-contact .eyebrow,
+.ns-hero .ns-hero-eyebrow {
+  font-family: "Geist Mono";
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+/* About and FAQ eyebrows: match the 12px / 0.2em eyebrow. The About stage is zoomed on desktop,
+   so its sizes are set in stage units that render at about 12px. */
+.ns-about .label,
+.ns-about .faq-head .label {
+  font-family: "Geist Mono";
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+@media (max-width: 900px) {
+  .ns-about .label,
+  .ns-about .faq-head .label { font-size: 12px; }
+  /* "What I build with" uses the same label and value columns as the facts list. */
+  .ns-about .stack {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .ns-about .stack span { margin-right: 0; }
+}
+@media (min-width: 901px) {
+  .ns-about .about .label { font-size: 17px; }
+  .ns-about .faq-head .label { font-size: 17px; }
+  .ns-about .stack {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 18px;
+    align-items: baseline;
+  }
+  .ns-about .stack span { margin-right: 0; }
+}
+
+/* Clash Display price text: keep word spaces open in the estimator readout. */
+.ns-est .price { word-spacing: 0.1em; }

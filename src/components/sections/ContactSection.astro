@@ -52,7 +52,7 @@
       <header class="head pc">
         <p class="eyebrow">Contact</p>
         <h2 class="title" id="contact-title">Tell me about your business. I will reply with next steps.</h2>
-        <p class="intro"><span class="intro-line">A short note is enough. I read everything myself and reply within one business day.</span> <span class="intro-line">If it looks like a fit, the next step is a 30 minute call and a fixed quote.</span></p>
+        <p class="intro"><span class="intro-line">A short note is enough. I read everything myself and reply within one business day.</span> <span class="intro-line">If it looks like a fit, your fixed quote comes back in writing within one business day. Want to talk it through? A short call is optional.</span></p>
       </header>
 
       <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
@@ -178,7 +178,7 @@
               <img class="knob-base" src="/images/sections/contact/img-01.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
               <img class="knob-cap" src="/images/sections/contact/img-02.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
               <span class="ring" aria-hidden="true"></span>
-              <span class="knob-label" data-submit-label>Send and get my quote</span>
+              <span class="knob-label" data-submit-label>Send my note</span>
             </button>
 
             <button type="button" class="tag pc" id="copy-email" data-email="niftystudiodesigns@gmail.com" aria-label="Copy email address niftystudiodesigns@gmail.com">
@@ -208,8 +208,8 @@
           <h3>What happens next</h3>
           <ol>
             <li><span class="n">01</span><span>You send a short note. I read it within one business day.</span></li>
-            <li><span class="n">02</span><span>We do a 30 minute call to see whether this is worth your money.</span></li>
-            <li><span class="n">03</span><span>You get a fixed quote. Work starts when you say yes.</span></li>
+            <li><span class="n">02</span><span>You get a fixed quote in writing within one business day. Want to talk it through? A short call is optional.</span></li>
+            <li><span class="n">03</span><span>Work starts when you say yes.</span></li>
           </ol>
         </div>
         <div>
@@ -2560,7 +2560,7 @@
   var label = form.querySelector("[data-submit-label]");
   const CTA_LABELS = {
     main: "Get a fixed quote",
-    submit: "Send and get my quote"
+    submit: "Send my note"
   };
   var defaultLabel = CTA_LABELS.submit;
   label.textContent = defaultLabel;

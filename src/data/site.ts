@@ -67,7 +67,7 @@ export const hero = {
   eyebrow: "Igor Lima / Nifty Studio / El Cajon, CA",
   headline: "Brand and websites for local businesses that want more calls.",
   subcopy: "I design logos, brands and interactive websites for small businesses in San Diego and for clients anywhere. You get a fixed quote, and you own everything I make.",
-  proof: "Based in El Cajon. Clients in San Diego and worldwide. Fixed quotes. Reply within one business day.",
+  proof: "Based in El Cajon. Clients in San Diego and worldwide. Replies within one business day.",
   headlinePre: "Brands and websites that",
   headlineAccent: "win the first three seconds.",
   sub: "Custom branding, vector logo craft, and interactive websites for San Diego and East County businesses that want to show up on Google and in AI Search. Python automation stays on the bench when the busywork is the real problem.",
@@ -274,7 +274,7 @@ export const estimator = {
 
 export const packages = {
   label: "Packages",
-  title: "Fixed ranges. You know the number before we start.",
+  title: "Honest ranges up front. A fixed quote before we start.",
   intro:
     "Brand and site work is the front door. Automation is the second lane. Care is optional. Nothing here is a retainer you cannot leave.",
   items: [
@@ -369,7 +369,7 @@ export const work = {
   label: "Selected work",
   title: "Live work you can open and judge.",
   intro:
-    "Real projects you can open on your phone. The contractor pieces follow one job from the first inquiry to the books.",
+    "Live builds you can open on your phone. The contractor pieces follow one job from the first call to the final invoice.",
   note: "These are studio showcases and live tools, not client case studies. Ridgeview Remodeling is a demo brand. Instant Lead Response, Review Ask, and Job Cost Odd-One-Out are labeled demos on their own pages. Nothing here invents a testimonial or a revenue number.",
   projects: [
     {
@@ -545,7 +545,7 @@ export const faq = {
   },
   {
     "q": "What happens after I send the form?",
-    "a": "I read it myself and reply within one business day. If it looks like a fit, we have a 30 minute call. Then you get a fixed quote. Work starts when you say yes."
+    "a": "I read it myself and reply within one business day. If it looks like a fit, you get a fixed quote in writing within one business day. Want to talk it through? A short call is optional. Work starts when you say yes."
   },
   {
     "q": "Do I own what you build, and what do I pay each month?",
@@ -570,7 +570,7 @@ export const contact = {
   label: "Contact",
   title: "Tell me what the business needs to look like, or what is eating the week.",
   intro:
-    "A short note is enough. I read everything myself and reply within one business day. If it looks like a fit, the next step is a 30 minute call and a fixed quote.",
+    "A short note is enough. I read everything myself and reply within one business day. If it looks like a fit, your fixed quote comes back in writing within one business day. Want to talk it through? A short call is optional.",
   needs: [
     "Brand + Flagship Site ($750 to $1,000)",
     "Full Local Authority ($1,200 to $1,800)",
@@ -584,8 +584,8 @@ export const contact = {
   ],
   steps: [
     { n: "01", text: "You send a short note. I read it within one business day." },
-    { n: "02", text: "We do a 30 minute call to see whether this is worth your money." },
-    { n: "03", text: "You get a fixed quote. Work starts when you say yes." },
+    { n: "02", text: "You get a fixed quote in writing within one business day. Want to talk it through? A short call is optional." },
+    { n: "03", text: "Work starts when you say yes." },
   ],
   promises: [
     "Fixed quotes, agreed before work starts",

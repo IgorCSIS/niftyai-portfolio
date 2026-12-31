@@ -29,7 +29,7 @@ const sitePricesJson = JSON.stringify({
 
     <div class="head" id="ns-est-head">
       <p class="label">Quote estimator</p>
-      <h2 id="ns-est-estHeading">Tap what you need. See a range before you write.</h2>
+      <h2 id="ns-est-estHeading"><span class="verb-touch">Tap</span><span class="verb-pointer">Pick</span> what you need. See a range before you write.</h2>
       <p class="lead">These are the same ranges as my packages. Nothing is hidden behind a call. Pick what you need, then send the estimate with the form already filled in.</p>
     </div>
 
@@ -74,7 +74,7 @@ const sitePricesJson = JSON.stringify({
           <div class="pk-head">
             <p class="vk">Packages</p>
           </div>
-          <h3 class="pk-title etch" id="ns-est-packagesHeading">Fixed ranges. You know the number before we start.</h3>
+          <h3 class="pk-title etch" id="ns-est-packagesHeading">Honest ranges up front. A fixed quote before we start.</h3>
           <ol class="pkgs">
             <li class="pkg">
               <p class="pkg-dur etch-soft">About 10 to 14 days</p>
@@ -647,7 +647,25 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .send:active { transform: translateY(1px); }
 
-    .ns-est .send[disabled] { opacity: 0.38; cursor: not-allowed; filter: saturate(0.4); }
+    .ns-est .send[disabled] {
+      opacity: 1;
+      cursor: not-allowed;
+      filter: none;
+      color: rgba(247, 243, 235, 0.62);
+      background: rgba(9, 8, 7, 0.28);
+      border: 1px solid rgba(247, 243, 235, 0.30);
+      box-shadow: none;
+    }
+    .ns-est .verb-pointer { display: none; }
+    @media (pointer: fine) {
+      .ns-est .verb-touch { display: none; }
+      .ns-est .verb-pointer { display: inline; }
+      .ns-est .price.is-empty .roll { font-size: 0; }
+      .ns-est .price.is-empty .roll::before {
+        content: "Pick a key to start";
+        font-size: max(20px, calc(64 * var(--gs) * 1px));
+      }
+    }
 
     .ns-est .send:focus-visible, .ns-est .accent-link:focus-visible, .ns-est .pkg-ask:focus-visible, .ns-est .mode-btn:focus-visible { outline: 2px solid #FFD2BE; outline-offset: 3px; }
 
@@ -670,6 +688,8 @@ const sitePricesJson = JSON.stringify({
     .ns-est .roll .ch { display: inline-block; position: relative; }
 
     .ns-est .roll .ch.anim { animation: rollin 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 22ms); }
+    /* Once the roll finishes, drop the animation so every character rests fully opaque and sharp. */
+    .ns-est .roll .ch.anim.is-settled { animation: none; opacity: 1; filter: none; transform: none; }
 
     @keyframes rollin {
       0% { transform: translateY(0.55em); opacity: 0; filter: blur(5px); }
@@ -1234,11 +1254,25 @@ const sitePricesJson = JSON.stringify({
         timeline = timeline + " plus automation";
       }
       var price = min === max ? money(min) : money(min) + " to " + money(max);
+      var sitePrices = window.__NIFTY_SITE_PRICES || {};
+      var pkgList = sitePrices.packages || [];
+      function pkgLabel(name) {
+        for (var i = 0; i < pkgList.length; i++) {
+          if (pkgList[i].name === name) return pkgList[i].name + " (" + pkgList[i].price + ")";
+        }
+        return name;
+      }
+      var auditPrice = sitePrices.automationAudit || CARD_PRICES.automation && money(CARD_PRICES.automation.min);
+      var withAutomation = has("automation") && (authority || brandSite);
       var note = authority
-        ? "This matches Full Local Authority: brand, flagship site, and local search setup."
+        ? (withAutomation
+            ? pkgLabel("Full Local Authority") + " plus automation (starts with the " + auditPrice + " audit)."
+            : "This matches Full Local Authority: brand, flagship site, and local search setup.")
         : brandSite
-          ? "This matches Brand + Flagship Site. Add Local SEO to move into Full Local Authority."
-          : "These are the same ranges as my packages. Your fixed quote comes after a short call.";
+          ? (withAutomation
+              ? pkgLabel("Brand + Flagship Site") + " plus automation (starts with the " + auditPrice + " audit)."
+              : "This matches Brand + Flagship Site. Add Local SEO to move into Full Local Authority.")
+          : "Ranges match the packages. Your fixed quote comes back in writing within one business day.";
       var message = "I used the quote estimator. Selected: " + names.join(", ") + ". Estimated range: " + price + ". Timeline: " + timeline + ".";
       return { price: price, timeline: timeline, note: note, need: need, message: message, names: names };
     }
@@ -1654,6 +1688,13 @@ const sitePricesJson = JSON.stringify({
         }
         roll.appendChild(c);
       }
+      if (doAnim) {
+        clearTimeout(roll._settleTimer);
+        roll._settleTimer = setTimeout(function () {
+          var chars = roll.querySelectorAll(".ch.anim");
+          for (var j = 0; j < chars.length; j++) chars[j].classList.add("is-settled");
+        }, 520 + text.length * 22 + 80);
+      }
     }
 
     // ---------- estimate ----------
@@ -1828,7 +1869,7 @@ const sitePricesJson = JSON.stringify({
       mEstDetail.hidden = pk;
       mPkgs.hidden = !pk;
       if (map) layout();
-      if (changed && !opts.silent) announce(pk ? "Packages. Fixed ranges. You know the number before we start." : "Live estimate.");
+      if (changed && !opts.silent) announce(pk ? "Packages. Honest ranges up front. A fixed quote before we start." : "Live estimate.");
       if (!opts.noHash) {
         var want = pk ? "#packages" : "#estimator";
         if (location.hash !== want && (changed || location.hash === "#packages" || location.hash === "#estimator")) {
