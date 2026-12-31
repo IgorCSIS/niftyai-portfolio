@@ -47,6 +47,11 @@ import { hero } from "../../data/site";
           <!-- Precision 2688x1512 SVG hardware overlay -->
           <svg class="plate-svg" viewBox="0 0 2688 1512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
+              <radialGradient id="nsLeverWarmOffset" cx="100%" cy="55%" r="65%">
+                <stop offset="0%" stop-color="#FF9A68" stop-opacity="0.48"/>
+                <stop offset="45%" stop-color="#FF6A3D" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#FF4D1A" stop-opacity="0"/>
+              </radialGradient>
               <filter id="nsBlur4" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="4"/>
               </filter>
@@ -151,6 +156,45 @@ import { hero } from "../../data/site";
                 <stop offset="65%" stop-color="#050403" stop-opacity="0.30"/>
                 <stop offset="100%" stop-color="#050403" stop-opacity="0"/>
               </radialGradient>
+              <radialGradient id="nsWarmDiffusion" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF8048" stop-opacity="0.44"/>
+                <stop offset="18%" stop-color="#FF6B35" stop-opacity="0.36"/>
+                <stop offset="38%" stop-color="#FF5724" stop-opacity="0.23"/>
+                <stop offset="60%" stop-color="#FF4D1A" stop-opacity="0.11"/>
+                <stop offset="80%" stop-color="#FF4D1A" stop-opacity="0.035"/>
+                <stop offset="100%" stop-color="#FF4D1A" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="nsTouchDiffusion" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F7E6D2" stop-opacity="0.3"/>
+                <stop offset="30%" stop-color="#F3DCC5" stop-opacity="0.22"/>
+                <stop offset="60%" stop-color="#EAD0B5" stop-opacity="0.1"/>
+                <stop offset="85%" stop-color="#EAD0B5" stop-opacity="0.025"/>
+                <stop offset="100%" stop-color="#EAD0B5" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="nsPressDiffusion" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF9B70" stop-opacity="0.3"/>
+                <stop offset="35%" stop-color="#FF7A48" stop-opacity="0.2"/>
+                <stop offset="70%" stop-color="#FF6A3D" stop-opacity="0.07"/>
+                <stop offset="100%" stop-color="#FF4D1A" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="nsLeverWarm" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFB184" stop-opacity="0.65"/>
+                <stop offset="40%" stop-color="#FF8A52" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#FF4D1A" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="nsShaftWarm" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FF4D1A" stop-opacity="0.10"/>
+                <stop offset="100%" stop-color="#FF9A68" stop-opacity="0.48"/>
+              </linearGradient>
+              <clipPath id="nsToggleHousingClip">
+                <rect x="-2" y="-2" width="248" height="136" rx="68" transform="translate(1269 841) rotate(9.5)"/>
+              </clipPath>
+              <clipPath id="nsDialHousingClip">
+                <ellipse cx="1828" cy="822" rx="100" ry="110" transform="rotate(-5 1828 822)"/>
+              </clipPath>
+              <clipPath id="nsSliderHousingClip">
+                <rect x="0" y="-32" width="240" height="84" rx="42" transform="translate(2136 694) rotate(9.56)"/>
+              </clipPath>
             </defs>
 
             <!-- 3. BACK MODULE: SLIDER -->
@@ -165,7 +209,14 @@ import { hero } from "../../data/site";
                 </g>
               </g>
 
-              <ellipse id="nsSliderShadow" cx="2224" cy="756" rx="42" ry="20" transform="rotate(9.56 2224 756)" fill="url(#nsCapShadow)" filter="url(#nsBlur4)"/>
+              <g clip-path="url(#nsSliderHousingClip)" style="mix-blend-mode: screen;">
+                  <ellipse id="nsSliderPower" class="ctrl-power" data-light cx="2200" cy="716" rx="120" ry="44" transform="rotate(9.56 2200 716)" fill="url(#nsWarmDiffusion)" opacity="0.55"/>
+                </g>
+                <g clip-path="url(#nsSliderHousingClip)" style="mix-blend-mode: screen;">
+                  <ellipse id="nsSliderHover" class="ctrl-light ctrl-hover" data-light cx="2245" cy="723.5" rx="122" ry="46" transform="rotate(9.56 2245 723.5)" fill="url(#nsTouchDiffusion)"/>
+                  <ellipse id="nsSliderPress" class="ctrl-light ctrl-press" data-light cx="2245" cy="723.5" rx="122" ry="46" transform="rotate(9.56 2245 723.5)" fill="url(#nsPressDiffusion)"/>
+                </g>
+                <ellipse id="nsSliderShadow" cx="2224" cy="756" rx="42" ry="20" transform="rotate(9.56 2224 756)" fill="url(#nsCapShadow)" filter="url(#nsBlur4)"/>
 
               <g id="nsSliderCapGroup" transform="translate(0 0)">
                 <image
@@ -179,13 +230,17 @@ import { hero } from "../../data/site";
               </g>
 
               <g transform="translate(2136 694) rotate(9.56)">
-                <rect id="nsSliderHover" class="hover-ring-shape" x="-4" y="-36" width="248" height="92" rx="46"/>
-                <rect id="nsSliderFocus" class="focus-ring-shape" x="-6" y="-38" width="252" height="96" rx="48"/>
+                <rect id="nsSliderFocus" class="focus-ring-shape" x="-14" y="-46" width="268" height="112" rx="56"/>
               </g>
             </g>
 
             <!-- 2. MIDDLE MODULE: ROTARY DIAL -->
             <g id="nsSvgDial">
+              <ellipse id="nsDialPower" class="ctrl-power" data-light cx="1820" cy="826" rx="175" ry="170" fill="url(#nsWarmDiffusion)" opacity="0.32" style="mix-blend-mode: screen;"/>
+              <g clip-path="url(#nsDialHousingClip)" style="mix-blend-mode: screen;">
+                  <ellipse id="nsDialHover" class="ctrl-light ctrl-hover" data-light cx="1828" cy="822" rx="102" ry="112" transform="rotate(-5 1828 822)" fill="url(#nsTouchDiffusion)"/>
+                  <ellipse id="nsDialPress" class="ctrl-light ctrl-press" data-light cx="1828" cy="822" rx="102" ry="112" transform="rotate(-5 1828 822)" fill="url(#nsPressDiffusion)"/>
+                </g>
               <image
                 href="/images/hero/dial-knob.webp"
                 x="1720"
@@ -216,16 +271,22 @@ import { hero } from "../../data/site";
                 <line id="nsDialBevelGlow" x1="1808" y1="747" x2="1838" y2="734" stroke="#FF4D1A" stroke-width="6.5" stroke-linecap="round" filter="url(#nsBlur4)" opacity="0.85"/>
                 <line id="nsDialBevelCore" x1="1808" y1="747" x2="1838" y2="734" stroke="#FF9B7A" stroke-width="2.6" stroke-linecap="round"/>
               </g>
-
-              <ellipse id="nsDialHover" class="hover-ring-shape" cx="1828" cy="822" rx="104" ry="114" transform="rotate(-5 1828 822)"/>
-              <ellipse id="nsDialFocus" class="focus-ring-shape" cx="1828" cy="822" rx="106" ry="116" transform="rotate(-5 1828 822)"/>
+              <ellipse id="nsDialFocus" class="focus-ring-shape" cx="1828" cy="822" rx="114" ry="124" transform="rotate(-5 1828 822)"/>
             </g>
 
             <!-- 1. FRONT MODULE: TOGGLE SWITCH -->
             <g id="nsSvgToggle">
-              <circle id="nsPilotDimmer" cx="1455.4" cy="932.5" r="22" fill="url(#nsPilotDimGrad)" opacity="0"/>
+              <circle id="nsPilotDimmer" class="ctrl-power" cx="1455.4" cy="932.5" r="22" fill="url(#nsPilotDimGrad)" opacity="0"/>
 
-              <g id="nsPilotGlowGroup" opacity="1">
+              <ellipse id="nsTogglePower" class="ctrl-power" data-light cx="1390" cy="929" rx="210" ry="125" transform="rotate(9.5 1390 929)" fill="url(#nsWarmDiffusion)" opacity="1" style="mix-blend-mode: screen;"/>
+                <g clip-path="url(#nsToggleHousingClip)" style="mix-blend-mode: screen;">
+                  <ellipse id="nsToggleInnerPower" class="ctrl-power" data-light cx="1420" cy="930" rx="150" ry="82" transform="rotate(9.5 1420 930)" fill="url(#nsWarmDiffusion)" opacity="0.85"/>
+                </g>
+                <g clip-path="url(#nsToggleHousingClip)" style="mix-blend-mode: screen;">
+                  <ellipse id="nsToggleHover" class="ctrl-light ctrl-hover" data-light cx="1389" cy="926" rx="124" ry="68" transform="rotate(9.5 1389 926)" fill="url(#nsTouchDiffusion)"/>
+                  <ellipse id="nsTogglePress" class="ctrl-light ctrl-press" data-light cx="1389" cy="926" rx="124" ry="68" transform="rotate(9.5 1389 926)" fill="url(#nsPressDiffusion)"/>
+                </g>
+                <g id="nsPilotGlowGroup" class="ctrl-power" opacity="1">
                 <circle cx="1455.4" cy="932.5" r="54" fill="url(#nsPilotHalo)" opacity="0.45" filter="url(#nsBlur16)"/>
                 <circle cx="1455.4" cy="932.5" r="22" fill="url(#nsPilotHalo)" opacity="0.82" filter="url(#nsBlur4)"/>
                 <circle cx="1455.4" cy="932.5" r="8.5" fill="#FF7345" opacity="0.92"/>
@@ -239,7 +300,8 @@ import { hero } from "../../data/site";
               <ellipse id="nsTogglePlateRefl" cx="1352" cy="935" rx="28" ry="10" transform="rotate(8 1352 935)" fill="#8A6B52" opacity="0.18" filter="url(#nsBlur4)"/>
 
               <path id="nsToggleShaft" d="M 1321,904 L 1374,909 L 1374,933 L 1321,924 Z" fill="url(#nsBatMetal)"/>
-              <line id="nsToggleShaftSpec" x1="1322" y1="907" x2="1372" y2="912" stroke="#F7E4CE" stroke-width="2.2" stroke-linecap="round" opacity="0.58" filter="url(#nsBlur4)"/>
+              <path id="nsToggleShaftWarm" class="ctrl-power" data-light d="" fill="url(#nsShaftWarm)" opacity="1" style="mix-blend-mode: screen;"/>
+                <line id="nsToggleShaftSpec" x1="1322" y1="907" x2="1372" y2="912" stroke="#F7E4CE" stroke-width="2.2" stroke-linecap="round" opacity="0.58" filter="url(#nsBlur4)"/>
 
               <g id="nsToggleBallGroup" transform="translate(1376 922)">
                 <circle id="nsBallCore" cx="0" cy="0" r="32" fill="url(#nsObsidianBall)"/>
@@ -248,12 +310,12 @@ import { hero } from "../../data/site";
                 <path id="nsBallSpecRim" d="M 16,-14 C 23,-7 25,4 20,14 C 18,16 15,14 16,10 C 19,2 18,-6 13,-11 C 11,-13 14,-16 16,-14 Z" fill="#FFF8EE" opacity="0.28"/>
                 <circle id="nsBallPilotDot" cx="15" cy="4" r="2.6" fill="#FF6A3D" opacity="0.85" filter="url(#nsBlur4)"/>
                 <circle id="nsBallPilotPin" cx="15" cy="4" r="1.2" fill="#FFD2BE" opacity="0.92"/>
-                <circle id="nsBallRim" cx="0" cy="0" r="32" fill="none" stroke="#040303" stroke-width="1.2" opacity="0.72"/>
+                <circle id="nsBallWarm" class="ctrl-power" data-light cx="0" cy="0" r="32" fill="url(#nsLeverWarmOffset)" opacity="1" style="mix-blend-mode: screen;"/>
+                  <circle id="nsBallRim" cx="0" cy="0" r="32" fill="none" stroke="#040303" stroke-width="1.2" opacity="0.72"/>
               </g>
 
               <g transform="translate(1269 841) rotate(9.5)">
-                <rect id="nsToggleHover" class="hover-ring-shape" x="-6" y="-6" width="256" height="144" rx="72"/>
-                <rect id="nsToggleFocus" class="focus-ring-shape" x="-8" y="-8" width="260" height="148" rx="74"/>
+                <rect id="nsToggleFocus" class="focus-ring-shape" x="-16" y="-16" width="276" height="164" rx="82"/>
               </g>
             </g>
           </svg>
@@ -518,31 +580,48 @@ import { hero } from "../../data/site";
       cursor: ew-resize;
     }
 
-    /* Shaped vermilion focus rings rendered inside SVG so they follow exact 3D silhouettes */
+    /* Diffused light responds to power, hover and pressure without drawing an outline. */
+    .ns-hero .ctrl-light {
+      opacity: 0;
+      transition: opacity 220ms var(--ease-out);
+      pointer-events: none;
+    }
+    .ns-hero .ctrl-power {
+      transition: opacity 320ms var(--ease-out);
+    }
+    .ns-hero .ctrl-hit:focus,
+    .ns-hero .ctrl-hit:focus-visible,
+    .ns-hero .plate-canvas .ctrl-hit:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+
     .ns-hero .focus-ring-shape {
       fill: none;
-      stroke: #FF4D1A;
-      stroke-width: 4.5;
+      stroke: rgba(247, 243, 235, 0.68);
+      stroke-width: 1.5px;
+      vector-effect: non-scaling-stroke;
       opacity: 0;
-      filter: drop-shadow(0 0 8px rgba(255, 77, 26, 0.78));
       transition: opacity 140ms ease;
+      pointer-events: none;
+    }
+    .ns-hero .plate-canvas[data-input="keyboard"]:has(#ns-hero-glassToggle:focus-visible) #nsToggleFocus,
+    .ns-hero .plate-canvas:not([data-input]):has(#ns-hero-glassToggle:focus-visible) #nsToggleFocus { opacity: 1; }
+    .ns-hero .plate-canvas:has(#ns-hero-glassToggle[data-pressed="true"]) #nsTogglePress { opacity: 1; }
+    .ns-hero .plate-canvas[data-input="keyboard"]:has(#ns-hero-glassDial:focus-visible) #nsDialFocus,
+    .ns-hero .plate-canvas:not([data-input]):has(#ns-hero-glassDial:focus-visible) #nsDialFocus { opacity: 1; }
+    .ns-hero .plate-canvas:has(#ns-hero-glassDial[data-pressed="true"]) #nsDialPress { opacity: 1; }
+    .ns-hero .plate-canvas[data-input="keyboard"]:has(#ns-hero-glassSlider:focus-visible) #nsSliderFocus,
+    .ns-hero .plate-canvas:not([data-input]):has(#ns-hero-glassSlider:focus-visible) #nsSliderFocus { opacity: 1; }
+    .ns-hero .plate-canvas:has(#ns-hero-glassSlider[data-pressed="true"]) #nsSliderPress { opacity: 1; }
+    @media (hover: hover) and (pointer: fine) {
+      .ns-hero .plate-canvas:has(#ns-hero-glassToggle:hover) #nsToggleHover,
+      .ns-hero .plate-canvas:has(#ns-hero-glassDial:hover) #nsDialHover,
+      .ns-hero .plate-canvas:has(#ns-hero-glassSlider:hover) #nsSliderHover { opacity: 1; }
     }
 
-    .ns-hero .focus-ring-shape.is-focused {
-      opacity: 1;
-    }
-
-    /* Subtle hover affordance on interactive parts */
-    .ns-hero .hover-ring-shape {
-      fill: none;
-      stroke: rgba(247, 243, 235, 0.22);
-      stroke-width: 2;
-      opacity: 0;
-      transition: opacity 180ms ease;
-    }
-
-    .ns-hero .hover-ring-shape.is-hovered {
-      opacity: 1;
+    @media (forced-colors: active) {
+      .ns-hero .plate-canvas[data-input="keyboard"]:has(.ctrl-hit:focus-visible) .focus-ring-shape { stroke: Highlight; stroke-width: 2px; }
     }
 
     /* Editorial Copy Column (left 42%) */
@@ -789,7 +868,7 @@ import { hero } from "../../data/site";
         width: 100%;
         max-width: 680px;
         margin: 0 auto;
-        padding: clamp(32px, 5vw, 52px) clamp(20px, 5vw, 40px) clamp(24px, 3.6vw, 34px);
+        padding: calc(var(--nav-clearance, 82px) + 16px) clamp(20px, 5vw, 40px) clamp(24px, 3.6vw, 34px);
       }
 
       .ns-hero .hero-headline {
@@ -861,7 +940,7 @@ import { hero } from "../../data/site";
 
     @media (max-width: 480px) {
       .ns-hero .hero-copy {
-        padding: 28px 20px 22px;
+        padding: calc(var(--nav-clearance, 64px) + 16px) 20px 22px;
       }
 
       .ns-hero .hero-headline {
@@ -890,6 +969,9 @@ import { hero } from "../../data/site";
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .ns-hero .ctrl-light, .ns-hero .ctrl-power, .ns-hero .focus-ring-shape {
+        transition: none !important;
+      }
       .ns-hero *, .ns-hero *::before, .ns-hero *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
@@ -968,6 +1050,18 @@ import { hero } from "../../data/site";
         if (litBlur) litBlur.setAttribute("opacity", (state.on ? (0.42 + glow * 0.38) : 0.10).toFixed(3));
         if (litCore) litCore.setAttribute("opacity", (state.on ? (0.72 + glow * 0.28) : 0.24).toFixed(3));
 
+        const powerLights = [
+          ["nsTogglePower", 0.58 + glow * 0.42],
+          ["nsToggleInnerPower", 0.50 + glow * 0.42],
+          ["nsToggleShaftWarm", 0.55 + glow * 0.35],
+          ["nsBallWarm", 0.55 + glow * 0.35],
+          ["nsDialPower", 0.16 + warm * 0.30],
+          ["nsSliderPower", 0.12 + glow * 0.55]
+        ];
+        powerLights.forEach(([id, level]) => {
+          const light = document.getElementById(id);
+          if (light) light.setAttribute("opacity", state.on ? level.toFixed(3) : "0");
+        });
         if (telPwr) telPwr.textContent = state.on ? "ON" : "OFF";
         if (telDial) telDial.textContent = state.dialValue + "%";
         if (telSlider) telSlider.textContent = state.sliderValue + "%";
@@ -980,8 +1074,7 @@ import { hero } from "../../data/site";
       const toggleBallGroup = document.getElementById("nsToggleBallGroup");
       const toggleShadow = document.getElementById("nsToggleShadow");
       const togglePlateRefl = document.getElementById("nsTogglePlateRefl");
-      const toggleFocus = document.getElementById("nsToggleFocus");
-      const toggleHover = document.getElementById("nsToggleHover");
+      const toggleShaftWarm = document.getElementById("nsToggleShaftWarm");
 
       const PIVOT = { x: 1321, y: 914 };
 
@@ -1017,6 +1110,7 @@ import { hero } from "../../data/site";
         );
 
         const upSign = ny < 0 ? 1 : -1;
+        toggleShaftWarm.setAttribute("d", toggleShaft.getAttribute("d"));
         toggleShaftSpec.setAttribute("x1", (PIVOT.x + nx * upSign * 5.2).toFixed(1));
         toggleShaftSpec.setAttribute("y1", (PIVOT.y + ny * upSign * 5.2).toFixed(1));
         toggleShaftSpec.setAttribute("x2", (sx2 + nx * upSign * 6.5).toFixed(1));
@@ -1122,10 +1216,6 @@ import { hero } from "../../data/site";
           animateToggleTo(true);
         }
       });
-      toggleBtn.addEventListener("focus", () => toggleFocus.classList.add("is-focused"));
-      toggleBtn.addEventListener("blur", () => toggleFocus.classList.remove("is-focused"));
-      toggleBtn.addEventListener("pointerenter", () => toggleHover.classList.add("is-hovered"));
-      toggleBtn.addEventListener("pointerleave", () => toggleHover.classList.remove("is-hovered"));
 
       // 2. ROTARY DIAL CONTROL
       const dialEl = document.getElementById("ns-hero-glassDial");
@@ -1135,8 +1225,6 @@ import { hero } from "../../data/site";
       const dialBevelDark = document.getElementById("nsDialBevelDark");
       const dialBevelGlow = document.getElementById("nsDialBevelGlow");
       const dialBevelCore = document.getElementById("nsDialBevelCore");
-      const dialFocus = document.getElementById("nsDialFocus");
-      const dialHover = document.getElementById("nsDialHover");
 
       const DIAL_CX = 1808;
       const DIAL_CY = 832;
@@ -1258,11 +1346,9 @@ import { hero } from "../../data/site";
       let dialHovered = false;
       dialEl.addEventListener("pointerenter", () => {
         dialHovered = true;
-        dialHover.classList.add("is-hovered");
       });
       dialEl.addEventListener("pointerleave", () => {
         dialHovered = false;
-        dialHover.classList.remove("is-hovered");
       });
       dialEl.addEventListener("wheel", (e) => {
         const isFocused = document.activeElement === dialEl;
@@ -1288,8 +1374,6 @@ import { hero } from "../../data/site";
           setDialValue(snapToDetent(next), true);
         }
       });
-      dialEl.addEventListener("focus", () => dialFocus.classList.add("is-focused"));
-      dialEl.addEventListener("blur", () => dialFocus.classList.remove("is-focused"));
 
       // 3. SLIDER CONTROL
       const sliderEl = document.getElementById("ns-hero-glassSlider");
@@ -1300,8 +1384,6 @@ import { hero } from "../../data/site";
       const sliderUnlitBot = document.getElementById("nsSliderUnlitBot");
       const sliderLitBlur = document.getElementById("nsSliderLitBlur");
       const sliderLitCore = document.getElementById("nsSliderLitCore");
-      const sliderFocus = document.getElementById("nsSliderFocus");
-      const sliderHover = document.getElementById("nsSliderHover");
 
       const CAP_BASE_X = 2207;
       const CAP_BASE_Y = 735;
@@ -1390,10 +1472,6 @@ import { hero } from "../../data/site";
           setSliderValue(next);
         }
       });
-      sliderEl.addEventListener("focus", () => sliderFocus.classList.add("is-focused"));
-      sliderEl.addEventListener("blur", () => sliderFocus.classList.remove("is-focused"));
-      sliderEl.addEventListener("pointerenter", () => sliderHover.classList.add("is-hovered"));
-      sliderEl.addEventListener("pointerleave", () => sliderHover.classList.remove("is-hovered"));
 
       window.__niftyHero = {
         setToggle: (on) => animateToggleTo(Boolean(on)),
@@ -1412,6 +1490,34 @@ import { hero } from "../../data/site";
         setSlider: (v) => setSliderValue(v),
         getState: () => ({ ...state }),
       };
+
+      // Keep pointer interactions free of focus decoration, including mixed keyboard and pointer use.
+      const controls = [toggleBtn, dialEl, sliderEl];
+      let interactionPointer = null;
+      function clearPress() {
+        controls.forEach((control) => control.removeAttribute("data-pressed"));
+        interactionPointer = null;
+      }
+      document.addEventListener("pointerdown", (e) => {
+        canvas.setAttribute("data-input", "pointer");
+        clearPress();
+        const control = controls.find((c) => c === e.target || c.contains(e.target));
+        if (control && e.isPrimary && (e.pointerType !== "mouse" || e.button === 0)) {
+          interactionPointer = e.pointerId;
+          control.setAttribute("data-pressed", "true");
+        }
+      }, true);
+      document.addEventListener("keydown", (e) => {
+        if (["Tab", "Enter", " ", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(e.key)) {
+          canvas.setAttribute("data-input", "keyboard");
+        }
+      }, true);
+      ["pointerup", "pointercancel"].forEach((type) => {
+        document.addEventListener(type, (e) => {
+          if (e.pointerId === interactionPointer) clearPress();
+        }, true);
+      });
+      window.addEventListener("blur", clearPress);
 
       renderToggle(state.togglePos);
       setDialValue(snapToDetent(state.dialValue), false);

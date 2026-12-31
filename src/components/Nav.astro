@@ -2435,6 +2435,76 @@ const homeHref = homeHash("hero");
       if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", requestScrollUpdate);
       updateScrollUI();
 
+      // Deferred sections can change height after the browser first follows an anchor.
+      // Recheck the destination briefly, stopping as soon as the visitor interacts.
+      let anchorTimer = 0;
+      let anchorActive = false;
+      let activeAnchorTarget = null;
+      function cancelAnchor() {
+        anchorActive = false;
+        clearTimeout(anchorTimer);
+      }
+      function anchorTarget(hash) {
+        try {
+          const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+          if (target && target.closest("main") && !["hero", "main-content", "ns-hero-root"].includes(target.id)) return target;
+        } catch (_) {}
+        return null;
+      }
+      function alignAnchor(target, smooth) {
+        cancelAnchor();
+        if (!target) return;
+        anchorActive = true;
+        activeAnchorTarget = target;
+        const started = performance.now();
+        const animated = smooth && !prefersReduced;
+        target.scrollIntoView({ behavior: animated ? "smooth" : "instant", block: "start" });
+        let lastTop = null;
+        function check() {
+          if (!anchorActive) return;
+          const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+          const top = target.getBoundingClientRect().top;
+          const elapsed = performance.now() - started;
+          if (Math.abs(top - margin) > 2 && (!animated || elapsed > 1200 || (lastTop !== null && Math.abs(top - lastTop) < 1))) {
+            target.scrollIntoView({ behavior: "instant", block: "start" });
+          }
+          lastTop = top;
+          if (elapsed < 2200) anchorTimer = setTimeout(check, 150);
+          else anchorActive = false;
+        }
+        anchorTimer = setTimeout(check, 250);
+      }
+      ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => {
+        window.addEventListener(type, cancelAnchor, { passive: true });
+      });
+      document.addEventListener("click", (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = e.target.closest && e.target.closest("a[href]");
+        if (!link || link.target === "_blank") return;
+        const url = new URL(link.href, location.href);
+        if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+        const target = anchorTarget(url.hash);
+        if (!target) return;
+        // Preserve native navigation so other sections receive hashchange events.
+        alignAnchor(target, true);
+      });
+      window.addEventListener("hashchange", () => {
+        if (anchorActive && activeAnchorTarget === anchorTarget(location.hash)) return;
+        alignAnchor(anchorTarget(location.hash), false);
+      });
+      window.addEventListener("popstate", () => {
+        if (anchorActive && activeAnchorTarget === anchorTarget(location.hash)) return;
+        alignAnchor(anchorTarget(location.hash), false);
+      });
+      if (location.hash) {
+        const entry = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (!entry || entry.type !== "back_forward") {
+          const initialAlign = () => alignAnchor(anchorTarget(location.hash), false);
+          if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialAlign, { once: true });
+          else requestAnimationFrame(initialAlign);
+        }
+      }
+
       // Wire shell CTAs to the existing approved brief dialog button
       function triggerBriefDialog() {
         if (!menuSheet.hidden) closeMenuSheet(false);

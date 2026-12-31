@@ -19,7 +19,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 2rem);
+    scroll-padding-top: 0;
     background-color: theme("colors.ink.900");
     color: var(--ink-1);
     font-family: "Satoshi";
@@ -257,7 +257,7 @@
   @media (hover: hover) {
     .btn-ghost:hover {
       border-color: theme("colors.signal.500");
-      color: #FF4D1A;
+      color: #F7F3EB;
       transform: translateY(-2px);
     }
   }
@@ -465,7 +465,7 @@
   #about,
   #faq,
   #contact {
-    scroll-margin-top: calc(var(--header-h) + 2rem);
+    scroll-margin-top: var(--anchor-offset, 94px);
   }
 
   #showcase .grid,
