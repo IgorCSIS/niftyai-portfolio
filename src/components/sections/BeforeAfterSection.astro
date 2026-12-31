@@ -8,7 +8,16 @@
 
     <canvas class="mobile-scene" id="ns-ba-mobileScene" aria-hidden="true"></canvas>
 
-    <p class="ns-ba-kicker">Before and after</p><h2 class="section-heading" id="ns-ba-baHeading">Drag the handle. Watch a local trade get a real brand.</h2>
+    <div class="ns-ba-intro" id="ns-ba-intro">
+      <p class="ns-ba-kicker">Before and after</p><h2 class="section-heading" id="ns-ba-baHeading">Drag the handle. Watch a local trade get a real brand.</h2>
+      <div class="ns-ba-sales-links">
+    <p class="ns-ba-note">Ridgeview is a demo brand I built to show the work. Drag to compare, then open the live site.</p>
+    <div class="ns-ba-cta-row">
+      <a href="https://ridgeview-demo.pages.dev/" target="_blank" rel="noopener noreferrer" class="ns-ba-link ns-ba-link--primary">Open the live Ridgeview demo</a>
+      <a href="#packages" class="ns-ba-link">See prices</a>
+    </div>
+  </div>
+    </div>
 
     <div class="glass" id="ns-ba-glass">
       <div class="card" id="ns-ba-card">
@@ -136,14 +145,7 @@
 
     <div class="film-grain" aria-hidden="true"></div>
     <span class="sr-only" id="ns-ba-dividerLive" role="status" aria-live="polite"></span>
-  
-  <div class="ns-ba-sales-links">
-    <p class="ns-ba-note">Ridgeview is a demo brand I built to show the work. Drag to compare, then open the live site.</p>
-    <div class="ns-ba-cta-row">
-      <a href="https://ridgeview-demo.pages.dev/" target="_blank" rel="noopener noreferrer" class="ns-ba-link ns-ba-link--primary">Open the live Ridgeview demo</a>
-      <a href="#packages" class="ns-ba-link">See prices</a>
-    </div>
-  </div>
+
 </section>
 </div>
 
@@ -558,41 +560,23 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .ns-ba .divider:focus-visible .grip {
-      box-shadow:
-        0 0 0 calc(3 * var(--s) * 1px) rgba(9, 8, 7, 0.8),
-        0 0 0 calc(6 * var(--s) * 1px) var(--vermilion-hot),
-        0 calc(10 * var(--s) * 1px) calc(22 * var(--s) * 1px) rgba(0, 0, 0, 0.6);
+    .ns-ba .divider:focus-visible:not([data-pointer-focus]) .grip {
+      box-shadow: 0 0 0 3px rgba(9,8,7,.8), 0 0 0 4.5px rgba(247,243,235,.8), 0 10px 22px rgba(0,0,0,.5);
     }
 
-
     .ns-ba .rail {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: calc(46 * var(--s) * 1px);
+      position: absolute; left: 50%; top: 0; bottom: 0;
+      width: max(10px, calc(38 * var(--s) * 1px));
       transform: translateX(-50%);
-      border-radius: calc(4 * var(--s) * 1px);
+      border-radius: 999px 999px 3px 3px;
       background:
-        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, rgba(0, 0, 0, 0.05) 1px 3px),
-        linear-gradient(90deg,
-          #0d0d0e 0%,
-          #3a3b3e 6%,
-          #1b1c1e 14%,
-          #2c2d30 30%,
-          #3d3e42 46%,
-          #343538 56%,
-          #232426 74%,
-          #4a4b4f 92%,
-          #121213 100%);
+        repeating-linear-gradient(90deg, rgba(255,244,226,.045) 0 1px, rgba(30,20,12,.035) 1px 2px, transparent 2px 4px),
+        linear-gradient(90deg, #211914 0%, #594432 7%, #92745a 19%, #c7aa8d 35%, #efdcc3 46%, #d4b99c 52%, #a58568 63%, #70543e 77%, #493526 87%, #a48466 94%, #3a2b20 100%);
       box-shadow:
-        inset 0 calc(1.5 * var(--s) * 1px) 0 rgba(255, 255, 255, 0.55),
-        inset calc(1.2 * var(--s) * 1px) 0 0 rgba(255, 255, 255, 0.22),
-        inset calc(-1.2 * var(--s) * 1px) 0 0 rgba(255, 255, 255, 0.10),
-        calc(-10 * var(--s) * 1px) 0 calc(22 * var(--s) * 1px) rgba(0, 0, 0, 0.55),
-        calc(8 * var(--s) * 1px) 0 calc(18 * var(--s) * 1px) rgba(0, 0, 0, 0.42),
-        0 calc(6 * var(--s) * 1px) calc(10 * var(--s) * 1px) rgba(0, 0, 0, 0.5);
+        inset 0 1px 0 rgba(255,244,226,.75),
+        inset 0 -1px 0 rgba(20,13,8,.65),
+        -5px 3px 10px rgba(0,0,0,.38),
+        4px 5px 14px rgba(0,0,0,.38);
     }
 
     .ns-ba .rail::before {
@@ -606,28 +590,13 @@
     }
 
     .ns-ba .rail-line {
-      position: absolute;
-      left: 50%;
-      top: calc(22 * var(--s) * 1px);
-      bottom: calc(22 * var(--s) * 1px);
-      width: calc(9 * var(--s) * 1px);
-      transform: translateX(-50%);
-      border-radius: 999px;
-      background: linear-gradient(90deg, #C9340C 0%, #FF5A24 35%, #FF8A5C 50%, #FF5A24 66%, #C9340C 100%);
-      box-shadow:
-        0 0 calc(10 * var(--s) * 1px) calc(2 * var(--s) * 1px) rgba(255, 77, 26, 0.55),
-        0 0 calc(26 * var(--s) * 1px) calc(6 * var(--s) * 1px) rgba(255, 77, 26, 0.22),
-        inset 0 0 0 calc(1 * var(--s) * 1px) rgba(90, 16, 0, 0.55);
-      transition: filter 0.25s ease, box-shadow 0.25s ease;
+      position: absolute; left: 72%; top: 3%; bottom: 3%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(255,120,70,.34) 18%, rgba(255,166,120,.48) 50%, rgba(255,120,70,.28) 82%, transparent);
+      transition: opacity .25s ease;
     }
 
-    .ns-ba .divider.is-dragging .rail-line, .ns-ba .divider.is-nudging .rail-line {
-      filter: brightness(1.35) saturate(1.1);
-      box-shadow:
-        0 0 calc(14 * var(--s) * 1px) calc(3 * var(--s) * 1px) rgba(255, 96, 48, 0.8),
-        0 0 calc(40 * var(--s) * 1px) calc(10 * var(--s) * 1px) rgba(255, 77, 26, 0.36),
-        inset 0 0 0 calc(1 * var(--s) * 1px) rgba(90, 16, 0, 0.4);
-    }
+    .ns-ba .divider.is-dragging .rail-line, .ns-ba .divider.is-nudging .rail-line { opacity: .85; }
 
 
     .ns-ba .grip {
@@ -659,14 +628,14 @@
           rgba(0, 0, 0, 0.05) 60%,
           rgba(0, 0, 0, 0.35) 82%,
           rgba(0, 0, 0, 0.8) 100%),
-        #3a3b3e;
+        #6b503a;
     }
 
     .ns-ba .grip-knurl {
       position: absolute;
       inset: 0;
       background-image:
-        repeating-linear-gradient(62deg, rgba(255, 255, 255, 0.0) 0 calc(3.2 * var(--s) * 1px), rgba(230, 232, 236, 0.55) calc(3.2 * var(--s) * 1px) calc(4.6 * var(--s) * 1px), rgba(255, 255, 255, 0.0) calc(4.6 * var(--s) * 1px) calc(9 * var(--s) * 1px)),
+        repeating-linear-gradient(62deg, rgba(255, 255, 255, 0.0) 0 calc(3.2 * var(--s) * 1px), rgba(238, 216, 190, 0.55) calc(3.2 * var(--s) * 1px) calc(4.6 * var(--s) * 1px), rgba(255, 255, 255, 0.0) calc(4.6 * var(--s) * 1px) calc(9 * var(--s) * 1px)),
         repeating-linear-gradient(-62deg, rgba(0, 0, 0, 0.0) 0 calc(3.2 * var(--s) * 1px), rgba(0, 0, 0, 0.62) calc(3.2 * var(--s) * 1px) calc(5 * var(--s) * 1px), rgba(0, 0, 0, 0.0) calc(5 * var(--s) * 1px) calc(9 * var(--s) * 1px));
       mix-blend-mode: normal;
       opacity: 0.9;
@@ -691,7 +660,7 @@
       left: -4%;
       width: 108%;
       height: calc(26 * var(--s) * 1px);
-      background: linear-gradient(90deg, #151516 0%, #5d5f63 10%, #b9bcc0 26%, #e8eaec 40%, #8b8e92 58%, #3a3b3e 80%, #6d7074 94%, #1a1a1b 100%);
+      background: linear-gradient(90deg, #211812 0%, #6d513a 10%, #cbb091 26%, #f0dfc8 42%, #b39476 58%, #654a35 80%, #a48668 94%, #291d15 100%);
     }
 
     .ns-ba .grip-cap--top {
@@ -746,7 +715,7 @@
 
     @media (min-width: 768px) {
 
-      .ns-ba .ba.is-fitted .card { width: 78%; }
+      .ns-ba .ba.is-fitted .card { width: 68%; }
 
     }
 
@@ -889,14 +858,110 @@
 
   
 .ns-ba { background: #090807; }
-.ns-ba .ns-ba-kicker { font-family: "Geist Mono"; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vermilion); margin: 0 0 0.5rem; text-align: center; }
-.ns-ba .ns-ba-sales-links { position: relative; z-index: 6; max-width: 680px; margin: 1.25rem auto 0; padding: 0 1.25rem 2.75rem; text-align: center; }
-.ns-ba .ns-ba-note { font-family: "Satoshi"; font-size: 0.94rem; line-height: 1.55; color: var(--ink-2); margin: 0 0 0.95rem; }
-.ns-ba .ns-ba-cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; align-items: center; }
-.ns-ba .ns-ba-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.55rem 1.15rem; border-radius: 999px; font-family: "Satoshi"; font-size: 0.9rem; font-weight: 500; color: var(--ink-1); text-decoration: none; border: 1px solid rgba(247,243,235,0.22); background: rgba(247,243,235,0.03); transition: border-color 180ms ease, background 180ms ease; }
-.ns-ba .ns-ba-link:hover { border-color: var(--vermilion); background: rgba(255,77,26,0.12); }
-.ns-ba .ns-ba-link--primary { border-color: rgba(255,77,26,0.58); background: rgba(255,77,26,0.14); }
+ .ns-ba .ns-ba-intro {
+      position: absolute;
+      z-index: 12;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: calc(var(--nav-clearance, 88px) + 12px) max(40px, 6.5vw + 28px) 0;
+    }
+    .ns-ba .ns-ba-kicker {
+      font-family: "Geist Mono";
+      font-size: .72rem;
+      line-height: 1.4;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #FF8A62;
+      margin: 0 0 8px;
+      text-align: left;
+    }
+    .ns-ba .ns-ba-intro .section-heading {
+      position: static;
+      width: 100%;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+    .ns-ba .ns-ba-sales-links {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 16px;
+      text-align: left;
+    }
+    .ns-ba .ns-ba-note {
+      flex: 1 1 300px;
+      font-family: "Satoshi";
+      font-size: .94rem;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    .ns-ba .ns-ba-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .ns-ba .ns-ba-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: .6rem 1.25rem;
+      border-radius: 4px;
+      font-family: "Satoshi";
+      font-size: .94rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      color: #F7F3EB;
+      text-decoration: none;
+      border: 1px solid rgba(200,165,134,.55);
+      background: #211A14;
+      box-shadow: inset 0 1px 0 rgba(255,240,220,.10), 0 5px 14px rgba(0,0,0,.3);
+      transition: background-color 180ms ease, border-color 180ms ease, transform 150ms ease;
+    }
+    .ns-ba .ns-ba-link:hover { border-color: #C8A586; background: #35291F; color: #F7F3EB; }
+    .ns-ba .ns-ba-link--primary {
+      border-color: #FF4D1A;
+      background: #FF4D1A;
+      color: #090807;
+    }
+    .ns-ba .ns-ba-link--primary:hover { border-color: #FF6A3D; background: #FF6A3D; color: #090807; }
+    .ns-ba .ns-ba-link--primary:active { background: #F04414; color: #090807; transform: translateY(1px); }
+    .ns-ba .ns-ba-link:focus-visible { outline: 2px solid #F7F3EB; outline-offset: 4px; }
 
+    @media (min-width: 768px) and (max-height: 760px) {
+      .ns-ba .ns-ba-sales-links { margin-top: 10px; }
+      .ns-ba .ns-ba-kicker { margin-bottom: 4px; }
+    }
+    @media (max-width: 767px) {
+      .ns-ba .ns-ba-intro { padding: calc(var(--nav-clearance, 70px) + 8px) 22px 0; }
+      .ns-ba #ns-ba-baHeading { padding: 0; font-size: clamp(28px, 7.6vw, 36px); line-height: 1.08; }
+      .ns-ba .ns-ba-sales-links { display: block; margin-top: 12px; }
+      .ns-ba .ns-ba-note { margin-bottom: 14px; }
+      .ns-ba .ns-ba-cta-row { display: grid; grid-template-columns: 1fr auto; justify-content: stretch; }
+      .ns-ba .ns-ba-link { padding: .6rem .75rem; font-size: .88rem; }
+      .ns-ba .grip {
+        width: max(30px, calc(92 * var(--s) * 1px));
+        height: max(82px, calc(236 * var(--s) * 1px));
+        border-radius: 6px;
+      }
+      .ns-ba .grip-body { border-radius: 6px; }
+      .ns-ba .grip-cap { height: 9px; }
+      .ns-ba .grip-cap--top { border-radius: 4px 4px 1px 1px; }
+      .ns-ba .grip-cap--bottom { border-radius: 1px 1px 4px 4px; }
+    }
+    @media (max-width: 350px) {
+      .ns-ba .ns-ba-cta-row { grid-template-columns: 1fr; }
+    }
 </style>
 <script is:inline>
 
@@ -910,7 +975,8 @@
     var labelBefore = document.getElementById("ns-ba-labelBefore");
     var labelAfter = document.getElementById("ns-ba-labelAfter");
     var live = document.getElementById("ns-ba-dividerLive");
-    var root = document.documentElement;
+    var root = section.closest(".ns-ba");
+  var intro = document.getElementById("ns-ba-intro");
     var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     // Plate geometry, measured on plate.jpg (2688 x 1512)
@@ -964,15 +1030,10 @@
       ctx.fillRect(0, fadeStart, w, Math.max(0, h - fadeStart));
     }
 
-    function needsFit() {
-      if (window.innerWidth < 768) return false;
-      var tw = section.clientWidth, th = section.clientHeight;
-      var cover = Math.max(tw / NAT_W, th / NAT_H);
-      var left = (tw - NAT_W * cover) / 2 + 408 * cover;
-      return left < Math.max(32, tw * 0.04);
-    }
+    // Render the display below the introductory content at every desktop size.
+  function needsFit() { return window.innerWidth >= 768; }
 
-    function drawTabletScene(w, h, scale, innerTop, innerH) {
+  function drawTabletScene(w, h, scale, innerTop, innerH) {
       var canvas = document.getElementById('ns-ba-mobileScene');
       var img = document.getElementById('ns-ba-plateDesktop');
       if (!img.complete || !img.naturalWidth) return;
@@ -1026,97 +1087,86 @@
       ctx.fillRect(0, fadeStart, w, Math.max(0, h - fadeStart));
     }
 
+    // The plate images are sources for the canvas and may be hidden on screen.
+    // Load only the source needed for this viewport when the section approaches.
+    var sceneNear = !("IntersectionObserver" in window);
+    function requestSceneImage() {
+      if (!sceneNear) return;
+      var img = document.getElementById(window.innerWidth < 768 ? 'ns-ba-plateMobile' : 'ns-ba-plateDesktop');
+      if (img && img.loading === 'lazy') img.loading = 'eager';
+    }
+    if ("IntersectionObserver" in window) {
+      var sceneLoader = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) {
+          sceneNear = true;
+          requestSceneImage();
+          sceneLoader.disconnect();
+        }
+      }, { rootMargin: '1000px 0px' });
+      sceneLoader.observe(section);
+    }
+
     function layout() {
-      var sr = section.getBoundingClientRect();
-      var gx, gy, gw, gh, s, glassTopSection, baseBottomSection;
-      section.classList.toggle('is-fitted', needsFit());
-      if (window.innerWidth < 768) {
-        var mvw = section.clientWidth;
-        var mvh = section.clientHeight;
-        s = mvw / MOB.w;
-        var hh = heading.offsetHeight || 37;
-        var ch = caption.offsetHeight || 36;
-        gw = (GLASS.x1 - GLASS.x0) * s;
-        gx = (GLASS.x0 - MOB.x) * s;
+      requestSceneImage();
+        var gx, gy, gw, gh, s;
+        section.classList.toggle('is-fitted', needsFit());
+        var mobile = window.innerWidth < 768;
+        var w = section.clientWidth;
+        var headerBottom = intro.offsetTop + intro.offsetHeight;
+        var captionH = caption.offsetHeight || 36;
+        var gap = mobile ? 22 : 28;
+        var capGap = mobile ? 16 : 20;
+        var floorGap = mobile ? 24 : 28;
 
-        // Extend only the straight middle of the glass. Top bevel, base and floor keep their proportions.
-        var topBevel = (GLASS.y0 - GLASS_OUTER_TOP) * s;
-        var bottomBevel = (BASE_BOTTOM - GLASS.y1) * s;
-        var short = mvh < 650;
-        var headTop = short ? 18 : 36;
-        var headGap = short ? 18 : 26;
-        var capGap = short ? 14 : 22;
-        var floorGap = short ? 24 : 56;
-        var fixed = headTop + hh + headGap + topBevel + bottomBevel + capGap + ch + floorGap;
-        gh = Math.max(140, mvh - fixed);
-        // Avoid an excessively tall panel on very tall screens.
-        gh = Math.min(gh, gw * 1.50);
-        var cardW = gw * 0.90;
-        var cardPad = short ? 64 : 110;
-        var cardH = Math.min(gh - cardPad, cardW * 1.06);
-        cardH = Math.max(cardH, Math.min(cardW / 1.5, Math.max(80, gh - 64)));
-        if (cardH < cardW / 1.5) cardW = cardH * 1.5;
-        glass.style.setProperty('--mobile-card', (cardW / gw * 100).toFixed(3) + '%');
-        glass.style.setProperty('--mobile-card-height', cardH.toFixed(2) + 'px');
+        if (mobile) {
+          // Small or landscape phones get a taller section instead of overlapping content.
+          var previewScale = w / MOB.w;
+          var previewWidth = (GLASS.x1 - GLASS.x0) * previewScale;
+          var minimum = Math.ceil(headerBottom + gap + previewWidth / 1.5 * .9 + 90 + captionH + capGap + floorGap);
+          section.style.minHeight = minimum + 'px';
+        } else {
+          var desired = Math.min(360, w * .29);
+          section.style.minHeight = Math.max(600, Math.ceil(headerBottom + gap + desired + captionH + capGap + floorGap)) + 'px';
+        }
+        var h = section.clientHeight;
+        var available = h - headerBottom - gap - captionH - capGap - floorGap;
 
-        // Size the glass to the tighter card instead of leaving large empty areas inside it.
-        gh = Math.min(gh, cardH + (short ? 64 : 150));
-        var blockH = fixed + gh;
-        if (blockH < mvh) headTop += (mvh - blockH) * 0.45;
-        gy = headTop + hh + headGap + topBevel;
-        heading.style.left = '0px';
-        heading.style.top = headTop + 'px';
-        var baseBottom = gy + gh + bottomBevel;
-        caption.style.left = '50%';
-        caption.style.top = (baseBottom + capGap) + 'px';
-
-        drawMobileScene(mvw, mvh, s, gy, gh);
-      } else if (needsFit()) {
-        var tw = section.clientWidth;
-        var th = section.clientHeight;
-        var margin = Math.max(40, tw * 0.065);
-        s = Math.min((tw - 2 * margin) / (2280 - 408), (th - 180) / (1512 * 0.78));
-        gw = (GLASS.x1 - GLASS.x0) * s;
-        gh = (GLASS.y1 - GLASS.y0) * s;
-        // On tall tablets, extend the straight middle of the glass moderately.
-        if (th > tw) gh = Math.min(gw * 0.72, Math.max(gh, th * 0.42));
-        gx = (tw - gw) / 2;
-        var thh = heading.offsetHeight || 42;
-        var tch = caption.offsetHeight || 38;
-        var tTop = (GLASS.y0 - GLASS_OUTER_TOP) * s;
-        var tBase = (BASE_BOTTOM - GLASS.y1) * s;
-        var tHeadGap = 40, tCapGap = 30;
-        var tBlock = thh + tHeadGap + tTop + gh + tBase + tCapGap + tch;
-        var tStart = Math.max(24, (th - tBlock) * 0.46);
-        gy = tStart + thh + tHeadGap + tTop;
-        heading.style.left = (gx - (GLASS.x0 - 465) * s) + "px";
-        heading.style.top = tStart + "px";
-        caption.style.left = (tw / 2) + "px";
-        caption.style.top = (gy + gh + tBase + tCapGap) + "px";
-        drawTabletScene(tw, th, s, gy, gh);
-      } else {
-        var vw = section.clientWidth;
-        var vh = section.clientHeight;
-        s = Math.max(vw / NAT_W, vh / NAT_H);
-        var dispW = NAT_W * s;
-        var dispH = NAT_H * s;
-        var offX = (vw - dispW) / 2;
-        var offY = vh - dispH;
-        gx = offX + GLASS.x0 * s;
-        gy = offY + GLASS.y0 * s;
-        gw = (GLASS.x1 - GLASS.x0) * s;
-        gh = (GLASS.y1 - GLASS.y0) * s;
-        glassTopSection = offY + GLASS_OUTER_TOP * s;
-        baseBottomSection = offY + BASE_BOTTOM * s;
-
-        var headingH = heading.offsetHeight || 50;
-        heading.style.left = Math.max(24, offX + 0.088 * dispW) + "px";
-        heading.style.top = Math.max(20, Math.min(glassTopSection - 64 - headingH, glassTopSection - headingH - 28)) + "px";
-        if (glassTopSection - headingH - 28 < 20) heading.style.top = "20px";
-
-        caption.style.left = (offX + 0.5 * dispW) + "px";
-        caption.style.top = Math.min(vh - 52, baseBottomSection + 26 * s + 14) + "px";
-      }
+        if (mobile) {
+          s = w / MOB.w;
+          gw = (GLASS.x1 - GLASS.x0) * s;
+          gx = (GLASS.x0 - MOB.x) * s;
+          var topBevel = (GLASS.y0 - GLASS_OUTER_TOP) * s;
+          var bottomBevel = (BASE_BOTTOM - GLASS.y1) * s;
+          var short = available < 420;
+          gh = Math.max(140, available - topBevel - bottomBevel);
+          gh = Math.min(gh, gw * 1.50);
+          var cardW = gw * .90;
+          var cardPad = short ? 64 : 110;
+          var cardH = Math.min(gh - cardPad, cardW * 1.06);
+          cardH = Math.max(cardH, Math.min(cardW / 1.5, Math.max(80, gh - 64)));
+          if (cardH < cardW / 1.5) cardW = cardH * 1.5;
+          glass.style.setProperty('--mobile-card', (cardW / gw * 100).toFixed(3) + '%');
+          glass.style.setProperty('--mobile-card-height', cardH.toFixed(2) + 'px');
+          gh = Math.min(gh, cardH + (short ? 64 : 150));
+          var used = topBevel + gh + bottomBevel;
+          gy = headerBottom + gap + topBevel + Math.max(0, available - used) * .35;
+          caption.style.left = '50%';
+          caption.style.top = (gy + gh + bottomBevel + capGap) + 'px';
+          drawMobileScene(w, h, s, gy, gh);
+        } else {
+          var margin = Math.max(40, w * .065);
+          s = Math.min((w - 2 * margin) / (2280 - 408), available / (BASE_BOTTOM - GLASS_OUTER_TOP));
+          gw = (GLASS.x1 - GLASS.x0) * s;
+          gh = (GLASS.y1 - GLASS.y0) * s;
+          if (h > w) gh = Math.min(gw * .72, Math.max(gh, h * .42), Math.max(gh, available - (BASE_BOTTOM - GLASS_OUTER_TOP - (GLASS.y1 - GLASS.y0)) * s));
+          gx = (w - gw) / 2;
+          var tTop = (GLASS.y0 - GLASS_OUTER_TOP) * s;
+          var tBase = (BASE_BOTTOM - GLASS.y1) * s;
+          gy = headerBottom + gap + tTop + Math.max(0, available - tTop - gh - tBase) * .35;
+          caption.style.left = (w / 2) + 'px';
+          caption.style.top = (gy + gh + tBase + capGap) + 'px';
+          drawTabletScene(w, h, s, gy, gh);
+        }
       glass.style.left = gx + "px";
       glass.style.top = gy + "px";
       glass.style.width = gw + "px";
@@ -1230,8 +1280,12 @@
       nudgeRaf = 0;
     }
 
+    var activePointer = null;
     divider.addEventListener("pointerdown", function (e) {
       if (e.button !== undefined && e.button !== 0) return;
+      if (e.isPrimary === false || isDragging) return;
+      activePointer = e.pointerId;
+      divider.setAttribute("data-pointer-focus", "");
       stopNudge();
       isDragging = true;
       divider.classList.add("is-dragging");
@@ -1249,7 +1303,7 @@
     });
 
     divider.addEventListener("pointermove", function (e) {
-      if (!isDragging) return;
+      if (!isDragging || e.pointerId !== activePointer) return;
       var now = performance.now();
       var dt = Math.max(8, now - lastT);
       var dx = ((e.clientX - lastX) / glass.getBoundingClientRect().width) * 100;
@@ -1260,19 +1314,18 @@
     });
 
     function endDrag(e) {
-      if (!isDragging) return;
+      if (!isDragging || (e && e.pointerId !== undefined && e.pointerId !== activePointer)) return;
       isDragging = false;
+      activePointer = null;
       divider.classList.remove("is-dragging");
-      if (!reduceMQ.matches && performance.now() - lastT < 80) {
-        // Slight carry from the throw, capped so the heavy bar never flies
-        targetPos = clamp(targetPos + clamp(flick * 1.6, -6, 6), 0, 100);
-        ensureLoop();
-      }
       announce();
       try { if (e && e.pointerId !== undefined) divider.releasePointerCapture(e.pointerId); } catch (_) {}
     }
     divider.addEventListener("pointerup", endDrag);
     divider.addEventListener("pointercancel", endDrag);
+    divider.addEventListener("lostpointercapture", endDrag);
+    divider.addEventListener("keydown", function () { divider.removeAttribute("data-pointer-focus"); });
+    divider.addEventListener("blur", function () { divider.removeAttribute("data-pointer-focus"); });
 
     divider.addEventListener("keydown", function (e) {
       stopNudge();
@@ -1360,7 +1413,11 @@
     window.addEventListener("load", layout);
     document.getElementById('ns-ba-plateMobile').addEventListener('load', layout);
     document.getElementById('ns-ba-plateDesktop').addEventListener('load', layout);
-    if (window.ResizeObserver) new ResizeObserver(layout).observe(section);
+    if (window.ResizeObserver) {
+      var resizeObserver = new ResizeObserver(layout);
+      resizeObserver.observe(section);
+      resizeObserver.observe(intro);
+    }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   })();
   

@@ -32,8 +32,24 @@ code, kbd, samp, pre { font-family: "Geist Mono"; }
   text-wrap: balance;
 }
 
-.ns-sec > section, .ns-sec > footer { scroll-margin-top: 88px; }
-#hero, #before-after, #work, #services, #estimator, #packages, #brand-systems, #interface-studies, #about, #faq, #contact { scroll-margin-top: 88px; }
+:root {
+  --nav-clearance: 82px;
+  --anchor-offset: 94px;
+}
+@media (max-width: 820px) {
+  :root {
+    --nav-clearance: 64px;
+    --anchor-offset: 76px;
+  }
+}
+html { scroll-padding-top: 0; }
+main [id], .ns-sec, .ns-sec > section, .ns-sec > footer {
+  scroll-margin-top: var(--anchor-offset);
+}
+main#main-content, #hero, #ns-hero-root { scroll-margin-top: 0; }
+main :is(a, button, input, select, textarea, [tabindex]):focus {
+  scroll-margin-top: calc(var(--nav-clearance) + 12px);
+}
 
 /* Consistent transitions between adjacent full-width scenes. */
 main > .ns-sec { margin: 0; background-color: #090807; }
