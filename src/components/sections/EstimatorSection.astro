@@ -591,8 +591,11 @@ const sitePricesJson = JSON.stringify({
     .ns-est .price.is-empty { font-size: max(20px, calc(64 * var(--gs) * 1px)); color: var(--ink-3); }
 
     .ns-est .timeline {
+      color: var(--ink-2);
       margin-top: calc(10 * var(--gs) * 1px);
-      font-family: "Geist Mono";
+      font-family: "Satoshi";
+      font-weight: 500;
+      letter-spacing: -0.003em;
       font-size: max(12px, calc(30 * var(--gs) * 1px));
       line-height: 1.3;
     }
@@ -611,8 +614,8 @@ const sitePricesJson = JSON.stringify({
       flex-wrap: wrap;
       gap: calc(4 * var(--gs) * 1px) calc(26 * var(--gs) * 1px);
       list-style: none;
-      font-family: "Geist Mono";
-      font-size: max(10px, calc(21 * var(--gs) * 1px));
+      font-family: "Satoshi";
+      font-size: max(11px, calc(21 * var(--gs) * 1px));
       letter-spacing: 0.04em;
     }
 
@@ -701,10 +704,10 @@ const sitePricesJson = JSON.stringify({
     .ns-est .pkg:first-child { border-left: 0; padding-left: 0; }
 
     .ns-est .pkg-dur {
-      font-family: "Geist Mono";
-      font-size: max(9px, calc(17 * var(--gs) * 1px));
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-family: "Satoshi";
+      font-size: max(11px, calc(18 * var(--gs) * 1px));
+      letter-spacing: 0;
+      text-transform: none;
     }
 
     .ns-est .pkg-name {
@@ -718,7 +721,9 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .pkg-price {
       margin-top: calc(3 * var(--gs) * 1px);
-      font-family: "Geist Mono";
+      font-family: "Satoshi";
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
       font-size: max(12px, calc(26 * var(--gs) * 1px));
       color: #FF4D1A;
       text-shadow: 0 0 calc(16 * var(--gs) * 1px) rgba(255, 77, 26, 0.35);
@@ -1336,17 +1341,24 @@ const sitePricesJson = JSON.stringify({
 
         head.style.width = Math.min(vw - 48, Math.max(520, 1700 * s)) + "px";
         head.style.left = Math.max(24, Math.min(map.x(330), vw * 0.08)) + "px";
-        head.style.top = "14px";
+        var navEl = document.querySelector("header");
+        var navB = navEl ? navEl.getBoundingClientRect().bottom : 82;
+        if (!(navB > 0)) navB = 82;
+        // Use the section's anchored position so the layout does not depend on
+        // the scroll position at which layout runs.
+        var anchored = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+        head.style.top = Math.max(14, Math.round(navB + Math.max(16, Math.min(30, vh * 0.026)) - anchored)) + "px";
         section.classList.remove("package-heading");
         var hh = head.offsetHeight;
         if (view === "packages") {
           section.classList.add("package-heading");
           head.style.width = (vw - 2 * Math.max(24, Math.min(map.x(330), vw * 0.08))) + "px";
         }
-        var need = 14 + hh + Math.max(14, 36 * s);
+        var headTopPx = parseFloat(head.style.top) || 14;
+        var need = headTopPx + hh + Math.max(14, 36 * s);
         // shrink and bottom-align the plate if the heading would run into the sheet
-        if (map.y(336) < need) {
-          var s2 = (vh - need) / (NAT_H - 336);
+        if (map.y(SHEET.y) < need) {
+          var s2 = (vh - need) / (NAT_H - SHEET.y);
           s = Math.min(s, s2);
           dw = NAT_W * s; dh = NAT_H * s;
           ox = (vw - dw) / 2;
@@ -1941,3 +1953,9 @@ const sitePricesJson = JSON.stringify({
   })();
   
 </script>
+
+<style is:global>
+@media (min-width: 1101px) {
+  .ns-est .est:not(.is-mobile) #ns-est-bgDesk { mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%), linear-gradient(180deg, transparent 0, #000 18%, #000 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+}
+</style>
