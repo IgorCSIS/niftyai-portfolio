@@ -3,8 +3,8 @@
 ## Stack
 
 Astro 4 (static) + Tailwind 3 + TypeScript 5, deployed to Cloudflare Pages. No UI framework
-and no client framework. Client JavaScript lives in `src/scripts/`. Motion uses GSAP
-and Lenis; everything else is hand-written.
+and no client framework. Client JavaScript lives inline in each section component and is
+hand-written. There are no runtime dependencies.
 
 ## Editing the site
 
@@ -15,6 +15,19 @@ over that file; change copy there, not in markup. Design tokens are in
 
 Prices appear in exactly one place (`src/data/site.ts`) and are read by both the visible
 copy and the JSON-LD in `src/layouts/Layout.astro`, so the two cannot drift apart.
+
+## Shared system
+
+Every page uses the same tokens. Do not redefine them inside a section.
+
+- **Left edge:** `--page-gutter` in `src/styles/consistency.css`. Scripts read the computed
+  value from the root element.
+- **Type:** `--hero-title`, `--display-title`, `--section-title` and `--section-subtitle` in
+  the same file. Keep new text at 12px or larger. Labels
+  inside the glass panels still scale with the artwork and can go smaller.
+- **Color:** the palette in `src/styles/fonts.css`. Hex values inside a section are for
+  rendered artwork only.
+- **Motion:** `--ease-out`, `--ease-soft` and `--ease-spring` in `src/styles/global.css`.
 
 ## Copy rules
 

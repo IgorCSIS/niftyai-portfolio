@@ -108,7 +108,6 @@ niftyai-portfolio/
 │   │   ├── index.astro      # Main landing page
 │   │   ├── branding.astro   # Branding detail page
 │   │   └── websites.astro   # Websites detail page
-│   ├── scripts/             # Typed client helpers
 │   └── styles/
 │       ├── fonts.css        # Site-wide @font-face declarations
 │       └── global.css       # Shared tokens and subpage styles

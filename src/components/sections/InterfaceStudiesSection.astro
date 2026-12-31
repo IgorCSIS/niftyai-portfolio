@@ -145,20 +145,10 @@
 <style is:global>
 
     .ns-gal {
-      --stage-deep: #090807;
-      --stage-base: #0F0E0C;
-      --chassis-1: #171512;
-      --chassis-2: #24211C;
-      --chassis-3: #35312A;
-      --vermilion: #FF4D1A;
-      --vermilion-mid: #FF6A3D;
-      --vermilion-hot: #FFB199;
-      --bone: #F7F3EB;
       --bone-muted: var(--ink-2);
       --caption-title: var(--ink-1);
       --caption-detail: var(--ink-3);
       --font-sans: "Satoshi";
-      --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
 
       
       --plum-hi: rgba(94, 40, 60, 0.86);
@@ -524,7 +514,7 @@
         letter-spacing: -0.022em;
         line-height: 1.08;
         color: var(--caption-title);
-        padding: 0 22px;
+        padding: 0 var(--page-gutter);
       }
 
 
@@ -639,26 +629,35 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
+        gap: 4px;
         padding-top: 2px;
       }
 
-
+      /* The button is a 28px touch target. The visible dot is drawn inside it. */
       .ns-gal .carousel-dot {
         appearance: none;
         -webkit-appearance: none;
-        width: 8px;
-        height: 8px;
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
         padding: 0;
+        border: 0;
         border-radius: 999px;
-        border: 1px solid rgba(242, 238, 233, 0.36);
         background: transparent;
         cursor: pointer;
-        transition: width 0.28s var(--ease-signal), background-color 0.28s ease, border-color 0.28s ease;
       }
 
+      .ns-gal .carousel-dot::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(242, 238, 233, 0.36);
+        transition: width 0.28s var(--ease-out), background-color 0.28s ease, border-color 0.28s ease;
+      }
 
-      .ns-gal .carousel-dot[aria-current="true"] {
+      .ns-gal .carousel-dot[aria-current="true"]::before {
         width: 24px;
         background: var(--vermilion);
         border-color: var(--vermilion);
@@ -760,7 +759,7 @@
 
     .ns-gal .selected-work.tablet-portrait .mobile-heading {
       position: absolute;
-      left: clamp(24px, 5vw, 52px);
+      left: var(--page-gutter);
       top: 0;
       font-family: "Satoshi";
       font-size: clamp(32px, 4.8vw, 46px);
@@ -890,7 +889,7 @@
     }
 
   
-.ns-gal { background: #090807; }
+.ns-gal { background: var(--stage); }
 
 .ns-gal .ns-gal-cta { position: relative; z-index: 6; text-align: center; padding: 0.75rem 1rem 2.5rem; }
 .ns-gal .ns-gal-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.15rem; border-radius: 999px; font-family: "Satoshi"; font-size: 0.9rem; font-weight: 500; color: var(--ink-1); text-decoration: none; border: 1px solid rgba(247,243,235,0.22); transition: border-color 180ms ease; }
@@ -1230,7 +1229,7 @@ function createGalleryWidget(root, VW, VH, crop) {
 
         // Place Interface Studies heading exactly 64px above the highest control's top line
         const headingH = heading.offsetHeight || 50;
-        const headingLeft = Math.max(24, mapX(0.088));
+        const headingLeft = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--page-gutter")) || 24;
         const headingTop = Math.max(24, highestControlTop - headingGap - headingH);
         heading.style.left = headingLeft + "px";
         heading.style.top = headingTop + "px";

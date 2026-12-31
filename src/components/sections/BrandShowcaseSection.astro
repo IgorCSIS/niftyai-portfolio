@@ -451,16 +451,9 @@
     
 
     .ns-bs {
-      --stage-deep: #090807;
-      --vermilion: #FF4D1A;
-      --vermilion-mid: #FF6A3D;
-      --vermilion-hot: #FFB199;
-      --bone: #F7F3EB;
       --caption-title: var(--ink-1);
       --caption-detail: var(--ink-3);
       --font-sans: "Satoshi";
-      --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-sink: cubic-bezier(0.55, 0, 0.8, 0.4);
 
       
       --s: 0.5;
@@ -612,7 +605,7 @@
       position: relative;
       width: 64.6%;
       transform: translate(var(--px, 0px), var(--py, 0px));
-      transition: transform 420ms var(--ease-signal);
+      transition: transform 420ms var(--ease-out);
     }
 
     .ns-bs .mark-stack svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -628,7 +621,7 @@
       transform: translate(calc(-50% + var(--gx, 0px)), calc(-50% + var(--gy, 0px)));
       background: radial-gradient(ellipse at center, rgba(var(--brand-rgb), 0.20) 0%, rgba(var(--brand-rgb), 0.08) 32%, rgba(var(--brand-rgb), 0) 66%);
       mix-blend-mode: screen;
-      transition: transform 420ms var(--ease-signal);
+      transition: transform 420ms var(--ease-out);
     }
 
     
@@ -639,7 +632,7 @@
       opacity: 0.75;
       mix-blend-mode: screen;
       transform: translate(calc(var(--gx, 0px) * 0.6), calc(var(--gy, 0px) * 0.6));
-      transition: transform 420ms var(--ease-signal);
+      transition: transform 420ms var(--ease-out);
     }
 
     
@@ -894,7 +887,7 @@
     }
 
     .ns-bs .rail-sweep.is-sweeping::before {
-      animation: railSweep 700ms cubic-bezier(0.45, 0.05, 0.35, 1) both;
+      animation: railSweep 700ms var(--ease-soft) both;
     }
 
     @keyframes railSweep {
@@ -1170,11 +1163,11 @@
 
     
     .ns-bs .brand.is-leaving {
-      animation: sinkOut 260ms var(--ease-sink) both;
+      animation: sinkOut 260ms var(--ease-soft) both;
     }
 
     .ns-bs .brand.is-entering {
-      animation: riseIn 420ms var(--ease-signal) both;
+      animation: riseIn 420ms var(--ease-out) both;
       animation-delay: var(--delay, 0ms);
     }
 
@@ -1252,7 +1245,7 @@
         order: 1;
         font-size: 34px;
         line-height: 1.08;
-        padding: 0 22px;
+        padding: 0 var(--page-gutter);
         margin-bottom: 0;
       }
 
@@ -1528,7 +1521,7 @@
         desk.style.height = (4111.800000 * s2) + "px";
         desk.style.objectFit = "fill";
 
-        heading.style.left = (compactSide ? 24 : Math.max(24, map.x(0.088 * NAT_W))) + "px";
+        heading.style.left = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--page-gutter")) || 24) + "px";
         heading.style.top = Math.max(topMin, slabTop - headGap - headingH) + "px";
 
         var extra = Math.max(0, room - required);
@@ -1542,7 +1535,7 @@
           caption.style.alignItems = "center";
           caption.style.textAlign = "center";
         } else {
-          caption.style.left = compactSide ? "24px" : heading.style.left;
+          caption.style.left = heading.style.left;
           caption.style.top = (selTop + (selH - capH) / 2) + "px";
           caption.style.transform = "none";
           caption.style.alignItems = "flex-start";
