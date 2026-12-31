@@ -7,6 +7,15 @@
   --ink-4: rgba(247, 243, 235, 0.46);
   --stage: #090807;
   --vermilion: #FF4D1A;
+  --vermilion-mid: #FF6A3D;
+  --vermilion-hot: #FFB199;
+  --bone: #F7F3EB;
+  --stage-deep: #090807;
+  --stage-base: #0F0E0C;
+  --stage-void: #050404;
+  --chassis-1: #171512;
+  --chassis-2: #24211C;
+  --chassis-3: #35312A;
   --font-display: "Clash Display";
   --font-body: "Satoshi";
   --font-mono: "Geist Mono";

@@ -157,10 +157,10 @@ const sitePricesJson = JSON.stringify({
         min-height: 100svh;
         overflow: hidden;
       }
-      .est.is-mobile .head { position: relative; padding: 26px 22px 0; }
+      .est.is-mobile .head { position: relative; padding: 26px var(--page-gutter) 0; }
       .est.is-mobile .head h2 { font-size: 30px; }
       .est.is-mobile .head .lead { font-size: 14.5px; margin-top: 10px; }
-      .est.is-mobile .label { font-size: 11px; }
+      .est.is-mobile .label { font-size: 12px; }
       .est.is-mobile .view { padding: 5% 6% 4%; }
       .est.is-mobile .pkgs { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 6px; }
       .est.is-mobile .pkg { border-left: 0; padding-left: 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; padding-top: 5px; padding-bottom: 5px; border-top: 1px solid rgba(255, 240, 228, 0.10); }
@@ -278,17 +278,17 @@ const sitePricesJson = JSON.stringify({
     .m-detail[hidden] { display: none; }
     .m-note { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
     .m-picked { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: "Geist Mono"; font-size: 12px; color: var(--ink-2); }
-    .m-picked li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #FF4D1A; margin-right: 7px; vertical-align: 1px; }
+    .m-picked li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--vermilion); margin-right: 7px; vertical-align: 1px; }
     .m-pkgs { list-style: none; }
     .m-pkgs[hidden] { display: none; }
     .m-pkgs li { padding: 10px 0 12px; border-top: 1px solid rgba(255, 240, 228, 0.10); }
     .m-pkg-h { display: flex; justify-content: space-between; gap: 12px; font-family: "Clash Display"; font-weight: 700; font-size: 17px; }
-    .m-pkg-h b { font-family: "Geist Mono"; font-weight: 400; font-size: 14px; color: #FF4D1A; white-space: nowrap; }
+    .m-pkg-h b { font-family: "Geist Mono"; font-weight: 400; font-size: 14px; color: var(--vermilion); white-space: nowrap; }
     .m-pkg-d { margin-top: 2px; font-family: "Geist Mono"; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
     .m-pkgs ul { list-style: none; margin-top: 6px; }
     .m-pkgs ul li { border: 0; padding: 2px 0 2px 14px; position: relative; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
-    .m-pkgs ul li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: #FF4D1A; }
-    .m-pkgs a { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: #FF4D1A; text-underline-offset: 3px; }
+    .m-pkgs ul li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: var(--vermilion); }
+    .m-pkgs a { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--vermilion); text-underline-offset: 3px; }
     .m-pkgs a:focus-visible { outline: 2px solid #FFD2BE; outline-offset: 3px; }
   </style>
   <style>
@@ -307,7 +307,7 @@ const sitePricesJson = JSON.stringify({
     .est.is-mobile #bgMobSheet {
       -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20%, #000 80%, transparent 100%);
     }
-    .est.is-wide-mobile .head { padding: 36px 36px 0; }
+    .est.is-wide-mobile .head { padding: 36px var(--page-gutter) 0; }
     .est.is-wide-mobile .head h2 { font-size: 48px; }
     .est.is-wide-mobile .head .lead { font-size: 22px; }
     .est.is-wide-mobile .label { font-size: 15px; }
@@ -361,10 +361,6 @@ const sitePricesJson = JSON.stringify({
     
 
     .ns-est {
-      --stage: #090807;
-      --vermilion: #FF4D1A;
-      --vermilion-soft: #FF4D1A;
-      --bone: #F7F3EB;
       --s: 0.5;
       --gs: 0.5;
     }
@@ -465,11 +461,11 @@ const sitePricesJson = JSON.stringify({
       align-items: center;
       gap: 0.65rem;
       font-family: "Geist Mono";
-      font-size: clamp(10px, 0.72vw, 12px);
+      font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--vermilion-soft);
+      color: var(--vermilion);
     }
 
     .ns-est .label::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; opacity: 0.8; }
@@ -507,7 +503,7 @@ const sitePricesJson = JSON.stringify({
     }
 
     .ns-est .key:focus-visible {
-      outline: 2px solid var(--vermilion-soft);
+      outline: 2px solid var(--vermilion);
       outline-offset: calc(4 * var(--s) * 1px);
       box-shadow: 0 0 0 calc(6 * var(--s) * 1px) rgba(255, 77, 26, 0.18);
     }
@@ -528,7 +524,7 @@ const sitePricesJson = JSON.stringify({
     }
 
     .ns-est .keylbl.is-lit {
-      color: #FF4D1A;
+      color: var(--vermilion);
       text-shadow: 0 calc(-1.5 * var(--s) * 1px) 0 rgba(0, 0, 0, 0.85), 0 0 calc(18 * var(--s) * 1px) rgba(255, 77, 26, 0.55);
     }
 
@@ -545,7 +541,7 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .sheet-ui.is-dragging { cursor: grabbing; }
 
-    .ns-est .sheet-ui:focus-visible { outline: 2px solid var(--vermilion-soft); outline-offset: -4px; }
+    .ns-est .sheet-ui:focus-visible { outline: 2px solid var(--vermilion); outline-offset: -4px; }
 
     .ns-est .view {
       position: absolute;
@@ -564,7 +560,7 @@ const sitePricesJson = JSON.stringify({
       font-size: max(10px, calc(20 * var(--gs) * 1px));
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #FF4D1A;
+      color: var(--vermilion);
       text-shadow: 0 calc(1.5 * var(--gs) * 1px) 0 rgba(255, 236, 220, 0.10), 0 calc(-1.5 * var(--gs) * 1px) 0 rgba(0, 0, 0, 0.55);
     }
 
@@ -637,7 +633,7 @@ const sitePricesJson = JSON.stringify({
       font-family: "Satoshi";
       font-weight: 700;
       font-size: max(12px, calc(24 * var(--gs) * 1px));
-      color: #090807;
+      color: var(--stage);
       padding: calc(11 * var(--gs) * 1px) calc(30 * var(--gs) * 1px);
       border-radius: calc(10 * var(--gs) * 1px);
       background: linear-gradient(180deg, #FF7A4D 0%, #FF4D1A 55%, #FF4D1A 100%);
@@ -687,7 +683,7 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .roll .ch { display: inline-block; position: relative; }
 
-    .ns-est .roll .ch.anim { animation: rollin 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 22ms); }
+    .ns-est .roll .ch.anim { animation: rollin 520ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 22ms); }
     /* Once the roll finishes, drop the animation so every character rests fully opaque and sharp. */
     .ns-est .roll .ch.anim.is-settled { animation: none; opacity: 1; filter: none; transform: none; }
 
@@ -745,7 +741,7 @@ const sitePricesJson = JSON.stringify({
       font-weight: 500;
       font-variant-numeric: tabular-nums;
       font-size: max(12px, calc(26 * var(--gs) * 1px));
-      color: #FF4D1A;
+      color: var(--vermilion);
       text-shadow: 0 0 calc(16 * var(--gs) * 1px) rgba(255, 77, 26, 0.35);
     }
 
@@ -756,7 +752,7 @@ const sitePricesJson = JSON.stringify({
       font-size: max(8px, calc(15 * var(--gs) * 1px));
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #FF4D1A;
+      color: var(--vermilion);
     }
 
     .ns-est .pkg ul { list-style: none; margin-top: calc(7 * var(--gs) * 1px); flex: 1; }
@@ -776,7 +772,7 @@ const sitePricesJson = JSON.stringify({
       align-self: flex-start;
       font-size: max(11px, calc(20 * var(--gs) * 1px));
       font-weight: 600;
-      color: #F7F3EB;
+      color: var(--bone);
       text-decoration: underline;
       text-decoration-color: rgba(255, 122, 82, 0.6);
       text-underline-offset: 3px;
@@ -805,7 +801,7 @@ const sitePricesJson = JSON.stringify({
       border-bottom: 1px solid transparent;
     }
 
-    .ns-est .mode-btn[aria-pressed="true"] { color: #FF4D1A; border-bottom-color: rgba(255, 77, 26, 0.7); }
+    .ns-est .mode-btn[aria-pressed="true"] { color: var(--vermilion); border-bottom-color: rgba(255, 77, 26, 0.7); }
 
 
     .ns-est .sweep {
@@ -880,13 +876,13 @@ const sitePricesJson = JSON.stringify({
         overflow: hidden;
       }
 
-      .ns-est .est.is-mobile .head { position: relative; padding: 26px 22px 0; }
+      .ns-est .est.is-mobile .head { position: relative; padding: 26px var(--page-gutter) 0; }
 
       .ns-est .est.is-mobile .head h2 { font-size: 30px; }
 
       .ns-est .est.is-mobile .head .lead { font-size: 14.5px; margin-top: 10px; }
 
-      .ns-est .est.is-mobile .label { font-size: 11px; }
+      .ns-est .est.is-mobile .label { font-size: 12px; }
 
       .ns-est .est.is-mobile .view { padding: 5% 6% 4%; }
 
@@ -1013,7 +1009,7 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .m-picked { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: "Geist Mono"; font-size: 12px; color: var(--ink-2); }
 
-    .ns-est .m-picked li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #FF4D1A; margin-right: 7px; vertical-align: 1px; }
+    .ns-est .m-picked li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--vermilion); margin-right: 7px; vertical-align: 1px; }
 
     .ns-est .m-pkgs { list-style: none; }
 
@@ -1023,7 +1019,7 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .m-pkg-h { display: flex; justify-content: space-between; gap: 12px; font-family: "Clash Display"; font-weight: 700; font-size: 17px; }
 
-    .ns-est .m-pkg-h b { font-family: "Geist Mono"; font-weight: 400; font-size: 14px; color: #FF4D1A; white-space: nowrap; }
+    .ns-est .m-pkg-h b { font-family: "Geist Mono"; font-weight: 400; font-size: 14px; color: var(--vermilion); white-space: nowrap; }
 
     .ns-est .m-pkg-d { margin-top: 2px; font-family: "Geist Mono"; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 
@@ -1031,9 +1027,9 @@ const sitePricesJson = JSON.stringify({
 
     .ns-est .m-pkgs ul li { border: 0; padding: 2px 0 2px 14px; position: relative; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
 
-    .ns-est .m-pkgs ul li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: #FF4D1A; }
+    .ns-est .m-pkgs ul li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: var(--vermilion); }
 
-    .ns-est .m-pkgs a { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: #FF4D1A; text-underline-offset: 3px; }
+    .ns-est .m-pkgs a { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--vermilion); text-underline-offset: 3px; }
 
     .ns-est .m-pkgs a:focus-visible { outline: 2px solid #FFD2BE; outline-offset: 3px; }
 
@@ -1066,7 +1062,7 @@ const sitePricesJson = JSON.stringify({
       -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20%, #000 80%, transparent 100%);
     }
 
-    .ns-est .est.is-wide-mobile .head { padding: 36px 36px 0; }
+    .ns-est .est.is-wide-mobile .head { padding: 36px var(--page-gutter) 0; }
 
     .ns-est .est.is-wide-mobile .head h2 { font-size: 48px; }
 
@@ -1148,7 +1144,7 @@ const sitePricesJson = JSON.stringify({
     }
 
   
-.ns-est { background: #090807; }
+.ns-est { background: var(--stage); }
 
 </style>
 <script is:inline>
@@ -1210,7 +1206,7 @@ const sitePricesJson = JSON.stringify({
 
     function money(n) { return "$" + n.toLocaleString("en-US"); }
 
-    // Port of src/scripts/estimator.ts summarize()
+    // Summarize the selected services
     function summarize(selected) {
       var has = function (id) { return selected.indexOf(id) !== -1; };
       var brandSite = has("brand") && has("site") && !has("seo");
@@ -1357,6 +1353,7 @@ const sitePricesJson = JSON.stringify({
       section.classList.toggle("is-mobile", mobile);
       section.classList.toggle("is-tiny", mobile && vw <= 380);
       section.classList.toggle("is-wide-mobile", mobile && vw >= 600);
+      var pageGutter = function () { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--page-gutter")) || 24; };
       if (!mobile) {
         var vh = window.innerHeight;
         var s = Math.max(vw / NAT_W, vh / NAT_H);
@@ -1374,7 +1371,7 @@ const sitePricesJson = JSON.stringify({
         mDetail.style.position = ""; mDetail.style.top = "";
 
         head.style.width = Math.min(vw - 48, Math.max(520, 1700 * s)) + "px";
-        head.style.left = Math.max(24, Math.min(map.x(330), vw * 0.08)) + "px";
+        head.style.left = pageGutter() + "px";
         var navEl = document.querySelector("header");
         var navB = navEl ? navEl.getBoundingClientRect().bottom : 82;
         if (!(navB > 0)) navB = 82;
@@ -1386,7 +1383,7 @@ const sitePricesJson = JSON.stringify({
         var hh = head.offsetHeight;
         if (view === "packages") {
           section.classList.add("package-heading");
-          head.style.width = (vw - 2 * Math.max(24, Math.min(map.x(330), vw * 0.08))) + "px";
+          head.style.width = (vw - 2 * pageGutter()) + "px";
         }
         var headTopPx = parseFloat(head.style.top) || 14;
         var need = headTopPx + hh + Math.max(14, 36 * s);
@@ -1400,7 +1397,7 @@ const sitePricesJson = JSON.stringify({
           bgDesk.style.width = dw + "px"; bgDesk.style.height = dh + "px";
           bgDesk.style.left = ox + "px"; bgDesk.style.top = oy + "px";
           map = { s: s, x: function (px) { return ox + px * s; }, y: function (py) { return oy + py * s; } };
-          head.style.left = Math.max(24, Math.min(map.x(330), vw * 0.08)) + "px";
+          head.style.left = pageGutter() + "px";
         }
         var consoleLeft = 220, consoleRight = 2500;
         if (map.x(consoleLeft) < 0 || map.x(consoleRight) > vw) {
@@ -1642,7 +1639,7 @@ const sitePricesJson = JSON.stringify({
         { opacity: from, transform: settled, offset: 0.65 },
         { opacity: 0, transform: settled, offset: 1 }
       ];
-      var capAnim = cap.animate(capFrames, { duration: dur, easing: "cubic-bezier(0.25, 0.65, 0.35, 1)", fill: "forwards" });
+      var capAnim = cap.animate(capFrames, { duration: dur, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
       var list = [a1, capAnim];
       if (rf) {
         var rfrom = parseFloat(getComputedStyle(rf).opacity) || 0;
@@ -1656,7 +1653,7 @@ const sitePricesJson = JSON.stringify({
         if (beam && beam.animate) list.push(beam.animate([
           { transform: "translateX(-120%) skewX(-12deg)" },
           { transform: "translateX(320%) skewX(-12deg)" }
-        ], { duration: 400, easing: "cubic-bezier(0.3, 0.7, 0.3, 1)" }));
+        ], { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }));
       }
       pressAnim[i] = list;
       a1.onfinish = function () {
@@ -1851,7 +1848,7 @@ const sitePricesJson = JSON.stringify({
           incoming.animate([
             { opacity: 0, filter: "blur(6px)", transform: "translateX(" + (pk ? 30 : -30) + "px)" },
             { opacity: 1, filter: "blur(0px)", transform: "translateX(0px)" }
-          ], { duration: 620, delay: 160, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" });
+          ], { duration: 620, delay: 160, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
           if (sweep.animate) sweep.animate([
             { opacity: 0, transform: "translateX(-120%) skewX(-9deg)" },
             { opacity: 1, offset: 0.4 },
@@ -1922,7 +1919,7 @@ const sitePricesJson = JSON.stringify({
     $("ns-est-toPackages").addEventListener("click", function (e) { e.preventDefault(); setView("packages"); });
     $("ns-est-toEstimate").addEventListener("click", function (e) { e.preventDefault(); setView("estimate"); });
 
-    // contact handoff, same as src/scripts/estimator.ts
+    // contact handoff
     sendBtn.addEventListener("click", function () {
       var ids = ORDER.filter(function (id) { return selected.indexOf(id) !== -1; });
       if (ids.length === 0) return;
@@ -1939,7 +1936,7 @@ const sitePricesJson = JSON.stringify({
       else location.hash = "contact";
       if (message) message.focus();
     });
-    // package links: same data-need handoff as src/scripts/form.ts
+    // package links: data-need handoff
     document.querySelectorAll("a[data-need]").forEach(function (link) {
       link.addEventListener("click", function () {
         var need = document.querySelector("#cf-need");

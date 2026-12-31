@@ -151,16 +151,10 @@
 <style is:global>
 
     .ns-ba {
-      --stage-deep: #090807;
-      --vermilion: #FF4D1A;
-      --vermilion-mid: #FF6A3D;
-      --vermilion-hot: #FFB199;
-      --bone: #F7F3EB;
       --caption-title: var(--ink-1);
       --caption-detail: var(--ink-3);
       --font-sans: "Satoshi";
       --font-comic: "Geist Mono";
-      --ease-signal: cubic-bezier(0.22, 1, 0.36, 1);
       --rv-navy: #0B1F33;
       --rv-ember: #C2410C;
 
@@ -467,7 +461,7 @@
       align-items: center;
       justify-content: center;
       gap: 0;
-      color: #090807;
+      color: var(--stage);
       filter: drop-shadow(0 calc(1 * var(--s) * 1px) 0 rgba(255, 255, 255, 0.45));
     }
 
@@ -590,7 +584,7 @@
       width: calc(92 * var(--s) * 1px);
       height: calc(236 * var(--s) * 1px);
       transform: translate(-50%, -50%);
-      transition: transform 0.22s var(--ease-signal);
+      transition: transform 0.22s var(--ease-out);
       border-radius: calc(16 * var(--s) * 1px);
       filter: drop-shadow(calc(-12 * var(--s) * 1px) calc(6 * var(--s) * 1px) calc(14 * var(--s) * 1px) rgba(0, 0, 0, 0.55))
               drop-shadow(calc(8 * var(--s) * 1px) calc(10 * var(--s) * 1px) calc(12 * var(--s) * 1px) rgba(0, 0, 0, 0.45));
@@ -841,18 +835,18 @@
     }
 
   
-.ns-ba { background: #090807; }
+.ns-ba { background: var(--stage); }
  .ns-ba .ns-ba-intro {
       position: absolute;
       z-index: 12;
       top: 0;
       left: 0;
       right: 0;
-      padding: calc(var(--nav-clearance, 88px) + 12px) max(40px, 6.5vw + 28px) 0;
+      padding: calc(var(--nav-clearance, 88px) + 12px) var(--page-gutter) 0;
     }
     .ns-ba .ns-ba-kicker {
       font-family: "Geist Mono";
-      font-size: .72rem;
+      font-size: 12px;
       line-height: 1.4;
       letter-spacing: .14em;
       text-transform: uppercase;
@@ -905,20 +899,20 @@
       font-weight: 700;
       line-height: 1.25;
       text-align: center;
-      color: #F7F3EB;
+      color: var(--bone);
       text-decoration: none;
       border: 1px solid rgba(200,165,134,.55);
       background: #211A14;
       box-shadow: inset 0 1px 0 rgba(255,240,220,.10), 0 5px 14px rgba(0,0,0,.3);
       transition: background-color 180ms ease, border-color 180ms ease, transform 150ms ease;
     }
-    .ns-ba .ns-ba-link:hover { border-color: #C8A586; background: #35291F; color: #F7F3EB; }
+    .ns-ba .ns-ba-link:hover { border-color: #C8A586; background: #35291F; color: var(--bone); }
     /* Standard dark glass CTA with the orange LED dot, same as the hero and nav. */
     .ns-ba .ns-ba-link--primary {
       position: relative;
       gap: 11px;
       font-weight: 500;
-      color: #F7F3EB;
+      color: var(--bone);
       border: 1px solid rgba(200, 165, 134, 0.34);
       background:
         linear-gradient(180deg, rgba(66, 52, 40, 0.92) 0%, rgba(28, 22, 18, 0.96) 52%, rgba(16, 13, 11, 0.98) 100%);
@@ -929,7 +923,7 @@
         0 2px 6px rgba(0, 0, 0, 0.45);
     }
     .ns-ba .ns-ba-link--primary:hover {
-      color: #F7F3EB;
+      color: var(--bone);
       border-color: rgba(255, 106, 61, 0.56);
       background:
         linear-gradient(180deg, rgba(66, 52, 40, 0.92) 0%, rgba(28, 22, 18, 0.96) 52%, rgba(16, 13, 11, 0.98) 100%);
@@ -939,7 +933,7 @@
         0 14px 30px rgba(0, 0, 0, 0.68),
         0 0 22px rgba(255, 77, 26, 0.16);
     }
-    .ns-ba .ns-ba-link--primary:active { background: rgba(16, 13, 11, 0.98); color: #F7F3EB; transform: translateY(1px); }
+    .ns-ba .ns-ba-link--primary:active { background: rgba(16, 13, 11, 0.98); color: var(--bone); transform: translateY(1px); }
     .ns-ba .ns-ba-link-dot {
       width: 8px;
       height: 8px;
@@ -955,7 +949,7 @@
       .ns-ba .ns-ba-kicker { margin-bottom: 4px; }
     }
     @media (max-width: 767px) {
-      .ns-ba .ns-ba-intro { padding: calc(var(--nav-clearance, 70px) + 8px) 22px 0; }
+      .ns-ba .ns-ba-intro { padding: calc(var(--nav-clearance, 70px) + 8px) var(--page-gutter) 0; }
       .ns-ba #ns-ba-baHeading { padding: 0; font-size: clamp(28px, 7.6vw, 36px); line-height: 1.08; }
       .ns-ba .ns-ba-sales-links { display: block; margin-top: 12px; }
       .ns-ba .ns-ba-note { margin-bottom: 14px; }
