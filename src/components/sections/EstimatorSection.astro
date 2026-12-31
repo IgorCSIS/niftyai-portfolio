@@ -9,7 +9,7 @@ const sitePricesJson = JSON.stringify({
   },
   packages: packages.items.map((p) => ({ name: p.name, price: p.price, timeline: p.timeline })),
   automationAudit: automation.steps[0]?.price ?? "$500",
-});
+}).replace(/</g, "\\u003c");
 ---
 <div class="ns-sec ns-est ns-sec--defer">
 <script type="application/json" id="ns-est-site-prices" set:html={sitePricesJson}></script>

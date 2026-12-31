@@ -498,6 +498,8 @@
 
 
     .ns-bs .plate-img {
+      /* The scene is cropped by the section, so the plate may be wider than it. */
+      max-width: none;
       position: absolute;
       inset: 0;
       width: 100%;
@@ -709,6 +711,13 @@
       line-height: 1.28;
       letter-spacing: 0.005em;
       max-width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .ns-bs .deboss-font {
+        white-space: nowrap;
+        letter-spacing: clamp(0.02em, calc(0.28 * var(--s) * 1em), 0.14em);
+      }
     }
 
     .ns-bs .deboss-font {
@@ -1388,12 +1397,16 @@
     }
 
     function layout() {
-      var mobile = window.innerWidth < 768;
+      var mobile = window.matchMedia("(max-width: 767px)").matches;
+      if (section.style.height) section.style.height = "";
       var sr = section.getBoundingClientRect();
+      if (!sr.width || !sr.height) return;
       var map, slabTop, railBottom;
       selector.style.transform = "";
       selector.style.transformOrigin = "";
       if (mobile) {
+        heading.style.left = "";
+        heading.style.top = "";
         selector.style.width = "";
         selector.style.left = "";
         selector.style.top = "";
@@ -1432,6 +1445,7 @@
         var capSpace = Math.max(160, caption.offsetWidth);
         var centeredSide = (vw - 500 * z) / 2 >= Math.max(24, offX + 0.088 * dispW) + capSpace + 24;
         var stacked = !centeredSide;
+        var compactSide = false;
         if (stacked) {
           z = Math.min(z, (vw - 96) / 500);
         }
@@ -1455,6 +1469,48 @@
           var groupH = fitHeading + fitGap + (RAIL_FRONT_BOTTOM - SLAB_TOP) * s2 + gapTop + selH + captionRoom;
           offY = (vh - groupH) / 2 + fitHeading + fitGap - SLAB_TOP * s2;
         }
+        var headingH = heading.offsetHeight || 50;
+        var headGap = vh <= 780 ? 40 : 52;
+        var topMin = (parseFloat(getComputedStyle(root).getPropertyValue("--nav-clearance")) || 82) + 12;
+        // Include the upward shift needed to keep the controls below the shelf.
+        var shiftedY = offY - Math.max(0, required - (vh - (offY + RAIL_FRONT_BOTTOM * s2)));
+        if (shiftedY + SLAB_TOP * s2 - headGap - headingH < topMin) {
+          // Fit the whole scene between the fixed navigation and the bottom controls.
+          headGap = vh <= 780 ? 24 : 40;
+          var topNeed = topMin + headingH + headGap;
+          var desiredScale = Math.min(s2, Math.max(vw / NAT_W, vw / 2080));
+          if (topNeed + (RAIL_FRONT_BOTTOM - SLAB_TOP) * desiredScale + required > vh) {
+            // Compact the controls on short screens so the whole section stays in view.
+            gapTop = 12;
+            bottomMin = 20;
+            var sideNeed = Math.max(176, caption.offsetWidth);
+            var sideZ = (vw - 2 * (24 + sideNeed + 16)) / 500;
+            if (stacked && sideZ >= 1) {
+              stacked = false;
+              compactSide = true;
+              z = Math.min(z, sideZ);
+            } else if (stacked) {
+              z = Math.min(z, 1.05);
+            }
+            selW = 500 * z;
+            selH = baseH * z;
+            selLeft = (vw - selW) / 2;
+            captionRoom = stacked ? capH + 14 : 0;
+            required = gapTop + selH + captionRoom + bottomMin;
+          }
+          var available = (vh - topNeed - required) / (RAIL_FRONT_BOTTOM - SLAB_TOP);
+          s2 = Math.max(vw / NAT_W, Math.min(s2, available));
+          dispW = NAT_W * s2;
+          dispH = NAT_H * s2;
+          offX = (vw - dispW) / 2;
+          var sceneH = topNeed + (RAIL_FRONT_BOTTOM - SLAB_TOP) * s2 + required;
+          if (sceneH > vh) {
+            // At high zoom, grow the section rather than crop the plate or overlap its contents.
+            section.style.height = Math.ceil(sceneH) + "px";
+            vh = section.clientHeight;
+          }
+          offY = topMin + headingH + headGap - SLAB_TOP * s2;
+        }
         var room = vh - (offY + RAIL_FRONT_BOTTOM * s2);
         if (room < required) {
           offY -= required - room;
@@ -1472,9 +1528,8 @@
         desk.style.height = (4111.800000 * s2) + "px";
         desk.style.objectFit = "fill";
 
-        var headingH = heading.offsetHeight || 50;
-        heading.style.left = Math.max(24, map.x(0.088 * NAT_W)) + "px";
-        heading.style.top = Math.max(20, slabTop - (vh <= 780 ? 40 : 52) - headingH) + "px";
+        heading.style.left = (compactSide ? 24 : Math.max(24, map.x(0.088 * NAT_W))) + "px";
+        heading.style.top = Math.max(topMin, slabTop - headGap - headingH) + "px";
 
         var extra = Math.max(0, room - required);
         var selTop = railBottom + gapTop + Math.min(extra * 0.25, 12);
@@ -1487,7 +1542,7 @@
           caption.style.alignItems = "center";
           caption.style.textAlign = "center";
         } else {
-          caption.style.left = heading.style.left;
+          caption.style.left = compactSide ? "24px" : heading.style.left;
           caption.style.top = (selTop + (selH - capH) / 2) + "px";
           caption.style.transform = "none";
           caption.style.alignItems = "flex-start";
@@ -1496,6 +1551,7 @@
         selector.style.left = selLeft + "px";
         selector.style.top = selTop + "px";
       }
+      document.getElementById("brand-systems").style.setProperty("--s", map.s.toFixed(5));
       root.style.setProperty("--s", map.s.toFixed(5));
       function part(name) {
         if (!mobile) return map;
@@ -1570,6 +1626,7 @@
       if (busy) { pending = next; return; }
       busy = true;
       applyBrandChrome(next);
+      layout();
       if (announce !== false) live.textContent = BRANDS[next].name + ". " + BRANDS[next].detail;
       var reduce = reduceMQ.matches;
       var outMs = reduce ? 200 : 260;
@@ -1791,6 +1848,7 @@
     applyBrandChrome(0);
     layout();
     document.getElementById("ns-bs-plateDesktop").addEventListener("load", layout);
+    document.getElementById("ns-bs-plateMobile").addEventListener("load", layout);
     window.addEventListener("resize", layout);
     window.addEventListener("load", layout);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
