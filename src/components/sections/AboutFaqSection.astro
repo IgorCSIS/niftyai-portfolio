@@ -965,6 +965,11 @@
     // The offsets of a zoomed element are themselves scaled by its zoom.
     world.style.left = (Math.round(ox * dpr) / dpr / s) + "px";
     world.style.top = (Math.round(oy * dpr) / dpr / s) + "px";
+    // An ancestor zoom also scales scroll-margin, so on desktop the FAQ
+    // heading would land short of its offset and sit under the nav.
+    // Divide the offset by the zoom so the landing stays below the nav.
+    var anchorOff = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--anchor-offset")) || 94;
+    faqHead.style.scrollMarginTop = (anchorOff / s) + "px";
     placePulls();
     placeSeam();
   }
@@ -1008,6 +1013,7 @@
     mobile = true;
     if (about.parentNode !== scene) scene.insertBefore(about, objectEl);
     if (faqHead.parentNode !== scene) scene.insertBefore(faqHead, objectEl);
+    faqHead.style.scrollMarginTop = "";
     scene.style.height = "auto";
     var W = scene.clientWidth;
     drawers.forEach(function (d) {
