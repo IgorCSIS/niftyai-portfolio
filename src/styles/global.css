@@ -11,9 +11,11 @@
 
 @layer base {
   :root {
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-glide: cubic-bezier(0.33, 1, 0.68, 1);
+    /* Motion: out for entrances and hover, soft for moves between two states,
+       spring only for controls that behave like physical parts. */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --header-h: 4.5rem;
   }
 
@@ -58,6 +60,11 @@
     text-wrap: balance;
   }
 
+  /* Clash Display sets tight side bearings, so word spaces close up without this. */
+  h1, h2, h3, h4, .font-display {
+    word-spacing: 0.1em;
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -96,24 +103,28 @@
 
 @layer components {
   .t-display {
-    font-size: clamp(2.45rem, 6.4vw, 4.7rem);
-    line-height: 0.94;
-    letter-spacing: -0.045em;
-    font-weight: 800;
+    font-size: var(--display-title);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    font-weight: 600;
   }
 
   .t-h2 {
-    font-size: clamp(2rem, 4.4vw, 3.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-    font-weight: 700;
+    font-size: var(--section-title);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    font-weight: 600;
   }
 
   .t-h3 {
-    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
     line-height: 1.22;
-    letter-spacing: -0.03em;
-    font-weight: 700;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  .page-wrap {
+    padding-inline: var(--page-gutter);
   }
 
   .t-lead {
@@ -126,8 +137,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    font-family: "Geist Mono";
-    font-size: 0.7rem;
+    font-family: "National Park";
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -206,65 +217,14 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: -0.015em;
-    padding: 0.85rem 1.6rem;
-    min-height: 3rem;
-    white-space: nowrap;
-    transition:
-      transform 0.4s var(--ease-out),
-      box-shadow 0.4s var(--ease-out),
-      background-color 0.3s var(--ease-soft),
-      border-color 0.3s var(--ease-soft),
-      color 0.3s var(--ease-soft);
-  }
 
-  .btn-primary {
-    background-color: theme("colors.signal.500");
-    color: #090807;
-    box-shadow: 0 12px 32px -16px rgba(255, 77, 26, 0.85);
-  }
 
-  @media (hover: hover) {
-    .btn-primary:hover {
-      background-color: theme("colors.signal.400");
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px -16px rgba(255, 77, 26, 0.95);
-    }
+  
 
-    html.has-magnetic .btn-primary:hover {
-      transform: none;
-    }
-  }
 
-  .btn-primary:active {
-    transform: translateY(0);
-  }
 
-  .btn-ghost {
-    border: 1px solid theme("colors.ink.600");
-    background-color: rgba(23, 21, 18, 0.55);
-    color: var(--ink-1);
-  }
+  
 
-  @media (hover: hover) {
-    .btn-ghost:hover {
-      border-color: theme("colors.signal.500");
-      color: #F7F3EB;
-      transform: translateY(-2px);
-    }
-  }
-
-  .btn-ghost:active {
-    transform: translateY(0);
-  }
 
   .link-underline {
     position: relative;
@@ -290,35 +250,9 @@
     transform: scaleX(1);
   }
 
-  .nav-link {
-    position: relative;
-    padding: 0.35rem 0;
-    color: var(--ink-2);
-    transition: color 0.3s var(--ease-soft);
-  }
 
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background-color: theme("colors.signal.500");
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.4s var(--ease-out);
-  }
 
-  .nav-link:hover,
-  .nav-link[aria-current="true"] {
-    color: var(--ink-1);
-  }
 
-  .nav-link:hover::after,
-  .nav-link[aria-current="true"]::after {
-    transform: scaleX(1);
-  }
 
   .reveal,
   [data-split],
@@ -354,18 +288,7 @@
     margin-bottom: -0.08em;
   }
 
-  .site-header {
-    transition:
-      background-color 0.4s var(--ease-soft),
-      border-color 0.4s var(--ease-soft),
-      box-shadow 0.4s var(--ease-soft);
-  }
 
-  .site-header.is-scrolled {
-    background-color: rgba(15, 14, 12, 0.86);
-    border-bottom-color: theme("colors.ink.700");
-    box-shadow: 0 10px 34px -22px rgba(0, 0, 0, 0.95);
-  }
 
   .field {
     width: 100%;
@@ -404,7 +327,7 @@
   .field-label {
     display: block;
     margin-bottom: 0.45rem;
-    font-family: "Geist Mono";
+    font-family: "National Park";
     font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.16em;

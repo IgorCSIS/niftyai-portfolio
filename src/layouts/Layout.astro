@@ -11,9 +11,10 @@ import "../styles/global.css";
 import "../styles/consistency.css";
 import Nav from "@components/Nav.astro";
 import Footer from "@components/Footer.astro";
-import { site, meta, faq } from "../data/site";
+import { site, meta, faq, work } from "../data/site";
 import { canonicalHref, withBase } from "../lib/paths";
-import homeJsonLd from "../data/jsonld-home.json";
+import baseJsonLd from "../data/jsonld-home.json";
+import { withPrices } from "../lib/priced-jsonld";
 
 interface Props {
   title?: string;
@@ -39,9 +40,19 @@ const canonicalUrl = canonicalHref(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(image ?? withBase("images/og-image.png"), Astro.site).href;
 const homeUrl = canonicalHref(withBase(), Astro.site);
 
-const seoGraph: any[] = (isHome ? homeJsonLd["@graph"] : ((extraJsonLd as any)?.["@graph"] ?? homeJsonLd["@graph"].filter((n: any) => ["WebSite", "Person", "ProfessionalService"].includes(n["@type"]))))
-  .filter((n: any) => n["@type"] !== "FAQPage" || includeFaq)
-  .map((n: any) => n["@type"] === "FAQPage"
+const live = work.projects.flatMap((p, i) => (i === 0 ? p.views.slice(0, 1) : p.views).map((v: any) => ({
+  "@type": i === 0 ? "WebSite" : "WebApplication",
+  name: i === 0 ? `${p.name} (demo brand)` : v.label,
+  url: v.href,
+  description: i === 0 ? p.tagline : `${v.about[0].toUpperCase()}${v.about.slice(1)}.`,
+  creator: { "@id": "https://niftystudio.pages.dev/#person" },
+  ...(i === 0 ? {} : { applicationCategory: "BusinessApplication", operatingSystem: "Any (web browser)" }),
+})));
+const workList = { "@type": "ItemList", "@id": "https://niftystudio.pages.dev/#work-list", name: "Live work by Nifty Studio", itemListElement: live.map((item, i) => ({ "@type": "ListItem", position: i + 1, item })) };
+const homeJsonLd = { "@graph": [...withPrices(baseJsonLd["@graph"]), workList] };
+const seoGraph: any[] = (isHome ? homeJsonLd["@graph"] : [...homeJsonLd["@graph"].filter((n: any) => ["WebSite", "Person", "ProfessionalService"].includes(n["@type"])), ...((extraJsonLd as any)?.["@graph"] ?? [])])
+  .filter((n: any) => n["@type"] !== "FAQPage" || includeFaq || n.mainEntity.length > 0)
+  .map((n: any) => n["@type"] === "FAQPage" && n.mainEntity.length === 0
     ? { ...n, mainEntity: faq.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }
     : n);
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": seoGraph }).replace(/</g, "\\u003c");
@@ -56,7 +67,6 @@ const isPreviewBuild = Boolean(process.env.CF_PAGES) && Boolean(process.env.CF_P
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={meta.keywords} />
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#090807" />
     <meta name="robots" content={noindex || isPreviewBuild ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />

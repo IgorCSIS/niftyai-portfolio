@@ -55,11 +55,10 @@
       "name": "Nifty Studio",
       "alternateName": "Nifty Studio / Igor Lima",
       "url": "https://niftystudio.pages.dev/",
-      "logo": "https://niftystudio.pages.dev/images/og-image.png",
+      "logo": "https://niftystudio.pages.dev/images/logo-512.png",
       "image": "https://niftystudio.pages.dev/images/og-image.png",
       "description": "Nifty Studio is Igor Lima's studio in El Cajon, San Diego. Brand identity, vector logos, interactive websites, local SEO and AI search setup, and workflow automation for small businesses in San Diego County and worldwide.",
       "email": "niftystudiodesigns@gmail.com",
-      "priceRange": "$350 to $5,000",
       "founder": {
         "@id": "https://niftystudio.pages.dev/#person"
       },
@@ -206,8 +205,6 @@
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "minPrice": "350",
-          "maxPrice": "500",
           "priceCurrency": "USD"
         },
         "url": "https://niftystudio.pages.dev/#packages"
@@ -270,8 +267,6 @@
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "minPrice": "400",
-          "maxPrice": "550",
           "priceCurrency": "USD"
         },
         "url": "https://niftystudio.pages.dev/#packages"
@@ -334,8 +329,6 @@
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "minPrice": "450",
-          "maxPrice": "800",
           "priceCurrency": "USD"
         },
         "url": "https://niftystudio.pages.dev/#packages"
@@ -345,7 +338,7 @@
       "@type": "Service",
       "@id": "https://niftystudio.pages.dev/#service-workflow-automation",
       "name": "Workflow Automation",
-      "description": "Python and workflow automation. Starts with a $500 audit, credited toward the first build. Custom builds run $2,000 to $5,000.",
+      "description": "Python and workflow automation. Starts with an audit, credited toward the first build.",
       "provider": {
         "@id": "https://niftystudio.pages.dev/#business"
       },
@@ -397,8 +390,6 @@
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "minPrice": "500",
-          "maxPrice": "5000",
           "priceCurrency": "USD"
         },
         "url": "https://niftystudio.pages.dev/#packages"
@@ -412,8 +403,6 @@
       "priceCurrency": "USD",
       "priceSpecification": {
         "@type": "PriceSpecification",
-        "minPrice": "750",
-        "maxPrice": "1000",
         "priceCurrency": "USD"
       },
       "seller": {
@@ -471,8 +460,6 @@
       "priceCurrency": "USD",
       "priceSpecification": {
         "@type": "PriceSpecification",
-        "minPrice": "1200",
-        "maxPrice": "1800",
         "priceCurrency": "USD"
       },
       "seller": {
@@ -530,8 +517,6 @@
       "priceCurrency": "USD",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
-        "minPrice": "75",
-        "maxPrice": "150",
         "priceCurrency": "USD",
         "unitText": "month"
       },
@@ -588,10 +573,8 @@
       "name": "Automation audit",
       "description": "Written map of repetitive workflows with fixed prices on each recommendation. Credited toward the first build.",
       "priceCurrency": "USD",
-      "price": "500",
       "priceSpecification": {
         "@type": "PriceSpecification",
-        "price": "500",
         "priceCurrency": "USD"
       },
       "seller": {
@@ -602,104 +585,7 @@
     {
       "@type": "FAQPage",
       "@id": "https://niftystudio.pages.dev/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What do you build for local businesses?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Logos, brands and interactive websites for contractors and small businesses in El Cajon, East County and San Diego, and for clients anywhere who work with me remotely. I also set up local search so people can find you on Google and in AI search. If office work is the real problem, I build automation too."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much does a website or brand cost?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A Brand + Vector Logo Kit is $350 to $500. An Interactive Flagship Site is $400 to $550. Most owners pick Brand + Flagship Site at $750 to $1,000. Full Local Authority is $1,200 to $1,800. You get a fixed quote before any work starts."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are the projects on this site client work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Ridgeview Remodeling is a studio showcase, a demo brand built to show the craft. The other contractor pieces are labeled demos or live tools. I do not invent testimonials, client logos, or revenue numbers."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "I already have a website. Can you still help?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Send me the link and I will tell you what works and what gets in the way of calls. If the site is fine, I will say so. If it needs work, I can rebuild it. I can also fix the parts that lose people, like a hidden phone number or a hard form."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you work with clients outside San Diego?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. I work remotely with small businesses across the US and in other countries, in English, and also in Portuguese and Spanish. Everything happens by email, a video or phone call, and shared files. You get the same fixed quote and the same one business day reply."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does a brand and site take?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Brand + Flagship Site usually lands in about 10 to 14 days. Full Local Authority runs about 2 to 3 weeks. If something is genuinely urgent, say so in your message and I will tell you honestly whether I can hit your date."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What do you need from me?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For a brand and site: the business name, the services, the cities you cover, any existing logo files, and a handful of photos if you have them. For automation: roughly two hours during the audit, a walkthrough of how the work gets done today, and sample files."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens after I send the form?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "I read it myself and reply within one business day with a fixed quote in writing. Want to talk it through? A short call is optional. Work starts when you say yes."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I own what you build, and what do I pay each month?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, you own it. Logo files, site code, repository and documentation all transfer to you at handover. Hosting can sit on GitHub Pages or Cloudflare Pages at $0/mo. There is no license to keep paying. The Care Plan at $75 to $150/mo is optional, and you can cancel whenever."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Who is this not for?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Companies that want a full ERP replacement, a ten person team, or an enterprise rollout with a procurement process. I am one person who ships focused brand, site, and automation work. If you need a vendor with a sales department, I am the wrong call and I will say so on the first conversation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is not included?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Third party costs stay yours: domain names, paid ads, API usage, software licenses, and any vendor fees a build depends on. I tell you what those run before you commit. Hardware and ongoing staff training beyond the handover session are also outside the quote."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you still automate office work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Automation starts with a $500 audit that is credited toward the first build. Custom builds run $2,000 to $5,000 after the map is written. You own the code and the repository at handover."
-          }
-        }
-      ]
+      "mainEntity": []
     }
   ]
 }

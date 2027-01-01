@@ -1,0 +1,75 @@
+---
+import { readyMade } from "../../data/site";
+---
+<section class="ns-sec ns-ready" id="ready-made" aria-labelledby="ns-ready-title">
+  <div class="wrap">
+    <header class="head">
+      <p class="label">{readyMade.label}</p>
+      <h2 id="ns-ready-title">{readyMade.title}</h2>
+      <p class="lead">{readyMade.intro}</p>
+    </header>
+
+    <div class="shelf">
+      <ul class="tools">
+        {readyMade.items.map((item) => (
+          <li class:list={["tool", { "is-pair": item.featured }]}>
+            <h3>{item.name}</h3>
+            <p class="price">{item.price}<span class="once">one time</span></p>
+            <p class="hook">{item.hook}</p>
+            <ul class="gets">{item.bullets.map((b) => <li>{b}</li>)}</ul>
+            <div class="asks">
+              <a class:list={["ns-key", { "key--dark": !item.featured }]} href="#contact" data-need={item.need}><span>{item.cta}</span></a>
+              {item.demo && <a class="tlink" href={item.demo} target="_blank" rel="noopener noreferrer">Try the demo<span class="sr-only"> of {item.name}</span></a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <dl class="terms">
+        {readyMade.terms.map((t) => <div><dt>{t.k}</dt><dd>{t.v}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ns-ready { overflow: hidden; overflow: clip; padding: var(--section-space) var(--page-gutter); color: var(--ink-1); }
+  .wrap { max-width: 1728px; margin: 0 auto; }
+  .label { font-family: "National Park"; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vermilion); }
+  h2 { margin-top: 14px; font-size: var(--section-title); font-weight: 600; line-height: 1.06; letter-spacing: -0.025em; }
+  .lead { margin-top: 18px; max-width: 62ch; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+
+  /* Three price cards standing in one bronze rail. The cards and the rail are renders. */
+  .shelf { margin-top: clamp(28px, 3vw, 48px); }
+  .tools { position: relative; display: grid; grid-template-columns: 1fr 1.08fr 1fr; align-items: end; gap: clamp(18px, 2vw, 34px); list-style: none; margin: 64px 0 58px; padding: 0 clamp(18px, 2vw, 34px); }
+  .tools::after { content: ""; position: absolute; z-index: 2; left: -14px; right: -14px; bottom: -43px; height: 48px; background: url("/images/sections/about/card-bar.webp") 0 0 / 100% 100% no-repeat; }
+  .tool { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: calc(100% - 34px); box-sizing: border-box; padding: 34px clamp(22px, 2.2vw, 38px) 40px; color: #1d1713; background: #d6cdc0; }
+  .tool::before {
+    content: ""; position: absolute; z-index: -1; inset: -44px -43px -5px; pointer-events: none; border-style: solid; border-color: transparent; border-width: 64px 64px 8px;
+    border-image: url("/images/sections/about/card.webp") 130 180 30 180 fill / 64px 64px 8px 64px stretch;
+  }
+  .is-pair { min-height: calc(100% + 26px); }
+  h3 { font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+  .price { margin-top: 18px; font-family: "Clash Display"; font-size: clamp(46px, 4.3vw, 72px); font-weight: 600; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+  .is-pair .price { color: #b32d00; }
+  .once { margin-left: 12px; font-family: "Satoshi"; font-size: 16px; font-weight: 500; letter-spacing: 0; color: #54493f; }
+  .hook { margin-top: 18px; max-width: 34ch; font-size: 18px; font-weight: 500; line-height: 1.4; }
+  .gets { list-style: none; margin: 18px 0 28px; padding: 0; }
+  .gets li { padding: 11px 0; border-top: 1px solid rgba(60, 42, 28, 0.24); font-size: 16px; line-height: 1.4; color: #3a3029; }
+  .asks { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .asks .tlink { color: #1d1713; }
+  .terms { display: grid; grid-template-columns: 1fr 1.08fr 1fr; gap: clamp(18px, 2vw, 34px); margin: 0; padding: 0 clamp(18px, 2vw, 34px); }
+  .terms div { padding: 0 clamp(22px, 2.2vw, 38px); }
+  .terms dt { font-family: "National Park"; font-size: 17px; font-weight: 600; color: #d9a47f; }
+  .terms dd { margin: 6px 0 0; max-width: 40ch; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+
+  @media (max-width: 1000px) {
+    .tools, .terms { grid-template-columns: 1fr; padding: 0; }
+    .tools { gap: 66px; margin-bottom: 66px; }
+    .tools::after { display: none; }
+    .tools { margin-top: 0; } .tool, .is-pair { min-height: 0; height: auto; padding: 28px 24px 30px; }
+    .tool::after { content: ""; position: absolute; left: -18px; right: -18px; bottom: -43px; height: 48px; background: url("/images/sections/about/card-bar.webp") 0 0 / 100% 100% no-repeat; }
+    .is-pair { order: -1; }
+    .terms { gap: 20px; }
+    .terms div { padding: 0; }
+  }
+</style>

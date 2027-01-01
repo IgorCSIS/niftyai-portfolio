@@ -26,20 +26,30 @@ Nifty Studio is the design and engineering studio of Igor Lima, based in El Cajo
 
 Contact: [niftystudiodesigns@gmail.com](mailto:niftystudiodesigns@gmail.com)
 
-## Services and fixed ranges
+## Services and prices
 
-All prices on the live site read from a single source of truth in `src/data/site.ts`.
+All prices on the live site read from a single source of truth in `src/data/prices.ts`. Update this table when that file changes.
+
+**Custom work, from scratch.** A range first, then a fixed quote.
 
 | Service or package | Range | Typical timeline |
 |---|---|---|
-| Brand + Vector Logo Kit | $350 to $500 | 4 to 6 days |
-| Interactive Flagship Site | $400 to $550 | 5 to 8 days |
-| Local SEO + AI Search Setup | $450 to $800 | 4 to 7 days |
-| Brand + Flagship Site package | $750 to $1,000 | About 10 to 14 days |
-| Full Local Authority package | $1,200 to $1,800 | About 2 to 3 weeks |
-| Care Plan (optional) | $75 to $150/mo | Month to month |
-| Workflow Automation audit | $500 (credited toward first build) | About one week |
-| Custom automation build | $2,000 to $5,000 | Two to four weeks |
+| Brand + Vector Logo Kit | $800 to $1,400 | 4 to 6 days |
+| Interactive Flagship Site | $1,800 to $3,200 | 5 to 8 days |
+| Local SEO + AI Search Setup | $800 to $1,500 | 4 to 7 days |
+| Brand + Flagship Site package | $2,400 to $4,200 | About 10 to 14 days |
+| Full Local Authority package | $3,000 to $5,400 | About 2 to 3 weeks |
+| Custom automation build | $2,500 to $6,000 | Two to four weeks |
+
+**Set scope.** One fixed price.
+
+| Product or service | Price | Terms |
+|---|---|---|
+| Instant Lead Response, installed | $1,250 | One time |
+| Review Ask, installed | $750 | One time |
+| Both tools together | $1,800 | One time |
+| Automation audit | $750 | Credited toward the first build |
+| Care Plan or tool support (optional) | $149/mo | Month to month |
 
 ## Stack
 
@@ -47,7 +57,7 @@ All prices on the live site read from a single source of truth in `src/data/site
 |---|---|
 | Static site generator | Astro 4 |
 | Styling | Tailwind CSS 3 plus scoped section stylesheets |
-| Typed data and scripts | TypeScript 5 (`src/data/site.ts` as single source of truth) |
+| Typed data and scripts | TypeScript 5 (`src/data/site.ts` for copy, `src/data/prices.ts` for prices) |
 | Fonts | Self-hosted WOFF2 (Clash Display, Satoshi, Geist Mono; licenses in `public/fonts/LICENSES/`) |
 | Media | Local WebP plates and sprites with lazy loading below the fold |
 | Contact form | Web3Forms POST with hidden brief fields and honeypot |
@@ -99,7 +109,8 @@ niftyai-portfolio/
 │   │   ├── Footer.astro     # Footer for subpages (/branding/, /websites/)
 │   │   └── sections/        # Scoped Astro section components (Hero through Contact)
 │   ├── data/
-│   │   └── site.ts          # Single source of truth for copy, prices, work, and FAQs
+│   │   ├── site.ts          # Copy, work, and FAQs
+│   │   └── prices.ts        # Every price, read by the whole site
 │   ├── layouts/
 │   │   └── Layout.astro     # Head, font preloads, OG meta, and JSON-LD
 │   ├── lib/
@@ -108,7 +119,6 @@ niftyai-portfolio/
 │   │   ├── index.astro      # Main landing page
 │   │   ├── branding.astro   # Branding detail page
 │   │   └── websites.astro   # Websites detail page
-│   ├── scripts/             # Typed client helpers
 │   └── styles/
 │       ├── fonts.css        # Site-wide @font-face declarations
 │       └── global.css       # Shared tokens and subpage styles

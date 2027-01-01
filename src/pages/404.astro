@@ -6,14 +6,14 @@ import Layout from "@layouts/Layout.astro";
     <h1>This page is not here.</h1>
     <p>The link may be old or mistyped. Everything is on the main page: the work, prices and the quote form.</p>
     <div class="ns-notfound-actions">
-      <a href="/" class="ns-notfound-link">Back to Nifty Studio</a>
-      <a href="/#contact" class="ns-notfound-link ns-notfound-primary">Get a fixed quote</a>
+      <a href="/" class="ns-key key--dark"><span>Back to Nifty Studio</span></a>
+      <a href="/#contact" class="ns-key"><span>Get a fixed quote</span></a>
     </div>
   </section>
 </Layout>
 <style is:global>
-  .ns-notfound { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; max-width: 1200px; margin: 0 auto; padding: 128px 24px 96px; background: #090807; }
-  .ns-notfound h1 { font-family: "Clash Display"; font-weight: 600; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.04; letter-spacing: -0.025em; color: var(--ink-1); margin: 0 0 24px; }
+  .ns-notfound { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 128px var(--page-gutter) 96px; background: #090807; }
+  .ns-notfound h1 { font-family: "Clash Display"; font-weight: 600; font-size: var(--display-title); line-height: 1.04; letter-spacing: -0.025em; color: var(--ink-1); margin: 0 0 24px; }
   .ns-notfound p { font-family: "Satoshi"; font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); max-width: 52ch; margin: 0 0 32px; }
   .ns-notfound-actions { display: flex; flex-wrap: wrap; gap: 16px; }
   .ns-notfound-link { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--ink-4); border-radius: 6px; font-family: "Satoshi"; color: var(--ink-1); text-decoration: none; }

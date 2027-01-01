@@ -9,10 +9,12 @@
  *  - No testimonials, client names, logos, or revenue numbers that didn't
  *    actually happen. Qualitative results only until real ones exist.
  *  - Demo brands are labeled as studio showcases.
- *  - Prices stated here are the prices stated on the page. If one changes,
- *    change it here and both the visible copy and the JSON-LD follow.
+ *  - Prices live in prices.ts. Change one there and the visible copy, the
+ *    contact form, the JSON-LD and llms.txt all follow.
  *  - No em dashes or en dashes in user-facing copy.
  */
+
+import { custom, fixed, need, price } from "./prices";
 
 export const site = {
   name: "Igor Lima",
@@ -41,18 +43,6 @@ export const meta = {
   title: "Brand and Web Design for Small Businesses | Nifty Studio",
   description:
     "Igor Lima of Nifty Studio designs brands and interactive websites for small businesses in San Diego and worldwide. Fixed quotes, files you own.",
-  keywords: [
-    "branding San Diego",
-    "logo design East County",
-    "vector logo tracing",
-    "web design El Cajon",
-    "local SEO San Diego",
-    "AI Search optimization",
-    "interactive websites San Diego",
-    "Python automation San Diego",
-    "Nifty Studio",
-    "Igor Lima",
-  ],
 } as const;
 
 export const nav = [
@@ -68,39 +58,15 @@ export const hero = {
   headline: "Brand and websites for local businesses that want more calls.",
   subcopy: "I design logos, brands and interactive websites for small businesses in San Diego and for clients anywhere. You get a fixed quote, and you own everything I make.",
   proof: "Based in El Cajon. Clients in San Diego and worldwide. Replies within one business day.",
-  headlinePre: "Brands and websites that",
-  headlineAccent: "win the first three seconds.",
-  sub: "Custom branding, vector logo craft, and interactive websites for San Diego and East County businesses that want to show up on Google and in AI Search. Python automation stays on the bench when the busywork is the real problem.",
   primaryCta: { label: "Get a fixed quote", href: "#contact" },
   secondaryCta: { label: "See a before and after", href: "#before-after" },
-  panel: {
-    label: "Studio Showcase",
-    title: "Ridgeview Remodeling",
-    lines: [
-      "Vector-traced mark and extracted palette",
-      "Interactive contractor site with a live quote form",
-      "The same craft I bring to a real local business",
-    ],
-    footnote: "Open the live demo. Then drag the before and after below.",
-    href: "https://ridgeview-demo.pages.dev/",
-    image: "images/work/ridgeview.webp",
-    imageAlt: "Ridgeview Remodeling demo homepage, a studio showcase by Igor Lima",
-  },
 } as const;
-
-export const trustStrip = [
-  "El Cajon / San Diego",
-  "Branding and vector logos",
-  "Interactive websites",
-  "Fixed quotes",
-  "EN / PT / ES",
-] as const;
 
 export const lanes = {
   label: "Services",
   title: "The public face of the business, and the work behind it.",
   intro:
-    "Most owners come to me for a brand and a site that show up on Google and in AI search. Some already have that and need office work to stop eating the week. Either way, you talk to the person building it.",
+    "Some owners need a brand and a site that show up on Google and in AI search. Others already have that and need office work to stop eating the week. Either way, you talk to the person building it.",
   primary: {
     kicker: "Brand, site and search",
     name: "Brand, site, and local search",
@@ -118,109 +84,13 @@ export const lanes = {
     name: "Python and workflow automation",
     body: "I ran stores before I wrote software. Quotes, invoices, job reports, intake, the weekly spreadsheet nobody wants to touch. If a person on payroll is moving the same data between the same four places, that is the work I take off the table.",
     points: [
-      "$500 automation audit, credited toward the first build",
-      "$2,000 to $5,000 custom automation builds",
+      `${price.automationAudit} automation audit, credited toward the first build`,
+      `${price.automationBuild} custom automation builds`,
       "You own the code and the repository at handover",
     ],
     href: "#automation",
     cta: "See the automation lane",
   },
-} as const;
-
-export const transform = {
-  label: "Before and after",
-  title: "Drag the handle. Watch a local trade get a real brand.",
-  intro:
-    "Ridgeview Remodeling is a Studio Showcase. The raw mark, the traced vector, the palette, and the live site are all on this page so you can judge the craft yourself.",
-  note: "Studio Showcase",
-  liveHref: "https://ridgeview-demo.pages.dev/",
-  stages: [
-    {
-      id: "logo",
-      label: "Raw logo",
-      afterLabel: "Vector-traced SVG",
-      caption: "A fuzzy raster sketch becomes a clean vector mark that holds at favicon size and on a truck door.",
-    },
-    {
-      id: "system",
-      label: "Traced mark",
-      afterLabel: "Palette and type",
-      caption: "The traced mark locks a color system and a type pairing the rest of the brand can actually use.",
-    },
-    {
-      id: "site",
-      label: "Brand system",
-      afterLabel: "Interactive website",
-      caption: "The system becomes a live site with prices, process, and a quote form that delivers.",
-    },
-  ],
-} as const;
-
-export const showcase = {
-  label: "Curated brand systems",
-  title: "Three studio concepts. One standard of craft.",
-  intro:
-    "Switch between three fully art-directed Studio Showcase brands. Each one has a custom geometric mark, a locked palette, a type pairing, and a site hero built to win the first look. Your business gets the same treatment, traced from your real art.",
-  cta: "Request a Free Custom Preview for Your Business",
-  concepts: [
-    {
-      id: "ridgeview",
-      name: "Ridgeview Remodeling",
-      trade: "Remodeling",
-      style: "Ink, clay, and paper",
-      kicker: "East County remodeling",
-      headline: "Brand and websites for local businesses that want more calls.",
-      sub: "A clear process, honest ranges, and a quote path that stays in reach on a phone.",
-      display: "Fraunces",
-      body: "Manrope",
-      colors: {
-        ink: "#0F1C2E",
-        paper: "#FAF7F2",
-        accent: "#C2410C",
-        mute: "#8A8175",
-      },
-      trust: ["Licensed remodeler", "Written scope", "East County"],
-      services: ["Kitchens", "Baths", "ADUs"],
-    },
-    {
-      id: "pacific",
-      name: "Pacific Crest Detailing",
-      trade: "Auto Detailing",
-      style: "Night signal",
-      kicker: "Mobile auto detailing",
-      headline: "Paint correction and ceramic, booked from the driveway.",
-      sub: "High-contrast type, a sharp offer, and a booking button that never hides.",
-      display: "Syne",
-      body: "Manrope",
-      colors: {
-        ink: "#090807",
-        paper: "#F7F3EB",
-        accent: "#FF4D1A",
-        mute: "#A89F90",
-      },
-      trust: ["Mobile service", "Ceramic coating", "Same-week booking"],
-      services: ["Correction", "Ceramic", "Interior"],
-    },
-    {
-      id: "canyon",
-      name: "Canyon & Clay",
-      trade: "Landscaping",
-      style: "Grove and clay",
-      kicker: "Landscaping and outdoor living",
-      headline: "Outdoor rooms built for dry heat and long evenings.",
-      sub: "Design, install, and seasonal care, presented with the same calm as the yard itself.",
-      display: "Fraunces",
-      body: "Manrope",
-      colors: {
-        ink: "#1A241C",
-        paper: "#F3EDE1",
-        accent: "#3F6B4A",
-        mute: "#8A7A62",
-      },
-      trust: ["Design and install", "Drought-wise planting", "Seasonal care"],
-      services: ["Design", "Install", "Care"],
-    },
-  ],
 } as const;
 
 export const estimator = {
@@ -233,40 +103,37 @@ export const estimator = {
       id: "brand",
       name: "Brand + Vector Logo Kit",
       blurb: "Traced SVG pack, favicon, social and Google Business Profile cover, color and font guide.",
-      min: 350,
-      max: 500,
+      ...custom.brand,
       timeline: "4 to 6 days",
     },
     {
       id: "site",
       name: "Interactive Flagship Site",
-      blurb: "Custom Astro site, $0/mo hosting, working lead form, and a Before/After or quote estimator.",
-      min: 400,
-      max: 550,
+      blurb: "Custom site, $0/mo hosting, working lead form, and a Before/After or quote estimator.",
+      ...custom.site,
       timeline: "5 to 8 days",
     },
     {
       id: "seo",
       name: "Local SEO + AI Search Setup",
-      blurb: "Service and city pages, LocalBusiness schema, listing sync checklist, printable QR review card.",
-      min: 450,
-      max: 800,
+      blurb: "Service and city pages, business details search engines can read, listing sync checklist, printable QR review card.",
+      ...custom.seo,
       timeline: "4 to 7 days",
     },
     {
       id: "automation",
       name: "Workflow Automation",
-      blurb: "Starts with the $500 audit. Custom builds run $2,000 to $5,000 after the map is written.",
-      min: 500,
-      max: 5000,
+      blurb: `Starts with the ${price.automationAudit} audit. Custom builds run ${price.automationBuild} after the map is written.`,
+      min: fixed.automationAudit,
+      max: custom.automationBuild.max,
       timeline: "1 week audit, then 2 to 4 weeks",
     },
   ],
   packages: {
-    brandSiteMin: 750,
-    brandSiteMax: 1000,
-    authorityMin: 1200,
-    authorityMax: 1800,
+    brandSiteMin: custom.brandSite.min,
+    brandSiteMax: custom.brandSite.max,
+    authorityMin: custom.authority.min,
+    authorityMax: custom.authority.max,
     brandSiteTimeline: "About 10 to 14 days",
     authorityTimeline: "About 2 to 3 weeks",
   },
@@ -281,7 +148,7 @@ export const packages = {
     {
       id: "brand-site",
       name: "Brand + Flagship Site",
-      price: "$750 to $1,000",
+      price: price.brandSite,
       duration: "About 10 to 14 days",
       featured: true,
       badge: "A good place to start",
@@ -289,44 +156,142 @@ export const packages = {
       bullets: [
         "Vector-traced logo pack: SVG, PNG, favicon, social and Google Business Profile cover",
         "Extracted brand color and font guide",
-        "Custom interactive Astro site with $0/mo hosting",
+        "Custom interactive site with $0/mo hosting",
         "Interactive Before/After or live quote estimator",
         "Working lead form with instant email alerts",
       ],
-      need: "Brand + Flagship Site ($750 to $1,000)",
+      need: need.brandSite,
     },
     {
       id: "authority",
       name: "Full Local Authority",
-      price: "$1,200 to $1,800",
+      price: price.authority,
       duration: "About 2 to 3 weeks",
       featured: false,
       badge: "",
       body: "Everything in Brand + Flagship Site, plus the pages and markup that help a San Diego business get named on Google and in AI Search.",
       bullets: [
         "Everything in Brand + Flagship Site",
-        "Dedicated Service and City pages",
-        "LocalBusiness, Service, and FAQPage JSON-LD for Google and AI Search",
+        "A page for each service and city",
+        "Business details, services and questions marked up for Google and AI search",
         "Google Business Profile, Bing Places, and ChatGPT listing sync checklist",
         "Printable QR review card",
       ],
-      need: "Full Local Authority ($1,200 to $1,800)",
+      need: need.authority,
     },
     {
       id: "care",
       name: "Care Plan",
-      price: "$75 to $150/mo",
+      price: price.care,
       duration: "Month to month",
       featured: false,
       badge: "Optional",
-      body: "For owners who want the site and listings kept current after launch. Cancel whenever. Plenty of people never need this.",
+      body: "For owners who want the site and listings kept current after launch. One flat price. Cancel whenever.",
       bullets: [
         "Monthly photo and review updates",
         "Seasonal promos on the site",
         "Ongoing listing upkeep",
       ],
-      need: "Care Plan ($75 to $150/mo)",
+      need: need.care,
     },
+  ],
+} as const;
+
+/**
+ * Addresses of the combined pages. Leave one empty until that page is live:
+ * its tools then link to their own current pages. Once an address is filled in,
+ * every link in Selected work and Ready-made for trades switches to it.
+ * Example: "https://example.pages.dev/" (keep the slash at the end).
+ */
+export const pages = { trades: "", lab: "" };
+const onPage = (page: string, id: string, now: string) => (page ? `${page}#${id}` : now);
+
+export const work = {
+  label: "Selected work",
+  title: "Live work you can open and judge.",
+  intro: "One remodeling brand, four tools that follow a trade job from the first call to the closed books, and a lab for everything else I build.",
+  note: "These are studio builds, not client work. Ridgeview Remodeling is a demo brand.",
+  projects: [
+    {
+      name: "Ridgeview Remodeling",
+      status: "Demo brand",
+      tagline: "Logo, brand and website for a remodeler in East County San Diego.",
+      views: [
+        { shot: "ridgeview", label: "The front page", alt: "Ridgeview Remodeling front page with a 3D model of a finished house", href: "https://ridgeview-demo.pages.dev/", open: "Open the site" },
+        { shot: "ridgeview1", label: "Before and after rooms", alt: "Ridgeview Remodeling kitchen shown half before and half after", href: "https://ridgeview-demo.pages.dev/#services", open: "Open the site" },
+        { shot: "ridgeview2", label: "Price estimator", alt: "Ridgeview Remodeling estimator showing a price range for a kitchen", href: "https://ridgeview-demo.pages.dev/#estimate", open: "Open the site" },
+      ],
+    },
+    {
+      name: "Nifty Studio for the trades",
+      status: "Four tools",
+      tagline: "Answer the lead, follow up, ask for the review, then check the job cost.",
+      views: [
+        { shot: "trades1", label: "Instant Lead Response", about: "texts a missed caller back in seconds and sends you the name, job and city", alt: "Instant Lead Response: a missed call gets a text back while a clock counts the seconds", href: onPage(pages.trades, "reply", "https://igorcsis.github.io/instant-lead-response/"), open: "Try it" },
+        { shot: "trades2", label: "Lead Follow-up", about: "drafts follow-up texts and emails from your list of leads", alt: "Lead Follow-up: a written follow-up message on a clipboard", href: onPage(pages.trades, "follow-up", "https://igorcsis.github.io/lead-followup/"), open: "Try it" },
+        { shot: "trades3", label: "Review Ask", about: "asks a happy customer for a Google review while the job is still fresh", alt: "Review Ask: a gold star on a shelf above the review request steps", href: onPage(pages.trades, "review", "https://igorcsis.github.io/review-ask/"), open: "Try it" },
+        { shot: "trades4", label: "Job Cost Check", about: "compares closed jobs and points at the cost that does not fit", alt: "Job Cost Check: an open ledger with one dot for each closed job", href: onPage(pages.trades, "books", "https://igorcsis.github.io/job-cost-odd-one-out/"), open: "Try it" },
+      ],
+    },
+    {
+      name: "The Lab",
+      status: "Four tools",
+      tagline: "Four experiments that turned into working software. Each one runs in your browser.",
+      views: [
+        { shot: "lab1", label: "Scripture RAG", about: "answers a question and shows the exact lines the answer came from", alt: "Scripture RAG: a question answered with highlighted lines from an open book", href: onPage(pages.lab, "book", "https://igorcsis.github.io/scripture-rag/"), open: "Try it" },
+        { shot: "lab2", label: "NiftyStats", about: "turns a pasted table into charts and statistics you can check", alt: "NiftyStats: twenty rows of numbers on a clipboard beside a bar chart made of blocks", href: onPage(pages.lab, "stats", "https://igorcsis.github.io/niftystats/"), open: "Try it" },
+        { shot: "lab3", label: "PolicyGuard", about: "checks each log line against written rules and marks it alert, allow or ignore", alt: "PolicyGuard: a log line stopped at a gate and marked let it through", href: onPage(pages.lab, "gate", "https://igorcsis.github.io/policyguard/"), open: "Try it" },
+        { shot: "lab4", label: "Prompt Library", about: "shows how a strong prompt is built, layer by layer", alt: "Prompt Library: the nine layers of a prompt stacked on a shelf", href: onPage(pages.lab, "layers", "https://igorcsis.github.io/prompt-library/"), open: "Try it" },
+      ],
+    },
+  ],
+};
+
+/** Finished tools with a set scope and one price each. */
+export const readyMade = {
+  label: "Ready-made for trades",
+  title: "Two finished tools. One set price each.",
+  intro:
+    "These are already designed and built, so there is no range to guess at. I install them on top of Jobber or Housecall Pro and hand you the keys. Work drawn from scratch starts as a range, then a fixed quote.",
+  items: [
+    {
+      id: "instant-lead",
+      name: "Instant Lead Response",
+      price: price.instantLead,
+      hook: "The lead gets a text back while you are still on the job.",
+      bullets: ["Missed-call text-back", "One qualifying question on your form", "Name, job, city and urgency on your phone"],
+      need: need.instantLead,
+      cta: "Get lead response",
+      demo: onPage(pages.trades, "reply", "https://igorcsis.github.io/instant-lead-response/"),
+      featured: false,
+    },
+    {
+      id: "trades-pair",
+      name: "Both, installed together",
+      price: price.tradesPair,
+      hook: `From the first call to the Google review. ${price.pairSaving} less than buying them apart.`,
+      bullets: ["Everything in Instant Lead Response", "Everything in Review Ask", "One install, one person to call"],
+      need: need.tradesPair,
+      cta: "Get both",
+      demo: "",
+      featured: true,
+    },
+    {
+      id: "review-ask",
+      name: "Review Ask",
+      price: price.reviewAsk,
+      hook: "Ask for the review while the good work is still fresh.",
+      bullets: ["Your branded page and real Google review link", "Text and email in your wording", "A reminder only if the link was never tapped"],
+      need: need.reviewAsk,
+      cta: "Get Review Ask",
+      demo: onPage(pages.trades, "review", "https://igorcsis.github.io/review-ask/"),
+      featured: false,
+    },
+  ],
+  terms: [
+    { k: "How you pay", v: "Half to start. Half when it is live and sending, not before." },
+    { k: "After that", v: `Nothing you have to pay me. Support is optional at ${price.care}, month to month.` },
+    { k: "Yours to cover", v: "Your own text messaging usage, and Jobber or Housecall Pro if you use them." },
   ],
 } as const;
 
@@ -339,7 +304,7 @@ export const automation = {
     {
       step: "01",
       name: "Automation audit",
-      price: "$500",
+      price: price.automationAudit,
       duration: "About one week",
       body: "I sit with you and your team, watch how the work actually gets done, and write it down. You get a map of every repetitive workflow, an honest estimate of the hours it burns, and a ranked list of what to automate first with a fixed price on each item.",
       bullets: [
@@ -347,12 +312,12 @@ export const automation = {
         "Fixed prices on every recommendation",
         "Credited toward your first build",
       ],
-      need: "The $500 automation audit",
+      need: need.audit,
     },
     {
       step: "02",
       name: "Custom automation build",
-      price: "$2,000 to $5,000",
+      price: price.automationBuild,
       duration: "Usually two to four weeks",
       body: "Pick an item off the audit and I build it. Fixed quote agreed before I start. You see working software every week. At handover you get the code, the documentation, and a walkthrough.",
       bullets: [
@@ -360,160 +325,37 @@ export const automation = {
         "Working software demoed weekly",
         "You own the code and the repository",
       ],
-      need: "A custom automation build",
+      need: need.build,
     },
   ],
-} as const;
-
-export const work = {
-  label: "Selected work",
-  title: "Live work you can open and judge.",
-  intro:
-    "Live builds you can open on your phone. The contractor pieces follow one job from the first call to the final invoice.",
-  note: "These are studio showcases and live tools, not client case studies. Ridgeview Remodeling is a demo brand. Instant Lead Response, Review Ask, and Job Cost Odd-One-Out are labeled demos on their own pages. Nothing here invents a testimonial or a revenue number.",
-  projects: [
-    {
-      name: "Ridgeview Remodeling",
-      tagline: "Brand and lead-capture site for an East County remodeler",
-      status: "Demo brand",
-      tone: "demo",
-      summary:
-        "Vector mark, extracted palette, honest price ranges, and a quote form that actually delivers. The front of the same lead loop the other contractor pieces pick up.",
-      image: "images/work/ridgeview.webp",
-      imageAlt: "Homepage preview of the Ridgeview Remodeling studio showcase",
-      links: [
-        { label: "Open the demo", href: "https://ridgeview-demo.pages.dev/", external: true },
-        { label: "Read the code", href: "https://github.com/IgorCSIS/ridgeview-remodeling-demo", external: true },
-      ],
-      featured: true,
-    },
-    {
-      name: "Instant Lead Response",
-      tagline: "Instant customer reply and owner SMS notify for trades",
-      status: "Demo",
-      tone: "demo",
-      summary:
-        "A click-through demo paced to the real clock. The lead lands, the customer gets a text back, and the owner's phone buzzes with the job. Demo only. Nothing is sent.",
-      image: "images/work/instant-lead.webp",
-      imageAlt: "Homepage preview of the Instant Lead Response demo",
-      links: [
-        { label: "Open the demo", href: "https://igorcsis.github.io/instant-lead-response/", external: true },
-        { label: "Read the code", href: "https://github.com/IgorCSIS/instant-lead-response", external: true },
-      ],
-      featured: false,
-    },
-    {
-      name: "Lead Follow-up",
-      tagline: "Same-day text and email drafts for contractor leads",
-      status: "Live tool",
-      tone: "live",
-      summary:
-        "A free browser tool that turns a CSV of leads into a ready-to-send text and email for each one. No account, no API key, and the list never leaves the device.",
-      image: "images/work/lead-followup.webp",
-      imageAlt: "Homepage preview of the Lead Follow-up browser tool",
-      links: [
-        { label: "Open the tool", href: "https://igorcsis.github.io/lead-followup/", external: true },
-        { label: "Read the code", href: "https://github.com/IgorCSIS/lead-followup", external: true },
-      ],
-      featured: false,
-    },
-    {
-      name: "Review Ask",
-      tagline: "The after-job Google review ask for trades",
-      status: "Demo",
-      tone: "demo",
-      summary:
-        "One short message after the job, a reminder only if the link was never tapped, and a thank-you after it is. Nothing is offered for a review. Demo only. Nothing is sent.",
-      image: "images/work/review-ask.webp",
-      imageAlt: "Homepage preview of the Review Ask demo",
-      links: [
-        { label: "Open the demo", href: "https://igorcsis.github.io/review-ask/", external: true },
-        { label: "Read the code", href: "https://github.com/IgorCSIS/review-ask", external: true },
-      ],
-      featured: false,
-    },
-    {
-      name: "Job Cost Odd-One-Out",
-      tagline: "The closed-job cost check for trades",
-      status: "Demo",
-      tone: "demo",
-      summary:
-        "Two dozen made-up closed jobs. One button finds the job sitting farthest from the pack and names the line that put it there, in two plain sentences.",
-      image: "images/work/job-cost.webp",
-      imageAlt: "Homepage preview of the Job Cost Odd-One-Out demo",
-      links: [
-        { label: "Open the demo", href: "https://igorcsis.github.io/job-cost-odd-one-out/", external: true },
-        { label: "Read the code", href: "https://github.com/IgorCSIS/job-cost-odd-one-out", external: true },
-      ],
-      featured: false,
-    },
-    {
-      name: "NiftyStats",
-      tagline: "Statistics in the browser, no install",
-      status: "Live",
-      tone: "live",
-      summary:
-        "Real Python in the browser tab. Load a file, run the test, read the output. Nothing gets uploaded because nothing leaves the machine.",
-      image: "images/work/niftystats.webp",
-      imageAlt: "Homepage preview of NiftyStats, statistics in the browser",
-      links: [
-        { label: "Open NiftyStats", href: "https://igorcsis.github.io/niftystats/", external: true },
-      ],
-      featured: false,
-    },
-    {
-      name: "MASTER Prompt Library",
-      tagline: "A working library of prompts used in client builds",
-      status: "Live",
-      tone: "live",
-      summary:
-        "A career-grade prompt library built on the MASTER framework. Open it, search it, and use the prompts. This is a live tool, not a PDF sitting in a folder.",
-      image: "images/work/prompt-library.webp",
-      imageAlt: "Homepage preview of the MASTER Prompt Library",
-      links: [
-        { label: "Open the library", href: "https://igorcsis.github.io/prompt-library/", external: true },
-      ],
-      featured: false,
-    },
-  ],
-  also: {
-    title: "Also built",
-    items: [
-      { name: "NiftyVid", note: "Video generation tooling and pipelines" },
-      { name: "PolicyGuard", note: "Defensive log classifier compiled into a DFA" },
-    ],
-  },
 } as const;
 
 export const about = {
   label: "About",
   title: "I ran stores before I wrote software. It shows.",
+  lead: "I spent years operating mattress stores. Payroll, inventory, vendors, the daily reports, the month that goes sideways because one number was typed wrong on a Tuesday.",
   paragraphs: [
-    "I spent years operating mattress stores. Payroll, inventory, vendors, the daily reports, the month that goes sideways because one number was typed wrong on a Tuesday. I know what a weak brand and a slow week cost a small business because I paid for both.",
-    "Now I draw the mark, build the site, and write the software that removes the busywork. Vector logos and interactive Astro sites for the public face. Python when the office is the bottleneck. I study Applied AI at Grossmont and I am based in El Cajon.",
-    "I work with people directly. No account manager, no handoff to a junior you never met. You talk to the person building it, which is why the quotes are fixed and the timelines are short.",
+    "I know what a weak brand and a slow week cost a small business, because I paid for both. Now I draw the logo, build the website and write the software that takes the busywork off your desk.",
+    "You work with me directly. No account manager, and no handoff to someone you never met. That is why quotes are fixed and timelines are short.",
   ],
   facts: [
     { k: "Based in", v: "El Cajon, California" },
+    { k: "Works with", v: "Small businesses in San Diego, and clients anywhere" },
     { k: "Languages", v: "English, Portuguese, Spanish" },
     { k: "Studying", v: "Applied AI at Grossmont College" },
-    { k: "Works with", v: "Small businesses in San Diego and clients anywhere, remote" },
     { k: "Reply time", v: "Within one business day" },
-  ],
-  stack: [
-    "Vector logos",
-    "Astro",
-    "Local SEO",
-    "JSON-LD",
-    "Python",
-    "TypeScript",
-    "Automation",
   ],
 } as const;
 
 export const faq = {
   label: "Questions",
   title: "The things people ask before they write.",
+  /** One drawer per group. The numbers are how many questions each drawer holds, in order. */
+  drawers: [
+    { name: "The work", count: 5 },
+    { name: "Process", count: 3 },
+    { name: "Working together", count: 4 },
+  ],
   items: [
   {
     "q": "What do you build for local businesses?",
@@ -521,7 +363,7 @@ export const faq = {
   },
   {
     "q": "How much does a website or brand cost?",
-    "a": "A Brand + Vector Logo Kit is $350 to $500. An Interactive Flagship Site is $400 to $550. Most owners pick Brand + Flagship Site at $750 to $1,000. Full Local Authority is $1,200 to $1,800. You get a fixed quote before any work starts."
+    "a": `A Brand + Vector Logo Kit is ${price.brand}. An Interactive Flagship Site is ${price.site}. Together they are ${price.brandSite}, less than buying them apart. Full Local Authority is ${price.authority}. You get a fixed quote before any work starts. Ready-made tools for trades have one set price, from ${price.reviewAsk}.`
   },
   {
     "q": "Are the projects on this site client work?",
@@ -549,7 +391,7 @@ export const faq = {
   },
   {
     "q": "Do I own what you build, and what do I pay each month?",
-    "a": "Yes, you own it. Logo files, site code, repository and documentation all transfer to you at handover. Hosting can sit on GitHub Pages or Cloudflare Pages at $0/mo. There is no license to keep paying. The Care Plan at $75 to $150/mo is optional, and you can cancel whenever."
+    "a": `Yes, you own it. Logo files, site code, repository and documentation all transfer to you at handover. Hosting can sit on GitHub Pages or Cloudflare Pages at $0/mo. There is no license to keep paying. The Care Plan at ${price.care} is optional, and you can cancel whenever.`
   },
   {
     "q": "Who is this not for?",
@@ -561,7 +403,7 @@ export const faq = {
   },
   {
     "q": "Do you still automate office work?",
-    "a": "Yes. Automation starts with a $500 audit that is credited toward the first build. Custom builds run $2,000 to $5,000 after the map is written. You own the code and the repository at handover."
+    "a": `Yes. Automation starts with a ${price.automationAudit} audit that is credited toward the first build. Custom builds run ${price.automationBuild} after the map is written. You own the code and the repository at handover.`
   }
 ],
 } as const;
@@ -571,17 +413,7 @@ export const contact = {
   title: "Tell me what the business needs to look like, or what is eating the week.",
   intro:
     "A short note is enough. I read everything myself and reply within one business day. If it looks like a fit, your fixed quote comes back in writing within one business day. Want to talk it through? A short call is optional.",
-  needs: [
-    "Brand + Flagship Site ($750 to $1,000)",
-    "Full Local Authority ($1,200 to $1,800)",
-    "Care Plan ($75 to $150/mo)",
-    "Brand + Vector Logo Kit",
-    "Interactive Flagship Site",
-    "Local SEO + AI Search Setup",
-    "The $500 automation audit",
-    "A custom automation build",
-    "Not sure yet, want to talk it through",
-  ],
+  needs: Object.values(need),
   steps: [
     { n: "01", text: "You send a short note. I read it within one business day." },
     { n: "02", text: "You get a fixed quote in writing within one business day. Want to talk it through? A short call is optional." },
@@ -618,24 +450,35 @@ export const contact = {
 export const brandingPage = {
   title: "Brand Identity and Vector Logo Design | Nifty Studio",
   description:
-    "Vector logo kits and brand identity for small businesses in San Diego and remote. SVG, PNG, favicon, social covers and a color and font guide. $350 to $500.",
+    `Vector logo kits and brand identity for small businesses in San Diego and remote. SVG, PNG, favicon, social covers and a color and font guide. ${price.brand}.`,
   eyebrow: "Brand identity",
   headline: "A logo that holds at favicon size and on a truck door.",
   answer:
-    "Igor Lima of Nifty Studio draws and vector-traces logos for small businesses in San Diego and for clients anywhere. A Brand + Vector Logo Kit ($350 to $500) includes SVG, PNG, favicon, social and Google Business Profile covers, plus an extracted color and font guide. Most owners pair it with a flagship site in the $750 to $1,000 range.",
+    `I draw logos and brands for small businesses in San Diego and for clients anywhere. A Brand + Vector Logo Kit is ${price.brand} and takes 4 to 6 days.`,
+  cta: "Ask about a brand",
   sections: [
     {
       title: "What you get",
-      body: "A traced vector mark, a small lockup system, and files named so a printer, a sign shop, and a website can all use them. No mystery folder of flattened screenshots.",
+      body: "Your logo as SVG and PNG, a favicon, social and Google Business Profile covers, and a color and font guide. Files are named so a printer, a sign shop and a website can all use them.",
     },
     {
-      title: "How the tracing works",
-      body: "If you already have a sketch, a photo of a truck magnet, or a fuzzy PNG, I rebuild it as clean SVG paths. You see the raw mark and the traced mark side by side before anything else is designed.",
+      title: "If you already have a logo",
+      body: "Send the sketch, the fuzzy PNG or a photo of the truck magnet. I redraw it as clean vector lines, and you see the old one and the new one side by side before anything else is designed.",
     },
     {
       title: "Where it goes next",
-      body: "The same palette and type pairing become the flagship site, the Google Business Profile cover, and the social cards. Full Local Authority adds service pages, city pages, and schema so search engines can quote the business accurately.",
+      body: "The same colors and type become your website, your Google Business Profile cover and your social cards, so people recognize you wherever they find you.",
     },
+  ],
+  offers: [
+    { name: "Brand + Vector Logo Kit", price: price.brand, time: "4 to 6 days", body: "The full logo pack with the color and font guide." },
+    { name: "Brand + Flagship Site", price: price.brandSite, time: "About 10 to 14 days", body: "The logo kit and a custom website together, for less than buying them apart." },
+  ],
+  faq: [
+    { q: "How much does a logo cost?", a: `The Brand + Vector Logo Kit is ${price.brand}. You see the range first, then you get one fixed price in writing before any work starts.` },
+    { q: "Can you redraw a logo I already have?", a: "Yes. A photo, a sketch or a small image is enough. I redraw it as a vector, so it stays sharp at any size." },
+    { q: "Do I own the logo?", a: "Yes. Every file is yours at handover, with no license to keep paying." },
+    { q: "Do you work with businesses outside San Diego?", a: "Yes. I work remotely with clients across the US and in other countries, in English, Portuguese and Spanish." },
   ],
 } as const;
 
@@ -644,21 +487,33 @@ export const websitesPage = {
   description:
     "Custom interactive websites for small businesses, built in San Diego for clients anywhere. Lead forms, local SEO and AI Search setup, $0/mo hosting.",
   eyebrow: "Interactive websites",
-  headline: "A site a local owner can send, and a search engine can read.",
+  headline: "A website people enjoy using, and call from.",
   answer:
-    "Igor Lima of Nifty Studio builds custom interactive websites for small businesses in San Diego and for clients anywhere. A Brand + Flagship Site runs $750 to $1,000 and includes a working lead form, $0/mo hosting, and an interactive Before/After or quote estimator. Full Local Authority runs $1,200 to $1,800 and adds service pages, city pages, and LocalBusiness schema for Google and AI search.",
+    `I design and build custom websites for small businesses in San Diego and for clients anywhere. An Interactive Flagship Site is ${price.site} and takes 5 to 8 days.`,
+  cta: "Ask about a website",
   sections: [
     {
-      title: "What the site has to do",
-      body: "Say what the business does, where it works, what it costs in honest ranges, and how to ask for a quote. The Ridgeview Remodeling showcase is the public example of that pattern, labeled as a demo brand.",
+      title: "What it has to do",
+      body: "Say what you do, where you work and what it costs, then make it easy to ask for a quote. Every site comes with a working lead form that emails you right away.",
     },
     {
-      title: "How it is built",
-      body: "Static Astro, very little JavaScript, and hosting on GitHub Pages or Cloudflare Pages. The contact form posts to Web3Forms and lands in the studio inbox. You own the repository at handover.",
+      title: "Something to touch",
+      body: "A before and after slider, a live quote estimator, a model that turns. Each site gets one that fits the business, like the 3D house on the Ridgeview demo.",
     },
     {
-      title: "Search and AI Search",
-      body: "Titles, descriptions, canonical URLs, Open Graph, and JSON-LD are part of the build, not a later add-on. Full Local Authority adds Service and City pages plus a listing sync checklist for Google Business Profile, Bing Places, and ChatGPT.",
+      title: "Easy to find, cheap to keep",
+      body: "Pages load fast and are written so Google and AI search can read them. Hosting can be $0 a month, and the code is yours at handover.",
     },
+  ],
+  offers: [
+    { name: "Interactive Flagship Site", price: price.site, time: "5 to 8 days", body: "A custom website with a working lead form and one interactive piece." },
+    { name: "Brand + Flagship Site", price: price.brandSite, time: "About 10 to 14 days", body: "The site and a logo kit together, for less than buying them apart." },
+    { name: "Full Local Authority", price: price.authority, time: "About 2 to 3 weeks", body: "Both of those, plus service and city pages that help people find you on Google and in AI search." },
+  ],
+  faq: [
+    { q: "How much does a website cost?", a: `An Interactive Flagship Site is ${price.site}. With a logo and brand it is ${price.brandSite}. You get one fixed price in writing before any work starts.` },
+    { q: "How long does it take?", a: "A site on its own takes 5 to 8 days. A brand and a site together take about 10 to 14 days." },
+    { q: "Will people find me on Google and in AI search?", a: `Every site is built so search engines can read it. Full Local Authority, ${price.authority}, adds service and city pages, business details in the format search engines use, and a checklist for your listings. Nobody can honestly promise a ranking.` },
+    { q: "What do I pay each month?", a: `Nothing you have to pay me. Hosting can sit on a free plan. The Care Plan at ${price.care} is optional, and you can cancel whenever.` },
   ],
 } as const;

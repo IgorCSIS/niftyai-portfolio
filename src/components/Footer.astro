@@ -4,10 +4,10 @@ import { homeHash, withBase } from "../lib/paths";
 ---
 
 <footer class="border-t border-white/10 bg-[#090807] py-14 text-[#F7F3EB]">
-  <div class="mx-auto max-w-6xl px-5 sm:px-6">
+  <div class="page-wrap">
     <div class="grid gap-10 md:grid-cols-3">
       <div>
-        <a href={withBase()} class="font-display text-lg font-bold tracking-tight text-[#F7F3EB]">
+        <a href={withBase()} class="font-display text-lg font-semibold tracking-tight text-[#F7F3EB]">
           Nifty Studio
         </a>
         <p class="mt-3 max-w-sm text-sm leading-relaxed text-[var(--ink-2)]">
@@ -17,7 +17,7 @@ import { homeHash, withBase } from "../lib/paths";
       </div>
 
       <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-[var(--ink-2)]">Sections</p>
+        <p class="foot-h text-[17px] font-semibold text-[var(--ink-1)]">Sections</p>
         <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--ink-2)]">
           <li><a href={homeHash("work")} class="hover:text-[#FF4D1A]">Work</a></li>
           <li><a href={homeHash("services")} class="hover:text-[#FF4D1A]">Services</a></li>
@@ -32,9 +32,7 @@ import { homeHash, withBase } from "../lib/paths";
       <div>
         <a
           href={homeHash("contact")}
-          class="inline-flex min-h-[44px] items-center rounded-full bg-[#FF4D1A] px-5 py-2.5 text-sm font-semibold text-[#090807] transition hover:bg-[#ff6638]"
-        >
-          Get a fixed quote
+          class="ns-key"><span>Get a fixed quote</span>
         </a>
         <p class="mt-4 text-sm text-[var(--ink-2)]">
           <a href={`mailto:${site.email}`} class="hover:text-[#FF4D1A]">{site.email}</a>. El Cajon, California.
@@ -48,7 +46,7 @@ import { homeHash, withBase } from "../lib/paths";
 
     <div class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-[var(--ink-2)] sm:flex-row sm:items-center sm:justify-between">
       <p>Made in El Cajon. Working worldwide. Fixed quotes, and you own what I build.</p>
-      <p>© 2026 Igor Lima. Nifty Studio.</p>
+      <p>© {new Date().getFullYear()} Igor Lima. Nifty Studio.</p>
     </div>
   </div>
 </footer>

@@ -1,52 +1,15 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import { websitesPage, packages } from "../data/site";
-import { homeHash, withBase } from "../lib/paths";
-import pageJsonLd from "../data/jsonld-websites.json";
+import ServicePage from "../components/ServicePage.astro";
+import { websitesPage as page } from "../data/site";
+import base from "../data/jsonld-websites.json";
+
+const faq = {
+  "@type": "FAQPage",
+  "@id": "https://niftystudio.pages.dev/websites/#faq",
+  mainEntity: page.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
 ---
-
-<Layout extraJsonLd={pageJsonLd} title={websitesPage.title} description={websitesPage.description}>
-  <section class="relative overflow-hidden pb-16 pt-[calc(var(--header-h)+3.5rem)] lg:pb-24">
-    <div class="grid-field" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-3xl px-5 sm:px-6">
-      <p class="label" data-hero-fade>{websitesPage.eyebrow}</p>
-      <h1 class="t-display mt-6 text-bone-50" data-split>{websitesPage.headline}</h1>
-      <p class="t-lead mt-7" data-hero-fade>{websitesPage.answer}</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-hero-fade>
-        <a href={homeHash("contact")} class="btn btn-primary">Get a fixed quote</a>
-        <a href={withBase("branding/")} class="btn btn-ghost">See branding work</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="relative pb-section lg:pb-section-lg">
-    <div class="mx-auto grid max-w-6xl gap-4 px-5 sm:px-6 lg:grid-cols-3">
-      {
-        websitesPage.sections.map((section) => (
-          <article class="surface p-7">
-            <h2 class="t-h3 text-bone-50">{section.title}</h2>
-            <p class="mt-4 text-[0.97rem] leading-relaxed text-mist-200">{section.body}</p>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="relative pb-section lg:pb-section-lg">
-    <div class="mx-auto max-w-6xl px-5 sm:px-6">
-      <div class="grid gap-4 lg:grid-cols-2">
-        <article class="surface p-8">
-          <p class="label">{packages.items[0].name}</p>
-          <p class="mt-4 font-display text-3xl font-bold text-signal-400">{packages.items[0].price}</p>
-          <p class="mt-4 text-mist-200">{packages.items[0].body}</p>
-        </article>
-        <article class="surface p-8">
-          <p class="label">{packages.items[1].name}</p>
-          <p class="mt-4 font-display text-3xl font-bold text-signal-400">{packages.items[1].price}</p>
-          <p class="mt-4 text-mist-200">{packages.items[1].body}</p>
-        </article>
-      </div>
-      <a href={homeHash("contact")} class="btn btn-primary mt-8">Ask about a site</a>
-    </div>
-  </section>
+<Layout extraJsonLd={{ "@graph": [...base["@graph"], faq] }} title={page.title} description={page.description} includeFaq={false}>
+  <ServicePage page={page} kind="websites" other="branding/" otherLabel="See branding work" />
 </Layout>

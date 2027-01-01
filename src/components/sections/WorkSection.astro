@@ -1,379 +1,226 @@
 ---
-// Selected Work v3: one large optical glass slab holding a sharp, real capture of the live project.
+import { work } from "../../data/site";
+// Selected work: real captures of the live projects on a modelled bronze display.
+const slides = work.projects.flatMap((p, g) => p.views.map((v) => ({ ...v, g, name: p.name })));
+const first = work.projects.map((_, g) => slides.findIndex((v) => v.g === g));
+const B = "/images/sections/work/v3";
+const set = (key: string, kind: "d" | "m") => (kind === "m" ? [480, 780, 1170] : [960, 1440, 1920, 2880]).map((w) => `${B}/${key}-${kind}-${w}.avif ${w}w`).join(", ");
+const wide = "(max-width: 899px) 70vw, 56vw";
 ---
 <div class="ns-sec ns-work">
   <section class="wv" id="work" aria-labelledby="ns-work-title">
-    <div class="wv-inner">
-      <div class="wv-copy">
-        <div class="wv-head">
-          <p class="label">Selected work</p>
-          <h2 class="title" id="ns-work-title">Live work you can open and judge.</h2>
-          <p class="intro">Live builds you can open on your phone. The contractor pieces follow one job from the first call to the final invoice.</p>
-        </div>
+    <header class="wv-head">
+      <p class="label">{work.label}</p>
+      <h2 class="title" id="ns-work-title">{work.title}</h2>
+      <p class="intro">{work.intro}</p>
+    </header>
 
-        <div class="wv-feature" id="ns-work-feature" aria-live="polite">
-          <p class="pmeta"><span id="ns-work-count">01 / 07</span><span class="status" id="ns-work-status">Demo brand</span></p>
-          <h3 class="pname" id="ns-work-name">Ridgeview Remodeling</h3>
-          <p class="ptag" id="ns-work-tag">Brand and lead-capture site for an East County remodeler</p>
-          <div class="plinks" id="ns-work-links">
-            <a class="primary" href="https://ridgeview-demo.pages.dev/" target="_blank" rel="noopener noreferrer">Open the demo</a>
-            <a class="secondary" href="https://github.com/IgorCSIS/ridgeview-remodeling-demo" target="_blank" rel="noopener noreferrer">Read the code</a>
-          </div>
-        </div>
-
-        <ol class="wv-index" id="ns-work-index" aria-label="Choose a project">
-          <li><button type="button" data-i="0" aria-pressed="true"><span class="n">01</span><span class="t">Ridgeview Remodeling</span></button></li>
-          <li><button type="button" data-i="1" aria-pressed="false"><span class="n">02</span><span class="t">Instant Lead Response</span></button></li>
-          <li><button type="button" data-i="2" aria-pressed="false"><span class="n">03</span><span class="t">Lead Follow-up</span></button></li>
-          <li><button type="button" data-i="3" aria-pressed="false"><span class="n">04</span><span class="t">Review Ask</span></button></li>
-          <li><button type="button" data-i="4" aria-pressed="false"><span class="n">05</span><span class="t">Job Cost Check</span></button></li>
-          <li><button type="button" data-i="5" aria-pressed="false"><span class="n">06</span><span class="t">NiftyStats</span></button></li>
-          <li><button type="button" data-i="6" aria-pressed="false"><span class="n">07</span><span class="t">MASTER Prompt Library</span></button></li>
-        </ol>
-      </div>
-
-      <div class="wv-stage" id="ns-work-stage">
-        <div class="wv-glow" aria-hidden="true"></div>
-        <div class="slab" id="ns-work-slab">
-          <span class="slab-side" aria-hidden="true"></span>
-                    <div class="slab-face">
-            <a class="screen" id="ns-work-screen" href="https://ridgeview-demo.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open the demo: Ridgeview Remodeling">
+    <div class="wv-stage" id="ns-work-stage">
+      <picture>
+        <source media="(max-width: 899px)" srcset="/images/sections/work/stand-phone.webp" width="1320" height="2540">
+        <img class="wv-plate" src="/images/sections/work/stand-2400.webp" srcset="/images/sections/work/stand-1400.webp 1400w, /images/sections/work/stand-2400.webp 2400w" sizes="72vw" width="2400" height="1892" alt="" loading="lazy" decoding="async">
+      </picture>
+      <div class="wv-mirror" aria-hidden="true"><div class="wv-reel"></div></div>
+      <div class="wv-screen">
+        <div class="wv-reel" id="ns-work-reel">
+          {slides.map((v, i) => (
+            <a class="wv-slide" href={v.href} target="_blank" rel="noopener noreferrer" aria-label={`${v.open}: ${v.label}`} inert={i > 0}>
               <picture>
-                <source media="(max-width: 899px)" type="image/avif" srcset="/images/sections/work/v3/ridgeview-m-480.avif 480w, /images/sections/work/v3/ridgeview-m-780.avif 780w, /images/sections/work/v3/ridgeview-m-1170.avif 1170w" sizes="(max-width: 899px) 78vw, 60vw">
-                <source media="(max-width: 899px)" type="image/webp" srcset="/images/sections/work/v3/ridgeview-m-480.webp 480w, /images/sections/work/v3/ridgeview-m-780.webp 780w, /images/sections/work/v3/ridgeview-m-1170.webp 1170w" sizes="(max-width: 899px) 78vw, 60vw">
-                <source type="image/avif" srcset="/images/sections/work/v3/ridgeview-d-960.avif 960w, /images/sections/work/v3/ridgeview-d-1440.avif 1440w, /images/sections/work/v3/ridgeview-d-1920.avif 1920w, /images/sections/work/v3/ridgeview-d-2880.avif 2880w" sizes="(max-width: 899px) 78vw, 58vw">
-                <img id="ns-work-img" src="/images/sections/work/v3/ridgeview-d-1440.webp" srcset="/images/sections/work/v3/ridgeview-d-960.webp 960w, /images/sections/work/v3/ridgeview-d-1440.webp 1440w, /images/sections/work/v3/ridgeview-d-1920.webp 1920w, /images/sections/work/v3/ridgeview-d-2880.webp 2880w" sizes="(max-width: 899px) 78vw, 58vw" width="2880" height="1800" alt="Homepage preview of the Ridgeview Remodeling studio showcase" loading="lazy" decoding="async" draggable="false">
+                <source media="(max-width: 899px)" type="image/avif" srcset={set(v.shot, "m")} sizes={wide}>
+                <source media="(max-width: 899px)" type="image/webp" srcset={`${B}/${v.shot}-m-780.webp`}>
+                <source type="image/avif" srcset={set(v.shot, "d")} sizes={wide}>
+                <img src={`${B}/${v.shot}-d-1440.webp`} width="2880" height="1800" alt={v.alt} loading="lazy" decoding="async" draggable="false">
               </picture>
-              <span class="screen-next" id="ns-work-next" aria-hidden="true"></span>
             </a>
-            <span class="glass-tint" aria-hidden="true"></span>
-            <span class="glass-sheen" aria-hidden="true"></span>
-            <span class="glass-edge" aria-hidden="true"></span>
-          </div>
+          ))}
         </div>
-        <div class="slab-shadow" aria-hidden="true"></div>
-        <div class="slab-reflect" aria-hidden="true" id="ns-work-reflect"></div>
-      </div>
-
-      <div class="also" id="ns-work-also">
-        <p class="also-title">Also built</p>
-        <ul>
-          <li><b>NiftyVid</b><span> / Video generation tooling and pipelines</span></li>
-          <li><b>PolicyGuard</b><span> / Defensive log classifier compiled into a DFA</span></li>
-        </ul>
-        <p class="ns-work-demo-note">Studio demos and live tools, not client case studies. Ridgeview Remodeling is a demo brand.</p>
       </div>
     </div>
-    <div class="film-grain" aria-hidden="true"></div>
+
+    <ol class="wv-list" id="ns-work-index" aria-label="Projects">
+      {work.projects.map((p, g) => (
+        <li class:list={{ on: g === 0 }}>
+          <button type="button" class="row" aria-expanded={g === 0 ? "true" : "false"} aria-controls={`ns-work-p${g}`}><span>{p.name}</span><i>{p.status}</i></button>
+          <div class="more" id={`ns-work-p${g}`}><div>
+            <p>{p.tagline}</p>
+            <ul class="views">
+              {p.views.map((v, k) => (
+                <li>
+                  <button type="button" data-view={first[g] + k} aria-pressed={g === 0 && k === 0 ? "true" : "false"}>{v.label}</button>
+                  <a class="tlink" href={v.href} target="_blank" rel="noopener noreferrer">{v.open}<span class="sr-only">: {v.label}</span></a>
+                </li>
+              ))}
+            </ul>
+          </div></div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="wv-also">
+      <p class="note">{work.note}</p>
+    </div>
   </section>
 </div>
 
-<style is:global>
-  .ns-work { --stage: #090807; --vermilion: #FF4D1A; background: #090807; color: var(--ink-1); font-family: "Satoshi"; -webkit-font-smoothing: antialiased; }
-  .ns-work *, .ns-work *::before, .ns-work *::after { box-sizing: border-box; }
-  .ns-work .wv { position: relative; isolation: isolate; overflow: hidden; background: var(--stage); scroll-margin-top: 96px; }
-  .ns-work .wv-inner {
-    position: relative; z-index: 2;
-    max-width: 1560px; margin: 0 auto;
-    padding: clamp(112px, 13vh, 150px) clamp(24px, 5vw, 80px) clamp(56px, 7vh, 88px);
-    display: grid;
-    grid-template-columns: minmax(300px, 0.62fr) minmax(0, 1.38fr);
-    grid-template-areas: "copy stage" "also stage";
-    column-gap: clamp(32px, 4vw, 72px);
-    row-gap: 28px;
-    align-items: start;
+<style>
+  .ns-work { background: var(--stage); color: var(--ink-1); overflow: clip; }
+  .wv {
+    position: relative; max-width: 1920px; margin: 0 auto; padding: 132px var(--page-gutter) clamp(48px, 5vw, 88px);
+    display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); grid-template-rows: auto auto 1fr auto; column-gap: 0;
   }
-  .ns-work .wv-copy { grid-area: copy; display: flex; flex-direction: column; gap: clamp(26px, 3.4vh, 40px); padding-top: 4px; }
-  .ns-work .wv-stage { grid-area: stage; position: relative; align-self: center; padding: 10px 26px 0 0; }
-  .ns-work .also { grid-area: also; align-self: end; }
+  .wv > * { grid-column: 1; }
+  .title { margin: 0; max-width: 11ch; }
+  .label { margin: 0 0 14px; }
+  .intro { margin: 18px 0 0; max-width: 34ch; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
 
-  .ns-work .label { display: inline-flex; align-items: center; gap: 0.65rem; margin: 0; font-family: "Geist Mono"; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vermilion); }
-  .ns-work .label::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; opacity: 0.8; }
-  .ns-work h2.title { margin: 14px 0 0; font-family: "Clash Display"; font-weight: 600; font-size: clamp(34px, 3.3vw, 54px); line-height: 1.04; letter-spacing: -0.02em; color: var(--ink-1); text-wrap: balance; }
-  .ns-work .intro { margin: 14px 0 0; max-width: 34ch; color: var(--ink-2); font-size: clamp(15px, 1.1vw, 17px); line-height: 1.55; text-wrap: pretty; }
+  /* The stand is one render. The live capture sits exactly in its screen. */
+  .wv > .wv-stage {
+    --l: 12.808%; --t: 16.25%; --w: 78.818%; --h: 62.5%;
+    grid-column: 2; grid-row: 1 / 4; position: relative; align-self: start; aspect-ratio: 2400 / 1892; margin: -92px calc(var(--page-gutter) * -1) 0 -2%;
+  }
+  .wv-plate {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    mask-image: linear-gradient(90deg, transparent, #000 13%), linear-gradient(180deg, transparent, #000 14%, #000 84%, transparent); mask-composite: intersect;
+  }
+  .wv-screen { position: absolute; left: var(--l); top: var(--t); width: var(--w); height: var(--h); overflow: hidden; border-radius: 1.15cqw; container-type: inline-size; background: #0b0a09; box-shadow: 0 0 0 1px #050404; }
+  .wv-reel { position: absolute; inset: 0; display: flex; transform: translateX(calc(var(--i, 0) * -100%)); transition: transform 720ms cubic-bezier(0.62, 0.02, 0.16, 1); }
+  .wv-slide { flex: 0 0 100%; display: block; height: 100%; border-right: 0; }
+  .wv-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .wv-slide:focus-visible { outline: 3px solid var(--vermilion-mid); outline-offset: -3px; }
+  /* The same reel, upside down in the polished desk. */
+  .wv-mirror {
+    position: absolute; left: var(--l); width: var(--w); top: 88.6%; height: 12%; overflow: hidden; opacity: 0.2; filter: blur(5px); pointer-events: none;
+    mask-image: linear-gradient(180deg, #000, transparent 88%);
+  }
+  .wv-mirror .wv-reel { inset: 0 0 auto; height: auto; aspect-ratio: 16 / 10; }
+  .wv-mirror img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scaleY(-1); }
 
-  .ns-work .wv-feature { transition: opacity 260ms ease, transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .ns-work .wv-feature.is-swap { opacity: 0; transform: translateY(6px); }
-  .ns-work .pmeta { display: flex; align-items: center; gap: 0.9rem; margin: 0; font-family: "Geist Mono"; font-weight: 500; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
-  .ns-work .pmeta .status { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .ns-work .pmeta .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-1); opacity: 0.75; }
-  .ns-work .pmeta .status.is-live::before { background: var(--vermilion); opacity: 1; box-shadow: 0 0 8px rgba(255, 77, 26, 0.7); }
-  .ns-work .pname { margin: 10px 0 0; font-family: "Clash Display"; font-weight: 600; font-size: clamp(26px, 2.3vw, 38px); line-height: 1.06; letter-spacing: -0.02em; color: var(--ink-1); }
-  .ns-work .ptag { margin: 10px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
-  .ns-work .plinks { margin-top: 16px; display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
-  .ns-work .plinks a { position: relative; text-decoration: none; font-weight: 600; font-size: 15px; padding-bottom: 3px; }
-  .ns-work .plinks a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: 0.5; transition: opacity 200ms ease; }
-  .ns-work .plinks a:hover::after { opacity: 1; }
-  .ns-work .plinks a.primary { color: var(--vermilion); }
-  .ns-work .plinks a.secondary { color: var(--ink-2); font-weight: 500; }
-  .ns-work .plinks a:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 4px; }
+  .wv-list { margin: 34px 0 0; padding: 0; list-style: none; position: relative; z-index: 2; }
+  .wv-list > li { position: relative; border-top: 1px solid rgba(240, 214, 190, 0.15); }
+  .wv-list > li::before {
+    content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: #ff6a3d; box-shadow: 0 0 12px 1px rgba(255, 77, 26, 0.5);
+    transform: scaleX(0); transform-origin: left; transition: transform 480ms var(--ease-out);
+  }
+  .wv-list > li.on::before { transform: none; }
+  .wv-list .row {
+    width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
+    font-family: "National Park"; font-size: 20px; font-weight: 600; color: rgba(247, 243, 235, 0.78); transition: color 140ms linear;
+  }
+  .wv-list .row i { flex: none; font-style: normal; font-size: 15px; font-weight: 500; color: #d9a47f; }
+  .on .row { color: var(--ink-1); cursor: default; }
+  .wv-list .row:hover { color: var(--ink-1); }
+  .wv-list button:focus-visible { outline: 2px solid var(--ink-1); outline-offset: 2px; border-radius: 4px; }
+  .more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 420ms var(--ease-out), visibility 0s 420ms; }
+  .on .more { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 420ms var(--ease-out); }
+  .more > div { overflow: hidden; min-height: 0; }
+  .more p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  .views { list-style: none; margin: 10px 0 18px; padding: 0; }
+  .views li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-left: 20px; }
+  /* A small lamp in a bronze socket marks what is on the screen. */
+  .views li::before { content: ""; position: absolute; left: 1px; top: 50%; width: 8px; height: 8px; margin-top: -5px; border-radius: 50%; background: #2a1d15; box-shadow: 0 0 0 1.5px #a87a59, inset 0 1px 2px #000; }
+  .views li:has([aria-pressed="true"])::before { background: #ff6a3d; box-shadow: 0 0 0 1.5px #d9a47f, 0 0 10px 2px rgba(255, 77, 26, 0.6); }
+  .views button { flex: 1; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font-family: "National Park"; font-size: 17px; font-weight: 500; color: var(--ink-2); }
+  .views button:hover, .views [aria-pressed="true"] { color: var(--ink-1); }
+  .views .tlink { visibility: hidden; font-size: 16px; }
+  .views li:has([aria-pressed="true"]) .tlink { visibility: visible; }
 
-  .ns-work .wv-index { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(247, 243, 235, 0.10); }
-  .ns-work .wv-index li { border-bottom: 1px solid rgba(247, 243, 235, 0.07); }
-  .ns-work .wv-index button {
-    width: 100%; display: flex; align-items: baseline; gap: 16px; padding: 11px 2px;
-    background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: var(--ink-3);
-    transition: color 220ms ease;
-  }
-  .ns-work .wv-index button .n { font-family: "Geist Mono"; font-size: 11px; letter-spacing: 0.16em; color: var(--ink-4); transition: color 220ms ease; min-width: 1.6em; }
-  .ns-work .wv-index button .t { font-family: "Satoshi"; font-weight: 500; font-size: 15px; letter-spacing: 0.005em; }
-  .ns-work .wv-index button:hover { color: var(--ink-1); }
-  .ns-work .wv-index button[aria-pressed="true"] { color: var(--ink-1); }
-  .ns-work .wv-index button[aria-pressed="true"] .n { color: var(--vermilion); }
-  .ns-work .wv-index button:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; border-radius: 4px; }
+  .wv > .wv-also { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(240, 214, 190, 0.15); font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .wv-also p { margin: 0; }
+  .wv-also b { margin-right: 8px; font-family: "National Park"; font-size: 16px; color: var(--ink-1); }
 
-  /* ---- the glass slab ---- */
-  .ns-work .wv-glow {
-    position: absolute; z-index: 0; pointer-events: none;
-    left: -8%; right: -12%; top: -30%; bottom: -20%;
-    background:
-      radial-gradient(ellipse 46% 52% at 78% 18%, rgba(255, 214, 176, 0.13) 0%, rgba(255, 190, 140, 0.05) 40%, rgba(9, 8, 7, 0) 72%),
-      radial-gradient(ellipse 60% 40% at 40% 100%, rgba(255, 77, 26, 0.05) 0%, rgba(9, 8, 7, 0) 70%);
+  @media (max-width: 1200px) and (min-width: 900px) {
+    .wv { grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); }
   }
-  .ns-work .slab {
-    --tilt-x: 0deg; --tilt-y: 0deg; --sx: 70%; --sy: 20%;
-    position: relative; z-index: 2;
-    transform: perspective(2200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-    transform-style: preserve-3d;
-    transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    will-change: transform;
-  }
-  .ns-work .slab-face {
-    position: relative; z-index: 2;
-    padding: clamp(12px, 1.35vw, 22px);
-    border-radius: clamp(14px, 1.4vw, 22px);
-    background:
-      linear-gradient(150deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 22%, rgba(255, 255, 255, 0.025) 60%, rgba(255, 255, 255, 0.09) 100%);
-    box-shadow:
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
-      inset 1.5px 0 0 rgba(255, 255, 255, 0.30),
-      inset 0 -1.5px 0 rgba(255, 255, 255, 0.16),
-      inset -1.5px 0 0 rgba(255, 255, 255, 0.10),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.07),
-      inset 0 0 34px rgba(255, 255, 255, 0.035),
-      0 40px 80px -30px rgba(0, 0, 0, 0.85);
-  }
-  /* polished right thickness */
-  .ns-work .slab-side {
-    position: absolute; z-index: 1; top: 7px; bottom: -12px; right: -18px; width: 19px;
-    transform: skewY(-34deg);
-    transform-origin: left top;
-    border-radius: 0 5px 7px 0;
-    background:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(226, 236, 240, 0.20) 14%, rgba(180, 196, 204, 0.06) 40%, rgba(210, 224, 230, 0.10) 72%, rgba(255, 255, 255, 0.34) 94%, rgba(255, 255, 255, 0.55) 100%);
-    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.5), inset 1px 0 0 rgba(255, 255, 255, 0.12);
-  }
-  .ns-work .slab-base {
-    position: absolute; z-index: 1; left: 9px; right: -10px; bottom: -13px; height: 14px;
-    transform: skewX(-56deg);
-    transform-origin: left top;
-    border-radius: 0 0 7px 5px;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(190, 205, 212, 0.05) 40%, rgba(230, 238, 242, 0.22) 86%, rgba(255, 255, 255, 0.42) 100%);
-    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.5);
-  }
-  .ns-work .screen {
-    position: relative; display: block; overflow: hidden;
-    border-radius: clamp(6px, 0.7vw, 10px);
-    background: #0d1420;
-    aspect-ratio: 16 / 10;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 2px 10px rgba(0, 0, 0, 0.45);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .ns-work .screen:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 4px; }
-  .ns-work .screen picture, .ns-work .screen img { display: block; width: 100%; height: 100%; }
-  .ns-work .screen img { object-fit: cover; object-position: top center; transition: opacity 380ms ease; }
-  .ns-work .screen img.is-fading { opacity: 0; }
-  .ns-work .glass-tint { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; background: linear-gradient(160deg, rgba(200, 220, 230, 0.05), rgba(255, 255, 255, 0) 40%); }
-  .ns-work .glass-sheen {
-    position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
-    background:
-      linear-gradient(112deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0.075) 46%, rgba(255, 255, 255, 0.02) 52%, rgba(255, 255, 255, 0) 62%),
-      radial-gradient(ellipse 40% 50% at var(--sx) var(--sy), rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 70%);
-    mix-blend-mode: screen;
-    transition: opacity 400ms ease;
-  }
-  .ns-work .glass-edge {
-    position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 1px 0 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
-  }
-  .ns-work .slab-shadow {
-    position: relative; z-index: 1; height: 34px; margin: 6px 4% 0 6%;
-    background: radial-gradient(ellipse 50% 50% at 50% 40%, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 72%);
-    filter: blur(6px);
-  }
-  .ns-work .slab-reflect {
-    position: absolute; z-index: 1; left: 0; right: 26px; top: calc(100% - 26px); height: 90px; pointer-events: none;
-    background: linear-gradient(180deg, rgba(247, 243, 235, 0.05), rgba(247, 243, 235, 0) 80%);
-    -webkit-mask-image: linear-gradient(180deg, #000, transparent);
-    mask-image: linear-gradient(180deg, #000, transparent);
-    opacity: 0.6;
-  }
-
-  .ns-work .also { display: flex; flex-direction: column; gap: 10px; }
-  .ns-work .also .also-title { margin: 0; font-family: "Geist Mono"; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
-  .ns-work .also ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .ns-work .also li { font-size: 14px; color: var(--ink-2); }
-  .ns-work .also li b { font-weight: 600; color: var(--ink-1); }
-  .ns-work .also li span { color: var(--ink-2); }
-  .ns-work .ns-work-demo-note { margin: 8px 0 0; font-family: "Satoshi"; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2); }
-
-  .ns-work .film-grain {
-    position: absolute; inset: 0; z-index: 6; pointer-events: none;
-    opacity: 0.03; mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  @media (max-width: 1099px) and (min-width: 900px) {
-    .ns-work .wv-inner { grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1.3fr); }
-  }
-
   @media (max-width: 899px) {
-    .ns-work .wv-inner {
-      display: flex; flex-direction: column; gap: 26px;
-      padding: 96px 20px 48px;
+    .wv { display: block; padding-top: 104px; }
+    .title, .intro { max-width: none; }
+    .wv > .wv-stage {
+      --l: 15.398%; --t: 5.994%; --w: 69.204%; --h: 77.824%;
+      aspect-ratio: 1320 / 2540; width: min(100vw, 520px); margin: 8px 50% 0; transform: translateX(-50%);
     }
-    .ns-work .wv-copy { display: contents; }
-    .ns-work .wv-head { order: 1; }
-    .ns-work .wv-stage { order: 2; width: 100%; padding: 6px 16px 0 0; }
-    .ns-work .wv-feature { order: 3; }
-    .ns-work .wv-index { order: 4; width: 100%; }
-    .ns-work .also { order: 5; }
-    .ns-work h2.title { font-size: 34px; }
-    .ns-work .intro { max-width: none; }
-    .ns-work .screen { aspect-ratio: 390 / 844; }
-    .ns-work .screen img { object-position: top center; }
-    .ns-work .slab-face { padding: 12px; border-radius: 26px; }
-    .ns-work .screen { border-radius: 16px; }
-    .ns-work .wv-stage { max-width: 420px; margin: 0 auto; }
-    .ns-work .slab-side { right: -14px; width: 16px; }
-    .ns-work .wv-index { display: grid; grid-template-columns: 1fr; }
-    .ns-work .wv-index button { padding: 10px 2px; }
-    .ns-work .wv-index button .t { font-size: 14px; }
+    .wv-plate { mask-image: linear-gradient(180deg, transparent, #000 9%, #000 90%, transparent); }
+    .wv-screen { border-radius: 8.3cqw; }
+    .wv-mirror { top: 95%; height: 5%; }
+    .wv-mirror .wv-reel { aspect-ratio: 390 / 844; }
+    .wv-list { margin-top: 12px; }
+    .wv-list .row { min-height: 52px; }
+    .wv-also { flex-direction: column; }
   }
-  @media (max-width: 380px) {
-    .ns-work .wv-index { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ns-work .slab, .ns-work .wv-feature, .ns-work .screen img { transition: none; }
-  }
+  @media (min-width: 521px) and (max-width: 899px) { .wv-plate { mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 90%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .wv-reel, .more, .wv-list > li::before { transition: none !important; } }
 </style>
 
-<script is:inline>
-(function () {
-  var P = [
-    { key: "ridgeview", name: "Ridgeview Remodeling", tag: "Brand and lead-capture site for an East County remodeler", status: "Demo brand", live: false, alt: "Homepage preview of the Ridgeview Remodeling studio showcase", links: [{ label: "Open the demo", href: "https://ridgeview-demo.pages.dev/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/ridgeview-remodeling-demo" }] },
-    { key: "instant", name: "Instant Lead Response", tag: "Instant customer reply and owner SMS notify for trades", status: "Demo", live: false, alt: "Homepage preview of the Instant Lead Response demo", links: [{ label: "Open the demo", href: "https://igorcsis.github.io/instant-lead-response/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/instant-lead-response" }] },
-    { key: "followup", name: "Lead Follow-up", tag: "Same-day text and email drafts for contractor leads", status: "Live tool", live: true, alt: "Homepage preview of the Lead Follow-up browser tool", links: [{ label: "Open the tool", href: "https://igorcsis.github.io/lead-followup/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/lead-followup" }] },
-    { key: "review", name: "Review Ask", tag: "The after-job Google review ask for trades", status: "Demo", live: false, alt: "Homepage preview of the Review Ask demo", links: [{ label: "Open the demo", href: "https://igorcsis.github.io/review-ask/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/review-ask" }] },
-    { key: "jobcost", name: "Job Cost Check", tag: "The closed-job cost check for trades", status: "Demo", live: false, alt: "Homepage preview of the Job Cost Check demo", links: [{ label: "Open the demo", href: "https://igorcsis.github.io/job-cost-odd-one-out/" }, { label: "Read the code", href: "https://github.com/IgorCSIS/job-cost-odd-one-out" }] },
-    { key: "niftystats", name: "NiftyStats", tag: "Statistics in the browser, no install", status: "Live", live: true, alt: "Homepage preview of NiftyStats, statistics in the browser", links: [{ label: "Open NiftyStats", href: "https://igorcsis.github.io/niftystats/" }] },
-    { key: "prompts", name: "MASTER Prompt Library", tag: "A working library of prompts used in client builds", status: "Live", live: true, alt: "Homepage preview of the MASTER Prompt Library", links: [{ label: "Open the library", href: "https://igorcsis.github.io/prompt-library/" }] }
-  ];
-  var B = "/images/sections/work/v3/";
-  var root = document.getElementById("work");
-  if (!root) return;
-  var img = document.getElementById("ns-work-img");
-  var pic = img.parentNode;
-  var screen = document.getElementById("ns-work-screen");
-  var feature = document.getElementById("ns-work-feature");
-  var buttons = Array.prototype.slice.call(document.querySelectorAll("#ns-work-index button"));
-  var slab = document.getElementById("ns-work-slab");
-  var stage = document.getElementById("ns-work-stage");
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var mobMQ = window.matchMedia("(max-width: 899px)");
-  var cur = 0, token = 0;
+<script>
+  const root = document.getElementById("work")!;
+  const reel = document.getElementById("ns-work-reel")!;
+  const stage = document.getElementById("ns-work-stage")!;
+  const mirror = stage.querySelector<HTMLElement>(".wv-mirror .wv-reel")!;
+  const slides = [...reel.children] as HTMLElement[];
+  const rows = [...document.querySelectorAll<HTMLElement>("#ns-work-index > li")];
+  const phone = matchMedia("(max-width: 899px)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const picks = [...document.querySelectorAll<HTMLButtonElement>("#ns-work-index [data-view]")];
+  const groupOf = (n: number) => rows.findIndex((r) => r.contains(picks[n]));
+  let cur = 0;
 
-  function srcset(k, kind, ext, ws) { return ws.map(function (w) { return B + k + "-" + kind + "-" + w + "." + ext + " " + w + "w"; }).join(", "); }
-  function apply(p) {
-    var srcs = pic.querySelectorAll("source");
-    srcs[0].srcset = srcset(p.key, "m", "avif", [480, 780, 1170]);
-    srcs[1].srcset = srcset(p.key, "m", "webp", [480, 780, 1170]);
-    srcs[2].srcset = srcset(p.key, "d", "avif", [960, 1440, 1920, 2880]);
-    img.srcset = srcset(p.key, "d", "webp", [960, 1440, 1920, 2880]);
-    img.src = B + p.key + "-d-1440.webp";
-    img.alt = p.alt;
-    screen.href = p.links[0].href;
-    screen.setAttribute("aria-label", p.links[0].label + ": " + p.name);
-    document.getElementById("ns-work-count").textContent = String(P.indexOf(p) + 1).padStart(2, "0") + " / 0" + P.length;
-    var st = document.getElementById("ns-work-status");
-    st.textContent = p.status;
-    st.classList.toggle("is-live", p.live);
-    document.getElementById("ns-work-name").textContent = p.name;
-    document.getElementById("ns-work-tag").textContent = p.tag;
-    document.getElementById("ns-work-links").innerHTML = p.links.map(function (l, i) {
-      return '<a class="' + (i === 0 ? "primary" : "secondary") + '" href="' + l.href + '" target="_blank" rel="noopener noreferrer">' + l.label + "</a>";
+  // Small copies for the reflection, taken from the captures already on the page.
+  const fillMirror = () => {
+    mirror.innerHTML = slides.map((s) => {
+      const src = s.querySelector("img")!.getAttribute("src")!.replace("-d-1440.webp", phone.matches ? "-m-480.avif" : "-d-960.avif");
+      return `<img src="${src}" alt="" loading="lazy" decoding="async">`;
     }).join("");
-  }
-  function preload(p) {
-    return new Promise(function (res) {
-      var t = new Image();
-      var m = mobMQ.matches;
-      t.sizes = m ? "78vw" : "58vw";
-      t.srcset = m ? srcset(p.key, "m", "avif", [480, 780, 1170]) : srcset(p.key, "d", "avif", [960, 1440, 1920, 2880]);
-      t.src = B + p.key + (m ? "-m-780" : "-d-1440") + ".avif";
-      if (t.decode) t.decode().then(res, res); else { t.onload = res; t.onerror = res; }
+  };
+  phone.addEventListener("change", fillMirror);
+
+  const place = (from: number, to: number) => {
+    // Bring the next capture in beside the current one, so the reel never flies past the ones between.
+    const dir = to > from ? 1 : -1;
+    [reel, mirror].forEach((r) => {
+      const kids = [...r.children] as HTMLElement[];
+      kids.forEach((k, i) => { k.style.order = ""; k.style.display = i === from || i === to ? "" : "none"; });
+      kids[to].style.order = dir > 0 ? "2" : "0";
+      kids[from].style.order = "1";
+      r.style.transition = "none";
+      r.style.setProperty("--i", dir > 0 ? "0" : "1");
+      r.offsetWidth;
+      r.style.transition = "";
+      r.style.setProperty("--i", dir > 0 ? "1" : "0");
     });
-  }
-  function select(i, focus) {
-    i = (i + P.length) % P.length;
+  };
+  const select = async (i: number) => {
     if (i === cur) return;
+    const from = cur;
     cur = i;
-    var my = ++token;
-    buttons.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
-    if (focus) buttons[i].focus();
-    var p = P[i];
-    preload(p).then(function () {
-      if (my !== token) return;
-      if (reduced) { apply(p); return; }
-      feature.classList.add("is-swap");
-      img.classList.add("is-fading");
-      setTimeout(function () {
-        if (my !== token) return;
-        apply(p);
-        feature.classList.remove("is-swap");
-        requestAnimationFrame(function () { img.classList.remove("is-fading"); });
-      }, 240);
-    });
-  }
-  var phoneMQ = window.matchMedia("(max-width: 899px)");
-  buttons.forEach(function (b, k) {
-    b.addEventListener("click", function () {
-      select(k);
-      // On phones the project list sits below the device preview, so bring the preview back into view.
-      if (phoneMQ.matches && stage) {
-        var top = stage.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--anchor-offset")) || 76);
-        window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
-      }
-    });
-    b.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); select(cur + 1, true); }
-      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); select(cur - 1, true); }
+    const g = groupOf(i);
+    rows.forEach((r, k) => { r.classList.toggle("on", k === g); r.querySelector("button")!.setAttribute("aria-expanded", String(k === g)); });
+    picks.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    slides.forEach((s, k) => { s.inert = k !== i; });
+    const img = slides[i].querySelector("img")!;
+    img.loading = "eager";
+    slides[i].style.display = "";
+    await Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
+    if (cur === i) place(from, i);
+  };
+  // On phones the list sits below the display, so bring the display back.
+  const reveal = () => { if (phone.matches) window.scrollTo({ top: stage.getBoundingClientRect().top + scrollY - 70, behavior: calm.matches ? "auto" : "smooth" }); };
+  picks.forEach((b, i) => b.addEventListener("click", () => { select(i); reveal(); }));
+  rows.forEach((r, g) => {
+    const b = r.querySelector("button")!;
+    b.addEventListener("click", () => { if (groupOf(cur) !== g) select(picks.findIndex((_, n) => groupOf(n) === g)); });
+    b.addEventListener("keydown", (e) => {
+      const n = e.key === "ArrowDown" ? g + 1 : e.key === "ArrowUp" ? g - 1 : -1;
+      if (!rows[n]) return;
+      e.preventDefault();
+      rows[n].querySelector("button")!.focus();
+      select(picks.findIndex((_, k) => groupOf(k) === n));
     });
   });
-
-  // signature interaction: the slab turns a few degrees toward the light under the pointer
-  if (!reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    var raf = 0;
-    stage.addEventListener("pointermove", function (e) {
-      var r = slab.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      if (raf) cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function () {
-        slab.style.transitionDuration = "160ms";
-        slab.style.setProperty("--tilt-y", ((x - 0.5) * 5).toFixed(2) + "deg");
-        slab.style.setProperty("--tilt-x", ((0.5 - y) * 3.5).toFixed(2) + "deg");
-        slab.style.setProperty("--sx", (x * 100).toFixed(1) + "%");
-        slab.style.setProperty("--sy", (y * 100).toFixed(1) + "%");
-      });
-    });
-    stage.addEventListener("pointerleave", function () {
-      slab.style.transitionDuration = "";
-      slab.style.setProperty("--tilt-y", "0deg");
-      slab.style.setProperty("--tilt-x", "0deg");
-      slab.style.setProperty("--sx", "70%");
-      slab.style.setProperty("--sy", "20%");
-    });
-  }
-})();
+  // Swipe the screen itself on touch.
+  let x0 = 0;
+  reel.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  reel.addEventListener("touchend", (e) => {
+    const d = e.changedTouches[0].clientX - x0;
+    if (Math.abs(d) > 45) { const n = cur + (d < 0 ? 1 : -1); if (slides[n]) select(n); }
+  });
+  new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { o.disconnect(); fillMirror(); } }, { rootMargin: "300px" }).observe(root);
 </script>

@@ -11,11 +11,10 @@ import { hero } from "../../data/site";
         <h1 class="hero-headline">{hero.headline}</h1>
         <p class="hero-support">{hero.subcopy}</p>
         <div class="hero-actions">
-          <a href="#contact" class="signal-cta" id="ns-hero-ctaStart">
-            <span class="signal-cta-dot" aria-hidden="true"></span>
-            <span class="signal-cta-label">{hero.primaryCta.label}</span>
+          <a href="#contact" class="ns-key" id="ns-hero-ctaStart">
+            <span>{hero.primaryCta.label}</span>
           </a>
-          <a href="#before-after" class="quiet-link" id="ns-hero-linkWork">{hero.secondaryCta.label}</a>
+          <a href="#before-after" class="tlink" id="ns-hero-linkWork">{hero.secondaryCta.label}</a>
         </div>
         <p class="ns-hero-proof">{hero.proof}</p>
       </section>
@@ -382,7 +381,7 @@ import { hero } from "../../data/site";
     .ns-hero, .ns-hero {
       width: 100%;
       min-height: 100%;
-      background-color: #090807;
+      background-color: var(--stage);
       color: var(--ink-1);
       font-family: "Satoshi";
       -webkit-font-smoothing: antialiased;
@@ -391,15 +390,9 @@ import { hero } from "../../data/site";
     }
 
     .ns-hero {
-      --stage-deep: #090807;
-      --stage-void: #050404;
-      --vermilion: #FF4D1A;
-      --vermilion-mid: #FF6A3D;
-      --vermilion-hot: #FFB199;
       --bronze-hi: #C8A586;
       --bronze-mid: #8A6B52;
       --bronze-lo: #3D2E22;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --scene-power: 1;
       --scene-warmth: 0.54;
       --scene-glow: 0.68;
@@ -438,7 +431,10 @@ import { hero } from "../../data/site";
     .ns-hero .plate-canvas {
       position: absolute;
       top: 50%;
-      right: 0;
+      /* The first glass block starts 44.25% across the plate. Slide the plate right
+         only as far as needed to keep the block clear of the headline column. */
+      --plate-w: max(100vw, 100svh * 16 / 9);
+      right: min(0px, 100vw - 0.5575 * var(--plate-w) - var(--page-gutter) - var(--hero-copy) - 28px);
       width: max(100%, calc(100svh * 16 / 9));
       aspect-ratio: 16 / 9;
       transform: translateY(-50%);
@@ -624,7 +620,7 @@ import { hero } from "../../data/site";
       position: relative;
       z-index: 8;
       width: min(100%, 800px);
-      padding: clamp(48px, 7vh, 88px) clamp(24px, 4vw, 48px) clamp(48px, 7vh, 88px) clamp(28px, 5.8vw, 96px);
+      padding: clamp(48px, 7vh, 88px) clamp(24px, 4vw, 48px) clamp(48px, 7vh, 88px) var(--page-gutter);
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -636,8 +632,8 @@ import { hero } from "../../data/site";
     }
 
     .ns-hero .ns-hero-eyebrow {
-      font-family: "Geist Mono";
-      font-size: clamp(11px, 0.78vw, 12.5px);
+      font-family: "National Park";
+      font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -660,12 +656,12 @@ import { hero } from "../../data/site";
 
     .ns-hero .hero-headline {
       font-family: "Clash Display";
-      font-size: clamp(34px, 3.65vw, 58px);
+      font-size: var(--hero-title);
       font-weight: 600;
       line-height: 1.04;
       letter-spacing: -0.025em;
       color: var(--ink-1);
-      max-width: 640px;
+      max-width: 11em;
       text-wrap: balance;
       margin-bottom: clamp(18px, 2.4vh, 26px);
     }
@@ -676,7 +672,7 @@ import { hero } from "../../data/site";
       font-weight: 400;
       line-height: 1.56;
       color: var(--ink-2);
-      max-width: 44ch;
+      max-width: min(44ch, var(--hero-copy));
       margin-bottom: clamp(26px, 3.4vh, 38px);
     }
 
@@ -688,115 +684,19 @@ import { hero } from "../../data/site";
       margin-bottom: clamp(24px, 3vh, 34px);
     }
 
-    /* Crafted physical machined-bronze / obsidian CTA button (not a pill) */
-    .ns-hero .signal-cta {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      min-height: 50px;
-      padding: 0 24px 0 20px;
-      border-radius: 4px;
-      text-decoration: none;
-      color: var(--ink-1);
-      font-family: "Satoshi";
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      background:
-        linear-gradient(180deg, rgba(66, 52, 40, 0.92) 0%, rgba(28, 22, 18, 0.96) 52%, rgba(16, 13, 11, 0.98) 100%);
-      border: 1px solid rgba(200, 165, 134, 0.34);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 240, 220, 0.24),
-        inset 0 -1px 0 rgba(5, 4, 4, 0.85),
-        0 10px 26px rgba(0, 0, 0, 0.62),
-        0 2px 6px rgba(0, 0, 0, 0.45);
-      transition:
-        transform 150ms var(--ease-out),
-        border-color 180ms var(--ease-out),
-        box-shadow 180ms var(--ease-out),
-        background 180ms var(--ease-out);
-    }
 
-    .ns-hero .signal-cta::before {
-      content: "";
-      position: absolute;
-      inset: 1px;
-      border-radius: 3px;
-      background: linear-gradient(135deg, rgba(255, 244, 228, 0.08) 0%, rgba(255, 244, 228, 0) 48%);
-      pointer-events: none;
-    }
 
-    .ns-hero .signal-cta:hover {
-      border-color: rgba(255, 106, 61, 0.56);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 240, 220, 0.32),
-        inset 0 -1px 0 rgba(5, 4, 4, 0.9),
-        0 14px 30px rgba(0, 0, 0, 0.68),
-        0 0 22px rgba(255, 77, 26, 0.16);
-      transform: translateY(-1px);
-    }
 
-    .ns-hero .signal-cta:active {
-      transform: translateY(1px);
-      box-shadow:
-        inset 0 2px 4px rgba(5, 4, 4, 0.72),
-        0 3px 10px rgba(0, 0, 0, 0.55);
-    }
 
-    .ns-hero .signal-cta:focus-visible {
-      outline: 2px solid var(--vermilion);
-      outline-offset: 3px;
-    }
 
-    .ns-hero .signal-cta-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #FFB199 0%, #FF4D1A 65%, #A62B0A 100%);
-      box-shadow:
-        0 0 0 2px rgba(9, 8, 7, 0.78),
-        0 0 10px rgba(255, 77, 26, 0.85);
-      flex-shrink: 0;
-      transition: box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out);
-    }
 
-    .ns-hero .signal-cta:hover .signal-cta-dot {
-      box-shadow:
-        0 0 0 2px rgba(9, 8, 7, 0.78),
-        0 0 14px rgba(255, 77, 26, 1);
-      transform: scale(1.08);
-    }
 
-    .ns-hero .quiet-link {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 6px 2px;
-      text-decoration: none;
-      font-family: "Satoshi";
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--ink-2);
-      border-bottom: 1px solid rgba(247, 243, 235, 0.24);
-      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
-    }
 
-    .ns-hero .quiet-link:hover {
-      color: var(--ink-1);
-      border-bottom-color: var(--vermilion);
-    }
 
-    .ns-hero .quiet-link:focus-visible {
-      outline: 2px solid var(--vermilion);
-      outline-offset: 4px;
-      border-radius: 2px;
-    }
 
     .ns-hero .ns-hero-proof {
-      font-family: "Geist Mono";
-      font-size: clamp(11.5px, 0.82vw, 12.5px);
+      font-family: "National Park";
+      font-size: clamp(12px, 0.82vw, 13px);
       line-height: 1.6;
       letter-spacing: 0.02em;
       color: var(--ink-3);
@@ -814,8 +714,8 @@ import { hero } from "../../data/site";
       display: inline-flex;
       align-items: center;
       gap: 16px;
-      font-family: "Geist Mono";
-      font-size: 11px;
+      font-family: "National Park";
+      font-size: 12px;
       letter-spacing: 0.11em;
       text-transform: uppercase;
       color: var(--ink-4);
@@ -835,12 +735,8 @@ import { hero } from "../../data/site";
 
     /* Tablet landscape / compact desktop focal adjustment (901..1360) */
     @media (max-width: 1360px) and (min-width: 901px) {
-      .ns-hero .plate-canvas {
-        right: -3%;
-      }
       .ns-hero .hero-copy {
-        width: min(100%, 510px);
-        padding-left: clamp(28px, 4.5vw, 56px);
+        width: min(100%, 560px);
       }
     }
 
@@ -862,8 +758,8 @@ import { hero } from "../../data/site";
         order: 1;
         width: 100%;
         max-width: 680px;
-        margin: 0 auto;
-        padding: calc(var(--nav-clearance, 82px) + 16px) clamp(20px, 5vw, 40px) clamp(24px, 3.6vw, 34px);
+        margin: 0;
+        padding: calc(var(--nav-clearance, 82px) + 16px) var(--page-gutter) clamp(24px, 3.6vw, 34px);
       }
 
       .ns-hero .hero-headline {
@@ -938,6 +834,10 @@ import { hero } from "../../data/site";
         padding: calc(var(--nav-clearance, 64px) + 16px) 20px 22px;
       }
 
+      .ns-hero .ns-hero-eyebrow {
+        letter-spacing: 0.08em;
+      }
+
       .ns-hero .hero-headline {
         font-size: clamp(30px, 8.6vw, 38px);
       }
@@ -947,10 +847,6 @@ import { hero } from "../../data/site";
         gap: 14px 22px;
       }
 
-      .ns-hero .signal-cta {
-        min-height: 48px;
-        padding: 0 20px 0 18px;
-      }
 
       .ns-hero .hero-stage {
         aspect-ratio: 10 / 8;
