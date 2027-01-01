@@ -28,7 +28,10 @@ export const fixed = {
   instantLead: 1250,
   reviewAsk: 750,
   tradesPair: 1800,
+  /** Monthly plans. */
   care: 149,
+  growth: 349,
+  partner: 749,
 } as const;
 
 /** Display strings. */
@@ -44,6 +47,10 @@ export const price = {
   reviewAsk: money(fixed.reviewAsk),
   tradesPair: money(fixed.tradesPair),
   care: `${money(fixed.care)}/mo`,
+  growth: `${money(fixed.growth)}/mo`,
+  partner: `${money(fixed.partner)}/mo`,
+  /** All three monthly plans as one span. */
+  plans: `${money(fixed.care)} to ${money(fixed.partner)}/mo`,
   /** What the pair saves against buying both tools separately. */
   pairSaving: money(fixed.instantLead + fixed.reviewAsk - fixed.tradesPair),
 } as const;
@@ -63,6 +70,8 @@ export const need = {
   tradesPair: `Instant Lead Response + Review Ask (${price.tradesPair})`,
   audit: `Automation audit (${price.automationAudit})`,
   build: `Custom automation build (${price.automationBuild})`,
-  care: `Care Plan (${price.care})`,
+  care: `Care, monthly plan (${price.care})`,
+  growth: `Growth, monthly plan (${price.growth})`,
+  partner: `Partner, monthly plan (${price.partner})`,
   unsure: "Not sure yet, want to talk it through",
 } as const;

@@ -12,7 +12,7 @@ const ranges: Record<string, { min: number; max: number }> = {
   "Brand + Flagship Site": custom.brandSite,
   "Full Local Authority": custom.authority,
 };
-const flat: Record<string, number> = { "Care Plan": fixed.care, "Automation audit": fixed.automationAudit };
+const flat: Record<string, number> = { Care: fixed.care, Growth: fixed.growth, Partner: fixed.partner, "Automation audit": fixed.automationAudit };
 const readyMadePrice: Record<string, number> = {
   "instant-lead": fixed.instantLead,
   "trades-pair": fixed.tradesPair,

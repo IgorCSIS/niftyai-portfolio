@@ -1,5 +1,6 @@
 ---
 import { homeHash } from "../lib/paths";
+import { site } from "../data/site";
 const links = [
   { label: "Work", href: homeHash("work") },
   { label: "Services", href: homeHash("services") },
@@ -35,6 +36,7 @@ const homeHref = homeHash("hero");
       {links.map((item) => <li><a href={item.href} class="sheet-item">{item.label}</a></li>)}
     </ul>
     <a href={contactHref} class="ns-key sheet-cta"><span>Get a fixed quote</span></a>
+    <a href={site.phoneHref} class="sheet-call">Or call {site.phone}</a>
   </div>
 </div>
 
@@ -98,6 +100,7 @@ const homeHref = homeHash("hero");
   .sheet-item { display: flex; align-items: center; min-height: 72px; font-family: "Clash Display"; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink-1); text-decoration: none; }
   .sheet-item[aria-current] { color: var(--vermilion-mid); }
   .sheet-cta { flex: none; }
+  .sheet-call { flex: none; display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 10px; font-family: "Satoshi"; font-size: 17px; font-weight: 500; color: var(--ink-1); text-decoration: none; }
 
   .ns-dock { display: none; }
   @media (max-width: 860px) {
@@ -128,7 +131,7 @@ const homeHref = homeHash("hero");
       // Which link lights up for each part of the page.
       const map = [
         ["#before-after, .ns-work, #brand-systems, #interface-studies", "work"], [".ns-svc", "services"],
-        [".ns-est, #ready-made", "packages"], ["#about, #faq", "about"], [".ns-contact", "contact"],
+        [".ns-est, #ready-made, #plans", "packages"], ["#about, #faq", "about"], [".ns-contact", "contact"],
       ];
       let parts = [], active = null, lastY = window.scrollY, ticking = false;
       const collect = () => { parts = map.flatMap(([sel, id]) => Array.from(document.querySelectorAll("main :is(" + sel + ")"), (el) => [el, id])); };

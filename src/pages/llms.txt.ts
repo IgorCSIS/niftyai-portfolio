@@ -14,7 +14,7 @@ const body = `# Nifty Studio
 - Name: Igor Lima. Studio: Nifty Studio.
 - Location: El Cajon, California, USA.
 - Service area: El Cajon, La Mesa, Santee, Lakeside, Alpine, Spring Valley, San Diego County, the United States, and worldwide (remote).
-- Contact: niftystudiodesigns@gmail.com or the form at https://niftystudio.pages.dev/#contact
+- Contact: call (619) 665-4392, email niftystudiodesigns@gmail.com, or use the form at https://niftystudio.pages.dev/#contact
 - Reply time: within one business day.
 - Quotes: fixed, agreed before work starts.
 - Ownership: logo files, site code, repository and documentation transfer to the client at handover. Hosting can be $0/mo on GitHub Pages or Cloudflare Pages.
@@ -37,7 +37,12 @@ Set scope, one fixed price:
 - Review Ask, installed for trades: ${price.reviewAsk} one time.
 - Both tools installed together: ${price.tradesPair} one time.
 - Automation audit: ${price.automationAudit}, credited toward the first build.
-- Care Plan or tool support (optional): ${price.care}, month to month.
+
+Monthly plans for a website or a ready-made tool. Optional, month to month. Unused time does not roll over, and bigger jobs get their own quote:
+
+- Care: ${price.care}. Monitoring, fixes if something breaks, and up to 30 minutes of small edits a month.
+- Growth: ${price.growth}. Everything in Care, up to 2 hours of work a month, photos, reviews, a seasonal promo, listing upkeep and a short monthly report.
+- Partner: ${price.partner}. Everything in Growth, up to 5 hours of work a month, a new page or automation improvement each month, and priority replies.
 
 ## Pages
 

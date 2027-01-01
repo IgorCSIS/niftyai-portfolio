@@ -14,7 +14,7 @@
  *  - No em dashes or en dashes in user-facing copy.
  */
 
-import { custom, fixed, need, price } from "./prices";
+import { custom, fixed, money, need, price } from "./prices";
 
 export const site = {
   name: "Igor Lima",
@@ -30,6 +30,8 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/mrigorlima",
   github: "https://github.com/IgorCSIS",
   email: "niftystudiodesigns@gmail.com" as string | null,
+  phone: "(619) 665-4392",
+  phoneHref: "tel:+16196654392",
   /**
    * Public Web3Forms access key. This is meant to live in the page: the
    * form posts from the browser, and the key only routes mail to the
@@ -143,7 +145,7 @@ export const packages = {
   label: "Packages",
   title: "Honest ranges up front. A fixed quote before we start.",
   intro:
-    "Brand and site work is the front door. Automation is the second lane. Care is optional. Nothing here is a retainer you cannot leave.",
+    "Brand and site work is the front door. Automation is the second lane. Monthly plans are optional. Nothing here is a retainer you cannot leave.",
   items: [
     {
       id: "brand-site",
@@ -180,20 +182,73 @@ export const packages = {
       need: need.authority,
     },
     {
-      id: "care",
-      name: "Care Plan",
-      price: price.care,
+      id: "plans",
+      name: "Monthly plans",
+      price: price.plans,
       duration: "Month to month",
       featured: false,
       badge: "Optional",
-      body: "For owners who want the site and listings kept current after launch. One flat price. Cancel whenever.",
-      bullets: [
-        "Monthly photo and review updates",
-        "Seasonal promos on the site",
-        "Ongoing listing upkeep",
-      ],
+      body: "For owners who want someone to look after the site once it is live.",
+      bullets: [`Care, ${price.care}`, `Growth, ${price.growth}`, `Partner, ${price.partner}`],
+      need: need.growth,
+    },
+  ],
+} as const;
+
+/** Monthly plans: optional, each with a set amount of time. */
+export const plans = {
+  label: "Monthly plans",
+  title: "Want me to look after it once it is live?",
+  intro:
+    "You never need a plan to keep what I build. Pick one if you want your website or your tools watched, fixed and kept fresh.",
+  items: [
+    {
+      id: "care",
+      name: "Care",
+      price: money(fixed.care),
+      hook: "Your site stays up and stays right.",
+      bullets: ["Monitoring", "Fixes if something breaks", "Up to 30 minutes of small edits a month"],
+      featured: false,
+      cta: "Start with Care",
       need: need.care,
     },
+    {
+      id: "growth",
+      name: "Growth",
+      note: "The one I suggest",
+      price: money(fixed.growth),
+      hook: "New photos, reviews and offers every month.",
+      bullets: [
+        "Everything in Care",
+        "Up to 2 hours of work a month",
+        "Photos, reviews and a seasonal promo",
+        "Listing upkeep",
+        "A short monthly report",
+      ],
+      featured: true,
+      cta: "Choose Growth",
+      need: need.growth,
+    },
+    {
+      id: "partner",
+      name: "Partner",
+      price: money(fixed.partner),
+      hook: "Something gets better every month.",
+      bullets: [
+        "Everything in Growth",
+        "Up to 5 hours of work a month",
+        "A new page or an automation improvement each month",
+        "Priority replies",
+      ],
+      featured: false,
+      cta: "Choose Partner",
+      need: need.partner,
+    },
+  ],
+  terms: [
+    { k: "Month to month", v: "Every plan is optional. Cancel whenever." },
+    { k: "Your time", v: "Time you do not use does not roll over to the next month." },
+    { k: "Bigger jobs", v: "Work beyond your plan gets its own fixed quote before I start." },
   ],
 } as const;
 
@@ -228,9 +283,9 @@ export const work = {
       tagline: "Answer the lead, follow up, ask for the review, then check the job cost.",
       views: [
         { shot: "trades1", label: "Instant Lead Response", about: "texts a missed caller back in seconds and sends you the name, job and city", alt: "Instant Lead Response: a missed call gets a text back while a clock counts the seconds", href: onPage(pages.trades, "reply", "https://igorcsis.github.io/instant-lead-response/"), open: "Try it" },
-        { shot: "trades2", label: "Lead Follow-up", about: "drafts follow-up texts and emails from your list of leads", alt: "Lead Follow-up: a written follow-up message on a clipboard", href: onPage(pages.trades, "follow-up", "https://igorcsis.github.io/lead-followup/"), open: "Try it" },
+        { shot: "trades2", label: "Lead Follow-up", about: "drafts follow-up texts and emails from your list of leads", alt: "Lead Follow-up: a written follow-up message on a clipboard", href: onPage(pages.trades, "follow", "https://igorcsis.github.io/lead-followup/"), open: "Try it" },
         { shot: "trades3", label: "Review Ask", about: "asks a happy customer for a Google review while the job is still fresh", alt: "Review Ask: a gold star on a shelf above the review request steps", href: onPage(pages.trades, "review", "https://igorcsis.github.io/review-ask/"), open: "Try it" },
-        { shot: "trades4", label: "Job Cost Check", about: "compares closed jobs and points at the cost that does not fit", alt: "Job Cost Check: an open ledger with one dot for each closed job", href: onPage(pages.trades, "books", "https://igorcsis.github.io/job-cost-odd-one-out/"), open: "Try it" },
+        { shot: "trades4", label: "Job Cost Check", about: "compares closed jobs and points at the cost that does not fit", alt: "Job Cost Check: an open ledger with one dot for each closed job", href: onPage(pages.trades, "jobs", "https://igorcsis.github.io/job-cost-odd-one-out/"), open: "Try it" },
       ],
     },
     {
@@ -241,7 +296,7 @@ export const work = {
         { shot: "lab1", label: "Scripture RAG", about: "answers a question and shows the exact lines the answer came from", alt: "Scripture RAG: a question answered with highlighted lines from an open book", href: onPage(pages.lab, "book", "https://igorcsis.github.io/scripture-rag/"), open: "Try it" },
         { shot: "lab2", label: "NiftyStats", about: "turns a pasted table into charts and statistics you can check", alt: "NiftyStats: twenty rows of numbers on a clipboard beside a bar chart made of blocks", href: onPage(pages.lab, "stats", "https://igorcsis.github.io/niftystats/"), open: "Try it" },
         { shot: "lab3", label: "PolicyGuard", about: "checks each log line against written rules and marks it alert, allow or ignore", alt: "PolicyGuard: a log line stopped at a gate and marked let it through", href: onPage(pages.lab, "gate", "https://igorcsis.github.io/policyguard/"), open: "Try it" },
-        { shot: "lab4", label: "Prompt Library", about: "shows how a strong prompt is built, layer by layer", alt: "Prompt Library: the nine layers of a prompt stacked on a shelf", href: onPage(pages.lab, "layers", "https://igorcsis.github.io/prompt-library/"), open: "Try it" },
+        { shot: "lab4", label: "Prompt Library", about: "shows how a strong prompt is built, layer by layer", alt: "Prompt Library: the nine layers of a prompt stacked on a shelf", href: onPage(pages.lab, "prompts", "https://igorcsis.github.io/prompt-library/"), open: "Try it" },
       ],
     },
   ],
@@ -290,7 +345,7 @@ export const readyMade = {
   ],
   terms: [
     { k: "How you pay", v: "Half to start. Half when it is live and sending, not before." },
-    { k: "After that", v: `Nothing you have to pay me. Support is optional at ${price.care}, month to month.` },
+    { k: "After that", v: `Nothing you have to pay me. Monthly plans are optional, from ${price.care}.` },
     { k: "Yours to cover", v: "Your own text messaging usage, and Jobber or Housecall Pro if you use them." },
   ],
 } as const;
@@ -391,7 +446,7 @@ export const faq = {
   },
   {
     "q": "Do I own what you build, and what do I pay each month?",
-    "a": `Yes, you own it. Logo files, site code, repository and documentation all transfer to you at handover. Hosting can sit on GitHub Pages or Cloudflare Pages at $0/mo. There is no license to keep paying. The Care Plan at ${price.care} is optional, and you can cancel whenever.`
+    "a": `Yes, you own it. Logo files, site code, repository and documentation all transfer to you at handover. Hosting can sit on GitHub Pages or Cloudflare Pages at $0/mo. There is no license to keep paying. If you want me to look after it, there are three optional monthly plans: Care at ${price.care}, Growth at ${price.growth} and Partner at ${price.partner}. They run month to month and you can cancel whenever. Time you do not use does not roll over, and bigger jobs get their own quote.`
   },
   {
     "q": "Who is this not for?",
@@ -514,6 +569,6 @@ export const websitesPage = {
     { q: "How much does a website cost?", a: `An Interactive Flagship Site is ${price.site}. With a logo and brand it is ${price.brandSite}. You get one fixed price in writing before any work starts.` },
     { q: "How long does it take?", a: "A site on its own takes 5 to 8 days. A brand and a site together take about 10 to 14 days." },
     { q: "Will people find me on Google and in AI search?", a: `Every site is built so search engines can read it. Full Local Authority, ${price.authority}, adds service and city pages, business details in the format search engines use, and a checklist for your listings. Nobody can honestly promise a ranking.` },
-    { q: "What do I pay each month?", a: `Nothing you have to pay me. Hosting can sit on a free plan. The Care Plan at ${price.care} is optional, and you can cancel whenever.` },
+    { q: "What do I pay each month?", a: `Nothing you have to pay me. Hosting can sit on a free plan. Monthly plans are optional, from ${price.care}, and you can cancel whenever.` },
   ],
 } as const;

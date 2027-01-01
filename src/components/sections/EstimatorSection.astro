@@ -2,7 +2,7 @@
 import { estimator, packages, automation } from "../../data/site";
 import { custom, need, price } from "../../data/prices";
 const [brandCard, siteCard, seoCard, automationCard] = estimator.cards;
-const [brandSitePkg, authorityPkg, carePkg] = packages.items;
+const [brandSitePkg, authorityPkg, plansPkg] = packages.items;
 const cardData = (c: (typeof estimator.cards)[number], cardNeed: string) => ({ min: c.min, max: c.max, name: c.name, timeline: c.timeline, need: cardNeed });
 const emptyNote = `Brand + Flagship Site is ${price.brandSite}. Full Local Authority is ${price.authority}. Automation starts with the ${price.automationAudit} audit.`;
 const keyLabel = (c: (typeof estimator.cards)[number]) => `${c.name}, $${c.min.toLocaleString("en-US")} to $${c.max.toLocaleString("en-US")}, ${c.timeline}`;
@@ -109,15 +109,13 @@ const sitePricesJson = JSON.stringify({
             </li>
             <li class="pkg">
               <p class="pkg-dur etch-soft">Month to month</p>
-              <h4 class="pkg-name etch">Care Plan</h4>
-              <p class="pkg-price">{carePkg.price}</p>
+              <h4 class="pkg-name etch">Monthly plans</h4>
+              <p class="pkg-price">{plansPkg.price}</p>
               <span class="pkg-badge">Optional</span>
               <ul class="etch-soft">
-                <li>Monthly photo and review updates</li>
-                <li>Seasonal promos on the site</li>
-                <li>Ongoing listing upkeep</li>
+                {plansPkg.bullets.map((b) => <li>{b}</li>)}
               </ul>
-              <a class="pkg-ask" href="#contact" data-need={carePkg.need}>Ask about this package</a>
+              <a class="pkg-ask" href="#plans">Compare the plans</a>
             </li>
           </ol>
           <div class="actions">
@@ -194,14 +192,12 @@ const sitePricesJson = JSON.stringify({
         <a href="#contact" data-need={authorityPkg.need}>Ask about this package</a>
       </li>
       <li>
-        <p class="m-pkg-h"><span>Care Plan</span><b>{carePkg.price}</b></p>
+        <p class="m-pkg-h"><span>Monthly plans</span><b>{plansPkg.price}</b></p>
         <p class="m-pkg-d">Month to month. Optional.</p>
         <ul>
-          <li>Monthly photo and review updates</li>
-          <li>Seasonal promos on the site</li>
-          <li>Ongoing listing upkeep</li>
+          {plansPkg.bullets.map((b) => <li>{b}</li>)}
         </ul>
-        <a href="#contact" data-need={carePkg.need}>Ask about this package</a>
+        <a href="#plans">Compare the plans</a>
       </li>
     </ol>
   </div>

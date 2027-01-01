@@ -49,7 +49,9 @@ All prices on the live site read from a single source of truth in `src/data/pric
 | Review Ask, installed | $750 | One time |
 | Both tools together | $1,800 | One time |
 | Automation audit | $750 | Credited toward the first build |
-| Care Plan or tool support (optional) | $149/mo | Month to month |
+| Care, monthly plan (optional) | $149/mo | Month to month, up to 30 minutes of edits |
+| Growth, monthly plan (optional) | $349/mo | Month to month, up to 2 hours of work |
+| Partner, monthly plan (optional) | $749/mo | Month to month, up to 5 hours of work |
 
 ## Stack
 

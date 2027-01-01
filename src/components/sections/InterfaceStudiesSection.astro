@@ -84,7 +84,7 @@ const frames = [
       near.unobserve(e.target);
       const box = e.target as HTMLElement, f = document.createElement("iframe");
       f.title = box.dataset.label!; f.src = box.dataset.src!; f.style.visibility = "hidden";
-      f.addEventListener("load", () => setTimeout(() => { f.style.visibility = ""; }, 600), { once: true });
+      f.addEventListener("load", () => setTimeout(() => { if (f.contentDocument?.querySelector("canvas")) f.style.visibility = ""; else f.remove(); }, 600), { once: true });
       box.append(f);
     }
   }, { rootMargin: "500px 0px" });

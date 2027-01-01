@@ -20,6 +20,7 @@
       "url": "https://niftystudio.pages.dev/",
       "jobTitle": "Brand designer, web developer, and automation engineer",
       "email": "niftystudiodesigns@gmail.com",
+      "telephone": "+1-619-665-4392",
       "knowsLanguage": [
         "en",
         "pt",
@@ -59,6 +60,7 @@
       "image": "https://niftystudio.pages.dev/images/og-image.png",
       "description": "Nifty Studio is Igor Lima's studio in El Cajon, San Diego. Brand identity, vector logos, interactive websites, local SEO and AI search setup, and workflow automation for small businesses in San Diego County and worldwide.",
       "email": "niftystudiodesigns@gmail.com",
+      "telephone": "+1-619-665-4392",
       "founder": {
         "@id": "https://niftystudio.pages.dev/#person"
       },
@@ -123,6 +125,7 @@
         "@type": "ContactPoint",
         "contactType": "sales",
         "email": "niftystudiodesigns@gmail.com",
+        "telephone": "+1-619-665-4392",
         "url": "https://niftystudio.pages.dev/#contact",
         "availableLanguage": [
           "English",
@@ -511,9 +514,9 @@
     },
     {
       "@type": "Offer",
-      "@id": "https://niftystudio.pages.dev/#offer-care-plan",
-      "name": "Care Plan",
-      "description": "Optional monthly care, month to month. Cancel whenever.",
+      "@id": "https://niftystudio.pages.dev/#offer-plan-care",
+      "name": "Care",
+      "description": "Optional monthly plan: monitoring, fixes if something breaks, and up to 30 minutes of small edits a month. Month to month. Unused time does not roll over.",
       "priceCurrency": "USD",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
@@ -523,7 +526,123 @@
       "seller": {
         "@id": "https://niftystudio.pages.dev/#business"
       },
-      "url": "https://niftystudio.pages.dev/#packages",
+      "url": "https://niftystudio.pages.dev/#plans",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "El Cajon, CA"
+        },
+        {
+          "@type": "City",
+          "name": "La Mesa, CA"
+        },
+        {
+          "@type": "City",
+          "name": "Santee, CA"
+        },
+        {
+          "@type": "City",
+          "name": "Lakeside, CA"
+        },
+        {
+          "@type": "City",
+          "name": "Alpine, CA"
+        },
+        {
+          "@type": "City",
+          "name": "Spring Valley, CA"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "San Diego County"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "California"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide (remote)"
+        }
+      ]
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://niftystudio.pages.dev/#offer-plan-growth",
+      "name": "Growth",
+      "description": "Optional monthly plan: everything in Care and up to 2 hours of work a month, covering photos, reviews, a seasonal promo, listing upkeep and a short monthly report. Month to month. Unused time does not roll over.",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "USD",
+        "unitText": "month"
+      },
+      "seller": {
+        "@id": "https://niftystudio.pages.dev/#business"
+      },
+      "url": "https://niftystudio.pages.dev/#plans",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "El Cajon, CA"
+        },
+        {
+          "@type": "City",
+          "name": "La Mesa, CA"
+        },
+        {
+          "@type": "City",
+          "name": "Santee, CA"
+        },
+        {
+          "@type": "City",
+          "name": "Lakeside, CA"
+        },
+        {
+          "@type": "City",
+          "name": "Alpine, CA"
+        },
+        {
+          "@type": "City",
+          "name": "Spring Valley, CA"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "San Diego County"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "California"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide (remote)"
+        }
+      ]
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://niftystudio.pages.dev/#offer-plan-partner",
+      "name": "Partner",
+      "description": "Optional monthly plan: everything in Growth, up to 5 hours of work a month, a new page or automation improvement each month, and priority replies. Month to month. Unused time does not roll over.",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "priceCurrency": "USD",
+        "unitText": "month"
+      },
+      "seller": {
+        "@id": "https://niftystudio.pages.dev/#business"
+      },
+      "url": "https://niftystudio.pages.dev/#plans",
       "areaServed": [
         {
           "@type": "City",

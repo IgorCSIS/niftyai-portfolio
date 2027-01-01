@@ -1,5 +1,5 @@
 ---
-import { contact } from "../../data/site";
+import { contact, site } from "../../data/site";
 ---
 <div class="ns-sec ns-contact ns-sec--defer">
 <svg class="finish-defs" aria-hidden="true" focusable="false">
@@ -52,7 +52,7 @@ import { contact } from "../../data/site";
       <header class="head pc">
         <p class="eyebrow">Contact</p>
         <h2 class="title" id="contact-title">Tell me about your business. I will reply with next steps.</h2>
-        <p class="intro"><span class="intro-line">A short note is enough. I read everything myself and reply within one business day.</span> <span class="intro-line">If it looks like a fit, you get a fixed quote in writing.</span> <span class="intro-line">Rather talk it through first? A short call is fine too.</span></p>
+        <p class="intro"><span class="intro-line">A short note is enough. I read everything myself and reply within one business day.</span> <span class="intro-line">If it looks like a fit, you get a fixed quote in writing.</span> <span class="intro-line">Rather talk it through first? Call me at <a class="tel" href={site.phoneHref}>{site.phone}</a>.</span></p>
       </header>
 
       <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
@@ -173,10 +173,14 @@ import { contact } from "../../data/site";
               <span class="knob-label" data-submit-label>Send my note</span>
             </button>
 
+            <button type="submit" class="send ns-key" data-submit-touch aria-describedby="form-status">
+              <span class="send-in"><span data-submit-label>Send my note</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 11.2 20.6 3.6c.5-.2 1 .3.8.8l-7.6 17.2c-.2.5-1 .5-1.1-.1l-2-6.9-6.9-2c-.6-.2-.6-.9-.4-1.4ZM10.9 14.4 20 5"/></svg></span>
+            </button>
+
             <button type="button" class="tag pc" id="copy-email" data-email="niftystudiodesigns@gmail.com" aria-label="Copy email address niftystudiodesigns@gmail.com">
               <span class="tag-body">
                 <img src="/images/sections/contact/img-03.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
-                <span class="tag-text" aria-hidden="true"><span>niftystudiodesigns</span><span>@gmail.com</span></span>
+                <span class="tag-text" aria-hidden="true"><span>niftystudiodesigns</span><span>@gmail.com</span><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5v-.2A2.3 2.3 0 0 0 13.200 3H5.300A2.300 2.300 0 0 0 3 5.300v7.900a2.300 2.300 0 0 0 2.300 2.300h.2"/></svg></span>
                 <span class="tag-copied" aria-hidden="true">Copied</span>
               </span>
             </button>
@@ -216,6 +220,7 @@ import { contact } from "../../data/site";
         <div>
           <h3>Elsewhere</h3>
           <p class="where">Monday to Friday, Pacific time. Based in El Cajon. Working with clients worldwide.</p>
+          <p class="where">Phone: <a class="mail-link" href={site.phoneHref}>{site.phone}</a></p>
           <p class="where">Email: <a class="mail-link" href="mailto:niftystudiodesigns@gmail.com">niftystudiodesigns@gmail.com</a></p>
           <div class="else">
             <a href="https://www.linkedin.com/in/mrigorlima" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -255,7 +260,7 @@ import { contact } from "../../data/site";
         <div>
           <p class="foot-h">Start here</p>
           <a href="#contact" class="ns-key foot-cta" data-main-cta><span>Get a fixed quote</span></a>
-          <p class="foot-contact"><a class="mail-link" href="mailto:niftystudiodesigns@gmail.com">niftystudiodesigns@gmail.com</a>. El Cajon, California.</p>
+          <p class="foot-contact"><a class="mail-link" href={site.phoneHref}>{site.phone}</a><br><a class="mail-link" href="mailto:niftystudiodesigns@gmail.com">niftystudiodesigns@gmail.com</a>. El Cajon, California.</p>
           <div class="foot-social">
             <a href="https://www.linkedin.com/in/mrigorlima" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://github.com/IgorCSIS" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -1335,13 +1340,23 @@ import { contact } from "../../data/site";
   word-break: normal;
   overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(247,243,235,0.38) transparent;
 }
+
+/* An empty field has nothing to scroll. Once there is more text than fits, a slim thumb with no arrows shows. */
+.ns-contact .well textarea.ctl:placeholder-shown { overflow: hidden; }
 
 .ns-contact .well textarea.ctl::-webkit-scrollbar { width: 5px; }
 
+.ns-contact .well textarea.ctl::-webkit-scrollbar-button { display: none; }
+
+.ns-contact .well textarea.ctl::-webkit-scrollbar-track { background: transparent; }
+
 .ns-contact .well textarea.ctl::-webkit-scrollbar-thumb { background: rgba(247,243,235,0.32); border-radius: 5px; }
+
+/* Firefox has no scrollbar parts. Setting these in Chrome would bring the arrows back. */
+@supports not selector(::-webkit-scrollbar) {
+  .ns-contact .well textarea.ctl { scrollbar-width: thin; scrollbar-color: rgba(247,243,235,0.38) transparent; }
+}
 
 
 @media (min-width: 1100px) {
@@ -2494,14 +2509,19 @@ import { contact } from "../../data/site";
   "use strict";
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");
-  var button = form.querySelector("[data-submit]");
-  var label = form.querySelector("[data-submit-label]");
+  /* Desktop shows the knob, phones and tablets show the wide key. They share one state. */
+  var buttons = Array.prototype.slice.call(form.querySelectorAll("[data-submit], [data-submit-touch]"));
+  var labels = Array.prototype.slice.call(form.querySelectorAll("[data-submit-label]"));
+  var labelText = "";
+  function setLabel(text) { labelText = text; labels.forEach(function (el) { el.textContent = text; }); }
+  function setState(name, on) { buttons.forEach(function (el) { el.classList.toggle(name, on); }); }
+  function setDisabled(on) { buttons.forEach(function (el) { el.disabled = on; }); }
   const CTA_LABELS = {
     main: "Get a fixed quote",
     submit: "Send my note"
   };
   var defaultLabel = CTA_LABELS.submit;
-  label.textContent = defaultLabel;
+  setLabel(defaultLabel);
   document.querySelectorAll("[data-main-cta]").forEach(function (el) {
     el.textContent = CTA_LABELS.main;
   });
@@ -2632,20 +2652,22 @@ import { contact } from "../../data/site";
   });
 
   /* Weighted press on the knob */
-  function pressDown() { button.classList.add("is-down"); }
+  function pressDown() { setState("is-down", true); }
   function pressUp() {
-    if (reduceMQ.matches) { button.classList.remove("is-down"); return; }
-    window.setTimeout(function () { button.classList.remove("is-down"); }, 140);
+    if (reduceMQ.matches) { setState("is-down", false); return; }
+    window.setTimeout(function () { setState("is-down", false); }, 140);
   }
-  button.addEventListener("pointerdown", pressDown);
-  button.addEventListener("pointerup", pressUp);
-  button.addEventListener("pointerleave", function () { button.classList.remove("is-down"); });
-  button.addEventListener("pointercancel", function () { button.classList.remove("is-down"); });
-  button.addEventListener("keydown", function (e) {
-    if (e.key === " " || e.key === "Enter") pressDown();
-  });
-  button.addEventListener("keyup", function (e) {
-    if (e.key === " " || e.key === "Enter") pressUp();
+  buttons.forEach(function (button) {
+    button.addEventListener("pointerdown", pressDown);
+    button.addEventListener("pointerup", pressUp);
+    button.addEventListener("pointerleave", function () { setState("is-down", false); });
+    button.addEventListener("pointercancel", function () { setState("is-down", false); });
+    button.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.key === "Enter") pressDown();
+    });
+    button.addEventListener("keyup", function (e) {
+      if (e.key === " " || e.key === "Enter") pressUp();
+    });
   });
 
   form.addEventListener("submit", function (event) {
@@ -2672,9 +2694,9 @@ import { contact } from "../../data/site";
     if (typeof fetch !== "function") return;
     event.preventDefault();
     writeSalesBrief();
-    button.disabled = true;
-    button.classList.remove("is-sent");
-    label.textContent = "Sending";
+    setDisabled(true);
+    setState("is-sent", false);
+    setLabel("Sending");
 
     var payload = new FormData(form);
     fetch(form.action, { method: "POST", body: payload, headers: { Accept: "application/json" } })
@@ -2685,8 +2707,8 @@ import { contact } from "../../data/site";
             writeSalesBrief();
             RULES.forEach(function (rule) { setFieldError(rule.name, null); });
             showStatus("Got it. I read everything myself and will reply within one business day.", "ok");
-            label.textContent = "Sent";
-            button.classList.add("is-sent");
+            setLabel("Sent");
+            setState("is-sent", true);
             return;
           }
           showStatus("That did not go through." + fallbackLine, "error");
@@ -2696,19 +2718,19 @@ import { contact } from "../../data/site";
         showStatus("Network trouble on the way out. Try again in a moment." + fallbackLine, "error");
       })
       .then(function () {
-        if (label.textContent !== "Sent") {
-          button.disabled = false;
-          label.textContent = defaultLabel;
+        if (labelText !== "Sent") {
+          setDisabled(false);
+          setLabel(defaultLabel);
         } else {
-          button.disabled = false;
+          setDisabled(false);
         }
       });
   });
 
   form.addEventListener("input", function () {
-    if (label.textContent === "Sent") {
-      label.textContent = defaultLabel;
-      button.classList.remove("is-sent");
+    if (labelText === "Sent") {
+      setLabel(defaultLabel);
+      setState("is-sent", false);
       clearStatus();
     }
   });
@@ -2874,9 +2896,26 @@ import { contact } from "../../data/site";
   .ns-contact.ns-contact .scene::before { content: ""; position: absolute; z-index: 0; inset: 0 0 auto; height: clamp(70px, 9vw, 150px); background: linear-gradient(var(--stage), rgba(9, 8, 7, .72) 35%, rgba(9, 8, 7, 0)); pointer-events: none; }
   .ns-contact.ns-contact .head { z-index: 2; }
   .ns-contact.ns-contact.ns-contact .form-note { font-size: 15px; }
+  .ns-contact.ns-contact .intro .tel { display: inline-block; padding: 8px 4px; margin: -8px -4px; white-space: nowrap; color: var(--ink-1); font-weight: 500; text-decoration: underline; text-decoration-color: var(--vermilion); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .ns-contact.ns-contact .intro .tel:focus-visible { outline: 2px solid var(--ink-1); outline-offset: 1px; border-radius: 4px; }
+  /* Send: the same enamel key as the main button, so it reads as the one thing to press. */
+  .ns-contact.ns-contact.ns-contact .send-in { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; }
+  .ns-contact.ns-contact.ns-contact .send svg, .ns-contact.ns-contact.ns-contact .tag-text svg { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ns-contact.ns-contact.ns-contact .send.is-down::before { visibility: hidden; }
+  .ns-contact.ns-contact.ns-contact .send.is-down::after { visibility: visible; }
+  @media (min-width: 1100px) {
+    .ns-contact.ns-contact.ns-contact :is(.send, .tag-text svg) { display: none; }
+    /* On desktop the picks already show in the form, and this card covered the intro. */
+    .ns-contact.ns-contact.ns-contact .brief { display: none; }
+  }
   @media (min-width: 1100px) {
     .ns-contact.ns-contact.ns-contact :is(.etch, .knob-label, .tag-note) { font-size: max(15px, 1.1cqw); }
     .ns-contact.ns-contact.ns-contact .etch .opt { font-size: 0.9em; }
+    .ns-contact.ns-contact.ns-contact :is(.etch, .knob-label, .tag-note) { color: var(--ink-2); -webkit-text-fill-color: var(--ink-2); }
+    /* A wider plate, so the address stays on one line. */
+    .ns-contact.ns-contact.ns-contact .tag { left: 71.05%; width: 17.3%; }
+    .ns-contact.ns-contact.ns-contact .tag .tag-text { left: 4%; right: 4%; flex-direction: row; justify-content: center; font-size: max(11px, 0.92cqw); }
+    .ns-contact.ns-contact.ns-contact .tag .tag-text > span { display: inline; }
   }
   @media (max-width: 1099px) {
     .ns-contact.ns-contact .scene-m { background: radial-gradient(56% 300px at 50% 330px, rgba(150, 122, 92, .26), rgba(150, 122, 92, .08) 55%, rgba(9, 8, 7, 0)); }
@@ -2898,8 +2937,15 @@ import { contact } from "../../data/site";
     .ns-contact.ns-contact.ns-contact .tag .tag-body { position: absolute; inset: 0; display: grid; place-items: center; background: none; box-shadow: none; clip-path: none; transform: none; }
     .ns-contact.ns-contact.ns-contact .tag img { display: none; }
     .ns-contact.ns-contact.ns-contact .tag::before { content: ""; position: absolute; z-index: -1; inset: -14px; border: 31px solid transparent; border-image: url("/images/ui/dark-up.webp") 104 fill / 31px stretch; }
-    .ns-contact.ns-contact.ns-contact .tag :is(.tag-text, .tag-copied) { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; width: auto; height: auto; transform: none; filter: none; text-shadow: none; color: var(--ink-1) !important; font: 500 16px/1 "Satoshi" !important; letter-spacing: 0; }
-    .ns-contact.ns-contact.ns-contact .tag-text > span { display: inline; color: inherit !important; font: inherit !important; }
-    .ns-contact.ns-contact.ns-contact .m-actions > .tag-note.pc { font-size: 15px; }
+    .ns-contact.ns-contact.ns-contact .tag.tag.tag :is(.tag-text, .tag-copied) { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; width: auto; height: auto; transform: none; filter: none; text-shadow: none; color: var(--ink-1) !important; font: 500 16px/1 "Satoshi" !important; letter-spacing: 0; }
+    .ns-contact.ns-contact.ns-contact .tag.tag.tag .tag-text > span { display: inline; color: inherit !important; font: inherit !important; }
+    .ns-contact.ns-contact.ns-contact .tag.tag.tag :is(.tag-text, .tag-copied) { flex-direction: row; gap: 0; -webkit-text-fill-color: currentColor; }
+    .ns-contact.ns-contact.ns-contact .tag-text svg { margin-left: 12px; color: #d9a47f; }
+    .ns-contact.ns-contact.ns-contact .tag.tag.tag .tag-copied { background: none; box-shadow: none; border: 0; text-transform: none; font-weight: 700 !important; }
+    .ns-contact.ns-contact.ns-contact .m-actions > .tag-note.pc { display: none; }
+    .ns-contact.ns-contact.ns-contact .m-actions { display: flex; flex-direction: column; align-items: stretch; gap: 26px; padding: 0 3px; margin: 30px 0 8px; }
+    .ns-contact.ns-contact.ns-contact .send { width: 100%; min-height: 62px; font-size: 19px; }
+    .ns-contact.ns-contact.ns-contact .tag.pc { max-width: none; margin: 0; }
+    .ns-contact.ns-contact.ns-contact .knob { display: none; }
   }
 </style>
