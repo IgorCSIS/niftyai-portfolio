@@ -203,7 +203,7 @@ export const packages = {
  * every link in Selected work and Ready-made for trades switches to it.
  * Example: "https://example.pages.dev/" (keep the slash at the end).
  */
-export const pages = { trades: "", lab: "" };
+export const pages = { trades: "https://niftytrades.pages.dev/", lab: "https://niftylabs.pages.dev/" };
 const onPage = (page: string, id: string, now: string) => (page ? `${page}#${id}` : now);
 
 export const work = {
@@ -273,7 +273,7 @@ export const readyMade = {
       bullets: ["Everything in Instant Lead Response", "Everything in Review Ask", "One install, one person to call"],
       need: need.tradesPair,
       cta: "Get both",
-      demo: "",
+      demo: pages.trades,
       featured: true,
     },
     {
