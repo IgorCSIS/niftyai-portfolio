@@ -122,7 +122,8 @@
         "https://www.instagram.com/{{handle}}/",
         "https://www.youtube.com/@{{handle}}",
         "https://www.tiktok.com/@{{handle}}",
-        "https://www.linkedin.com/company/{{handle}}/"
+        "https://www.linkedin.com/company/{{handle}}/",
+        "https://www.facebook.com/{{handle}}/"
       ],
       "contactPoint": {
         "@type": "ContactPoint",

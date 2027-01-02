@@ -79,6 +79,7 @@ ${combined ? "\n## Combined pages\n\n" + combined + "\n" : ""}
 - Studio on YouTube: https://www.youtube.com/@${brand.handle}
 - Studio on TikTok: https://www.tiktok.com/@${brand.handle}
 - Studio on LinkedIn: https://www.linkedin.com/company/${brand.handle}/
+- Studio on Facebook: https://www.facebook.com/${brand.handle}/
 - Igor Lima on GitHub: https://github.com/IgorCSIS
 - Igor Lima on LinkedIn: https://www.linkedin.com/in/mrigorlima
 `;
