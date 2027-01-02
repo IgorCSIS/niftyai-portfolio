@@ -50,6 +50,7 @@ Monthly plans for a website or a ready-made tool. Optional, month to month. Unus
 - [Home](${brand.url}/): work, services, prices, about, FAQ and contact.
 - [Branding](${brand.url}/branding/): brand identity and vector logo design.
 - [Websites](${brand.url}/websites/): interactive website design.
+- [Showroom](${brand.url}/showroom/): working interface pieces visitors can touch, each designed and coded by Igor Lima.
 - [Local SEO and AI search](${brand.url}/local-seo/): what the setup includes and what it costs.
 - [Automation](${brand.url}/automation/): the audit, custom builds and ready-made tools for trades.
 - [Ridgeview Remodeling demo](https://ridgeview-demo.pages.dev/): a demo brand and website, not a client.

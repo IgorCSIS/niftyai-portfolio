@@ -1,0 +1,66 @@
+---
+import { showroom } from "../../data/showroom";
+import Label from "./Label.astro";
+const I = "/images/showroom/smile", start = 3;
+---
+<figure class="shade" id="shade-guide" data-names={JSON.stringify(showroom.shades)}>
+  <div class="sr-window">
+    <div class="face">
+      {showroom.lights.map(([id], i) => (
+        <div class:list={["light", { on: i === 0 }]} data-light={id}>
+          {["deep", "white"].map((k) => (
+            <picture><source media="(max-width: 767px)" srcset={`${I}/smile-${id}-natural-${k}-m.webp`}><img class={k} src={`${I}/smile-${id}-natural-${k}.webp`} width="2000" height="1125" alt={i === 0 && k === "deep" ? "A close view of a smile modeled in porcelain" : ""} loading="lazy" decoding="async" draggable="false"></picture>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <figcaption>
+    <Label id="shade" />
+    <div class="set">
+      <output aria-live="polite">{showroom.shades[start]}</output>
+      <div class="tabs">
+        <div class="teeth" aria-hidden="true">{showroom.shadeColors.map((c, i) => <svg viewBox="0 0 44 56" fill={c} class:list={[{ on: i === start }]}><path d="M6 20C5 9 12 3 22 3s17 6 16 17c-1 9-2 20-5 29-1 4-4 5-11 5s-10-1-11-5C8 40 7 29 6 20Z"/></svg>)}</div>
+        <input type="range" min="0" max="6" step="1" value={start} aria-label="Tooth shade" aria-valuetext={showroom.shades[start]}>
+      </div>
+      <div class="lights" role="group" aria-label="Light">{showroom.lights.map(([id, n], i) => <button type="button" class="ns-tab" aria-pressed={i === 0 ? "true" : "false"} data-light={id}>{n}</button>)}</div>
+    </div>
+  </figcaption>
+</figure>
+
+<style>
+  .shade { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(300px, 1fr); gap: clamp(56px, 5vw, 96px); align-items: center; }
+  .sr-window { aspect-ratio: 16 / 10; }
+  .face { position: absolute; inset: 0; overflow: hidden; border-radius: 7px; background: #f2d8ce; }
+  .light { position: absolute; inset: 0; opacity: 0; transition: opacity 620ms var(--ease-soft, ease); }
+  .light.on { opacity: 1; z-index: 1; }
+  .light img { position: absolute; right: 0; top: 50%; width: 146%; height: auto; max-width: none; transform: translateY(-52%); }
+  .white { opacity: var(--white, 0.5); transition: opacity 240ms linear; }
+  .set { margin-top: 34px; }
+  output { display: block; min-height: 1.4em; font-size: 17px; color: var(--ink-1); }
+  .tabs { position: relative; max-width: 420px; margin-top: 14px; }
+  .teeth { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .teeth svg { width: 100%; display: block; transform-origin: 50% 100%; transition: transform 320ms var(--ease-spring, ease), opacity 160ms linear; filter: drop-shadow(0 5px 7px #0009); }
+  .teeth svg.on { transform: translateY(-9px) scale(1.1); }
+  .tabs input { position: absolute; inset: -12px 0; width: 100%; height: calc(100% + 24px); margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+  .tabs:has(input:focus-visible) { outline: 2px solid var(--ink-1); outline-offset: 16px; border-radius: 4px; }
+  .lights { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .lights .ns-tab[aria-pressed="true"] { background: linear-gradient(180deg, #f1e8da, #ddd1c0); }
+  @media (max-width: 1023px) { .shade { grid-template-columns: 1fr; gap: 0; } figcaption { margin-top: 32px; } }
+  @media (max-width: 767px) { .sr-window { aspect-ratio: 1 / 0.92; } .light img { right: auto; left: 0; width: 100%; } .lights { gap: 10px; } .lights .ns-tab { padding: 0 14px; font-size: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .light, .white, .teeth svg { transition: none; } }
+</style>
+
+<script>
+  import { touched } from "../../lib/showroom/touch";
+  const root = document.querySelector<HTMLElement>(".shade")!, range = root.querySelector("input")!, out = root.querySelector("output")!, teeth = [...root.querySelectorAll(".teeth svg")];
+  const names: string[] = JSON.parse(root.dataset.names!);
+  range.addEventListener("input", () => {
+    const i = Number(range.value); root.style.setProperty("--white", String(i / 6)); out.textContent = names[i]; range.setAttribute("aria-valuetext", names[i]);
+    teeth.forEach((t, k) => t.classList.toggle("on", k === i)); touched("shade");
+  });
+  root.querySelectorAll<HTMLButtonElement>(".lights button").forEach((b) => b.addEventListener("click", () => {
+    root.querySelectorAll(".lights button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    root.querySelectorAll<HTMLElement>(".light").forEach((l) => l.classList.toggle("on", l.dataset.light === b.dataset.light)); touched("shade");
+  }));
+</script>

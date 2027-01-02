@@ -1,0 +1,57 @@
+---
+import { showroom, pieces } from "../../data/showroom";
+import Label from "./Label.astro";
+const e = showroom.end;
+---
+<section class="ending" id="seal" aria-labelledby="sr-end" data-note={e.note("{piece}")}>
+  <div class="sr-window" data-control="seal" data-src="/studies/wax-seal.html#embed" data-label="Wax seal, a working button"><img src="/images/showroom/switches/seal.webp" width="1260" height="840" alt="Warm red wax on a brass dish beside a seal with a walnut handle" loading="lazy" decoding="async"></div>
+  <div class="ask">
+    <h2 id="sr-end">{e.title}</h2>
+    <p class="lead">{e.lead}</p>
+    <label for="sr-pick">{e.pick}</label>
+    <div class="pick"><select id="sr-pick"><option value="">{e.none}</option>{Object.entries(pieces).map(([id, p]) => <option value={id}>{p.name}</option>)}</select></div>
+    <div class="row"><button type="button" class="ns-key"><span>{e.stamp}</span></button><a class="tlink" href="#contact">Skip to the form</a></div>
+  </div>
+</section>
+
+<style>
+  .ending { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: clamp(56px, 6vw, 120px); align-items: center; max-width: 1920px; margin: 0 auto; padding: clamp(110px, 10vw, 180px) var(--page-gutter) clamp(60px, 6vw, 110px); }
+  .sr-window { aspect-ratio: 3 / 2; }
+  h2 { margin: 0; font-family: "Clash Display"; font-size: var(--section-title); font-weight: 600; line-height: 1.06; letter-spacing: -0.025em; word-spacing: 0.1em; color: var(--ink-1); }
+  .lead { max-width: 38ch; margin: 18px 0 34px; font-size: 18px; line-height: 1.55; color: var(--ink-2); }
+  label { display: block; margin-bottom: 10px; font-family: "National Park"; font-size: 17px; font-weight: 600; color: var(--ink-1); }
+  .pick { position: relative; max-width: 420px; }
+  .pick::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border: solid #e6b48d; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+  select { appearance: none; width: 100%; min-height: 56px; padding: 0 46px 0 18px; border: 0; border-radius: 9px; background: #14100d; box-shadow: inset 0 3px 8px #000c, 0 0 0 1px #5d3e2a, 0 1px 0 1px #a8744f80; font-family: "Satoshi"; font-size: 17px; color: var(--ink-1); cursor: pointer; }
+  select:focus-visible { outline: 2px solid var(--ink-1); outline-offset: 4px; }
+  option { background: #14100d; }
+  .row { display: flex; align-items: center; gap: 28px; margin-top: 36px; }
+  @media (max-width: 1023px) { .ending { grid-template-columns: minmax(0, 1fr); } .ask { max-width: 560px; } }
+</style>
+
+<script>
+  import { pieces } from "../../data/showroom";
+  import { mount } from "../../lib/showroom/controls";
+  import { calm } from "../../lib/showroom/touch";
+  const root = document.querySelector<HTMLElement>(".ending")!, pick = root.querySelector("select")!, key = root.querySelector<HTMLButtonElement>(".ns-key")!;
+  const count: Record<string, number> = {}; let chosen = false, seal: any = null, last = "";
+  window.addEventListener("showroom:touch", (e) => {
+    const id = (e as CustomEvent<string>).detail; if (id === "seal" || chosen) return;
+    count[id] = (count[id] ?? 0) + 1; pick.value = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+  });
+  pick.addEventListener("change", () => { chosen = true; });
+  const toForm = () => {
+    const note = document.getElementById("cf-message") as HTMLTextAreaElement | null, id = pick.value as keyof typeof pieces;
+    if (note) {
+      const line = id ? root.dataset.note!.replace("{piece}", pieces[id].name.replace(/^The /, "the ")) : "";
+      // Replace only the line written here before, never the visitor's own words.
+      if (last && note.value.startsWith(last)) note.value = note.value.slice(last.length);
+      note.value = line + note.value; last = line; note.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    document.getElementById("contact")?.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+    (document.getElementById("cf-name") as HTMLElement | null)?.focus({ preventScroll: true });
+  };
+  mount(root.querySelector<HTMLElement>("[data-control]")!, (win) => { seal = win.__SIGNET; });
+  window.addEventListener("message", (e) => { if (e.origin === location.origin && e.data?.type === "stamped") setTimeout(toForm, 700); });
+  key.addEventListener("click", () => { if (!seal || calm.matches || seal.state.phase === "sealed") toForm(); else if (seal.state.phase === "molten") seal.trigger(); });
+</script>

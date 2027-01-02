@@ -1,0 +1,114 @@
+---
+// Four objects on one counter, rendered in the same light. Each frame exists with the lamp off and with it on.
+import { showroom, type PieceId } from "../../data/showroom";
+import meta from "../../data/counter.json";
+import Label from "./Label.astro";
+const C = "/images/showroom/counter";
+const items: { id: PieceId; x: number; act: string; box: number[] }[] = meta.items as any;
+---
+<section class="counter" id="counter" aria-labelledby="sr-co">
+  <header class="sr-head"><h2 id="sr-co">{showroom.counter.title}</h2><p>{showroom.counter.lead}</p></header>
+  <div class="slide" tabindex="-1">
+    <div class="scene" data-meta={JSON.stringify(meta)}>
+      <div class="pic">
+      <picture><source media="(max-width: 767px)" srcset={`${C}/m/base-a.webp`}><img src={`${C}/d/base-a.webp`} width="2560" height="1072" alt="A brass desk bell, an opal lamp, a silver cloche and an oak stool on a dark walnut counter" loading="lazy" decoding="async" draggable="false"></picture>
+      <canvas aria-hidden="true"></canvas>
+      {items.map((t) => (
+        <button type="button" data-item={t.id} aria-label={t.act} aria-pressed={t.id === "opal" || t.id === "cloche" ? "false" : undefined} style={`left:${t.box[0] * 100}%;top:${t.box[1] * 100}%;width:${(t.box[2] - t.box[0]) * 100}%;height:${(t.box[3] - t.box[1]) * 100}%`}></button>
+      ))}
+      </div>
+      <div class="labels">{items.map((t) => <div style={`left:${t.x * 100}%`}><Label id={t.id} /></div>)}</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .counter { position: relative; padding-bottom: 70px; padding-top: clamp(100px, 10vw, 180px); }
+  .slide { margin-top: clamp(0px, 1vw, 20px); overflow: hidden; }
+  .scene { position: relative; width: 100%; max-width: 2200px; margin: 0 auto; padding-bottom: 130px; }
+  .pic { position: relative; }
+  img, canvas { display: block; width: 100%; height: auto; aspect-ratio: 2560 / 1072; -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 90%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 90%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  canvas { position: absolute; inset: 0 0 auto; opacity: 0; pointer-events: none; }
+  .live canvas { opacity: 1; }
+  .live img { visibility: hidden; }
+  button { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-x pan-y; -webkit-tap-highlight-color: transparent; border-radius: 18px; }
+  button[data-item="stool"] { cursor: grab; touch-action: pan-y; }
+  button:focus-visible { outline: 2px solid var(--ink-1); outline-offset: -8px; }
+  /* The boxes below are measured against the picture, not the labels under it. */
+  .labels { position: absolute; inset: auto 0 0; height: 126px; }
+  .labels > div { position: absolute; top: 0; width: 250px; margin-left: -125px; text-align: center; }
+  @media (max-width: 1023px) and (min-width: 768px) { .labels > div { width: 180px; margin-left: -90px; } }
+  @media (max-width: 767px) {
+    .slide { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .slide::-webkit-scrollbar { display: none; }
+    .scene { width: 1060px; max-width: none; margin: 0; }
+    .labels > div { scroll-snap-align: center; }
+  }
+</style>
+
+<script>
+  import { calm, touched, watch } from "../../lib/showroom/touch";
+  import { soundOn } from "../../lib/showroom/controls";
+  const scene = document.querySelector<HTMLElement>(".counter .scene")!, slide = scene.parentElement!, cv = scene.querySelector("canvas")!, g = cv.getContext("2d")!;
+  const meta = JSON.parse(scene.dataset.meta!), small = matchMedia("(max-width: 767px)").matches, size = small ? "m" : "d";
+  const url = (n: string) => `/images/showroom/counter/${size}/${n}.webp`;
+  const get = async (n: string) => { const im = new Image(); im.src = url(n); await im.decode(); return im; };
+  type Pair = [HTMLImageElement, HTMLImageElement];
+  const base: Pair[] = [], reel: Record<string, Pair> = {};
+  const s = { glow: 0, lit: false, lid: 0, lidV: 0, open: false, ring: -1, turn: 0, turnV: 0, drag: false };
+  let raf = 0, last = 0, ready = false;
+  const buttons = Object.fromEntries([...scene.querySelectorAll<HTMLButtonElement>("button")].map((b) => [b.dataset.item!, b]));
+
+  const pair = (p: Pair | undefined, x: number, y: number, w: number, h: number) => { if (!p) return; g.globalAlpha = 1; g.drawImage(p[0], x, y, w, h); if (s.glow > 0) { g.globalAlpha = s.glow; g.drawImage(p[1], x, y, w, h); } };
+  const draw = () => {
+    const W = cv.width, H = cv.height; pair(base[0], 0, 0, W, H);
+    const put = (k: string, i: number) => { if (!i) return; const sheet = reel[k]; if (!sheet) return;
+      // Each sheet holds frames 1 and up, in rows. Frame 0 is the picture underneath.
+      const [x, y, w, h] = meta.crop[k].map((v: number, j: number) => Math.round(v * (j % 2 ? H : W))), c = meta.cols[k], e = 4, sx = ((i - 1) % c) * w + e, sy = Math.floor((i - 1) / c) * h + e; // e: leave out the outermost pixels, where neighbors blend
+      g.globalAlpha = 1; g.drawImage(sheet[0], sx, sy, w - 2 * e, h - 2 * e, x + e, y + e, w - 2 * e, h - 2 * e); if (s.glow > 0) { g.globalAlpha = s.glow; g.drawImage(sheet[1], sx, sy, w - 2 * e, h - 2 * e, x + e, y + e, w - 2 * e, h - 2 * e); }
+    };
+    const n = meta.n; put("bell", s.ring < 0 ? 0 : Math.round(Math.sin(Math.min(1, s.ring) * Math.PI) * (n.bell / 2)));
+    put("cloche", Math.round(Math.max(0, Math.min(1, s.lid)) * (n.cloche - 1)));
+    put("stool", ((Math.round(s.turn * n.stool) % n.stool) + n.stool) % n.stool);
+  };
+  const tick = (now: number) => {
+    const dt = last ? Math.min(0.04, (now - last) / 1000) : 0.016; last = now; let busy = s.drag;
+    const to = s.lit ? 1 : 0; if (s.glow !== to) { s.glow = calm.matches ? to : to ? Math.min(1, s.glow + dt / 0.34) : Math.max(0, s.glow - dt / 0.24); busy = true; }
+    const up = s.open ? 1 : 0; if (calm.matches) { s.lid = up; s.lidV = 0; } else { const a = 62 * (up - s.lid) - 13.4 * s.lidV; s.lidV += a * dt; s.lid += s.lidV * dt; if (Math.abs(up - s.lid) < 0.002 && Math.abs(s.lidV) < 0.02) { s.lid = up; s.lidV = 0; } else busy = true; }
+    if (s.ring >= 0) { s.ring += dt / 0.2; if (s.ring >= 1) s.ring = -1; busy = true; }
+    if (!s.drag && s.turnV) { s.turn += s.turnV * dt; s.turnV *= Math.exp(-dt * 1.5); if (Math.abs(s.turnV) < 0.012) s.turnV = 0; else busy = true; }
+    draw(); raf = busy ? requestAnimationFrame(tick) : 0; if (!raf) last = 0;
+  };
+  const wake = () => { if (ready && !raf) raf = requestAnimationFrame(tick); };
+
+  // Short recordings, fetched the first time sound is on and something is pressed.
+  let ac: AudioContext | null = null; const clips: Record<string, Promise<AudioBuffer>> = {};
+  const play = async (n: string, v = 0.7) => {
+    if (!soundOn()) return;
+    try {
+      ac ??= new AudioContext(); ac.resume(); clips[n] ??= fetch(`/sounds/${n}.mp3`).then((r) => r.arrayBuffer()).then((b) => ac!.decodeAudioData(b));
+      const src = ac.createBufferSource(), a = ac.createGain(); src.buffer = await clips[n]; a.gain.value = v; src.connect(a).connect(ac.destination); src.start();
+    } catch { /* silence is fine */ }
+  };
+
+  buttons.bell.addEventListener("click", () => { s.ring = 0; play("bell"); touched("bell"); wake(); });
+  buttons.opal.addEventListener("click", () => { s.lit = !s.lit; buttons.opal.setAttribute("aria-pressed", String(s.lit)); play("switch", 0.6); touched("opal"); wake(); });
+  buttons.cloche.addEventListener("click", () => { s.open = !s.open; buttons.cloche.setAttribute("aria-pressed", String(s.open)); play("lid", 0.5); touched("cloche"); wake(); });
+  const st = buttons.stool; let id = -1, x0 = 0, xp = 0, tp = 0, moved = false;
+  st.addEventListener("pointerdown", (e) => { if (e.button) return; id = e.pointerId; x0 = xp = e.clientX; tp = performance.now(); moved = false; s.drag = true; s.turnV = 0; st.setPointerCapture(id); touched("stool"); wake(); });
+  st.addEventListener("pointermove", (e) => { if (e.pointerId !== id) return; const now = performance.now(), d = (e.clientX - xp) / (st.clientWidth * 1.5); if (Math.abs(e.clientX - x0) > 5) moved = true; s.turn += d; s.turnV = s.turnV * 0.5 + (d / Math.max(0.008, (now - tp) / 1000)) * 0.5; xp = e.clientX; tp = now; });
+  for (const n of ["pointerup", "pointercancel"]) st.addEventListener(n, (e) => { if ((e as PointerEvent).pointerId !== id) return; id = -1; s.drag = false; if (performance.now() - tp > 90) s.turnV = 0; s.turnV = calm.matches ? 0 : Math.max(-3, Math.min(3, s.turnV)); wake(); });
+  st.addEventListener("click", () => { if (moved) return; if (calm.matches) s.turn += 0.125; else s.turnV = 1.1; touched("stool"); wake(); });
+  st.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); s.turn += d / meta.n.stool; touched("stool"); wake(); });
+
+  watch(scene, async () => {
+    try {
+      base.push(await Promise.all([get("base-a"), get("base-b")]) as Pair);
+      cv.width = base[0][0].naturalWidth; cv.height = base[0][0].naturalHeight; ready = true; draw(); scene.classList.add("live");
+      // The still pose is already on the counter. The moving frames follow.
+      for (const k of ["cloche", "bell", "stool"]) { reel[k] = await Promise.all([get(`${k}-a`), get(`${k}-b`)]) as Pair; draw(); }
+    } catch { /* the picture stays */ }
+  });
+  // On a phone the counter is wider than the screen, so start with the bell in the middle.
+  if (small) slide.scrollLeft = meta.items[0].x * scene.clientWidth - innerWidth / 2;
+</script>

@@ -1,6 +1,9 @@
 ---
 import { contact, site } from "../../data/site";
 import BrandLogo from "../BrandLogo.astro";
+import { withBase, homeHash } from "../../lib/paths";
+const isShowroom = Astro.url.pathname.replace(/\/$/, "") === withBase("showroom").replace(/\/$/, "");
+const sectionHref = (id: string) => isShowroom ? homeHash(id) : "#" + id;
 ---
 <div class="ns-sec ns-contact ns-sec--defer">
 <svg class="finish-defs" aria-hidden="true" focusable="false">
@@ -239,13 +242,14 @@ import BrandLogo from "../BrandLogo.astro";
         <nav aria-label="Footer">
           <p class="foot-h">Sections</p>
           <ul class="foot-links">
-            <li><a href="#work">Work</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#packages">Pricing</a></li>
-            <li><a href="#about">About</a></li>
+            <li><a href={sectionHref("work")}>Work</a></li>
+            <li><a href={sectionHref("services")}>Services</a></li>
+            <li><a href={sectionHref("packages")}>Pricing</a></li>
+            <li><a href={sectionHref("about")}>About</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="/branding/">Branding</a></li>
             <li><a href="/websites/">Websites</a></li>
+            <li><a href="/showroom/">Showroom</a></li>
             <li><a href="/local-seo/">Local SEO</a></li>
             <li><a href="/automation/">Automation</a></li>
           </ul>

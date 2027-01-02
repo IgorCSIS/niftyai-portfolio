@@ -1,0 +1,64 @@
+---
+// Six working controls in one dark room. The ghost is the room's dimmer.
+import { showroom, type PieceId } from "../../data/showroom";
+import Label from "./Label.astro";
+import StarBar from "../StarBar.astro";
+const S = "/images/showroom/switches";
+const rooms: { id: PieceId; src: string; label: string }[] = [
+  { id: "ghost", src: "/studies/ghost-slider.html#embed-night-80", label: "Linen ghost dimmer, a working slider" },
+  { id: "mushroom", src: "/studies/mushroom-toggle.html#embed-night-on", label: "Mushroom switch, a working toggle" },
+  { id: "cloud", src: "/studies/cloud-slider.html#embed-night-65", label: "Rain cloud slider, a working control" },
+  { id: "golf", src: "/studies/golf-slider.html#embed", label: "Putting green, a working slider" },
+  { id: "player", src: "/studies/now-playing-card.html#embed", label: "Music player, a working control" },
+];
+---
+<section class="switches" id="switches" aria-labelledby="sr-sw">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <header class="sr-head"><h2 id="sr-sw">{showroom.switches.title}</h2><p>{showroom.switches.lead}</p></header>
+  <div class="room">
+    {rooms.map((r) => (
+      <figure class={r.id}>
+        <div class="sr-window" data-control={r.id} data-src={r.src} data-label={r.label}><img src={`${S}/${r.id}.webp`} width="1260" height="840" alt={r.label} loading="lazy" decoding="async"></div>
+        <figcaption><Label id={r.id} /></figcaption>
+      </figure>
+    ))}
+    <figure class="stars"><StarBar /><figcaption><Label id="stars" /></figcaption></figure>
+  </div>
+</section>
+
+<style>
+  .switches { --room: 0.8; position: relative; padding-top: clamp(90px, 9vw, 160px); }
+  .glow { position: absolute; inset: 0; background: radial-gradient(58% 24% at 34% 20%, #c9793c42, transparent 72%), radial-gradient(60% 30% at 74% 58%, #a85f3026, transparent 74%); opacity: calc(0.1 + var(--room) * 1.15); pointer-events: none; }
+  .shade { position: absolute; inset: 0; z-index: 2; background: #040303; opacity: calc((1 - var(--room)) * 0.62); pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); }
+  .sr-head, figcaption, .ghost { position: relative; z-index: 3; }
+  .room { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(40px, 4vw, 76px); row-gap: clamp(76px, 6.4vw, 120px); max-width: 1920px; margin: clamp(56px, 5vw, 90px) auto 0; padding: 0 var(--page-gutter); align-items: end; }
+  figure { margin: 0; min-width: 0; }
+  figcaption { margin-top: 34px; }
+  .sr-window { aspect-ratio: 3 / 2; }
+  .ghost { grid-column: 1 / span 7; }
+  .mushroom { grid-column: 8 / span 5; }
+  .cloud { grid-column: 1 / span 5; }
+  .golf { grid-column: 6 / span 7; }
+  .player { grid-column: 1 / span 7; }
+  .stars { grid-column: 8 / span 5; }
+  .stars figcaption { margin-top: 6px; }
+  @media (max-width: 1023px) { .room { grid-template-columns: 1fr 1fr; } .room > figure { grid-column: auto; } }
+  @media (max-width: 767px) { .room { grid-template-columns: minmax(0, 1fr); row-gap: 64px; } .stars { margin-inline: -8px; } .stars figcaption { padding-inline: 8px; } figcaption { margin-top: 30px; } }
+</style>
+
+<script>
+  import { mount } from "../../lib/showroom/controls";
+  import { touched } from "../../lib/showroom/touch";
+  const section = document.querySelector<HTMLElement>(".switches")!;
+  section.querySelectorAll<HTMLElement>("[data-control]").forEach((box) => mount(box, (win) => {
+    if (box.dataset.control !== "ghost") return;
+    // The room follows the ghost itself, not just its value, so the light moves as it glides.
+    const s = win.document.getElementById("lamp") as any; let raf = 0, was = -1, calm = 0;
+    const follow = () => { const p = s.state.p; section.style.setProperty("--room", p.toFixed(3)); calm = Math.abs(p - was) < 0.0005 ? calm + 1 : 0; was = p; raf = calm < 40 ? requestAnimationFrame(follow) : 0; };
+    const wake = () => { calm = 0; if (!raf) raf = requestAnimationFrame(follow); };
+    for (const n of ["input", "change", "pointerdown", "pointermove", "pointerup", "keydown"]) win.document.addEventListener(n, wake, { passive: true });
+    wake();
+  }));
+  section.querySelector(".stars")!.addEventListener("click", (e) => { if ((e.target as Element).closest("button")) touched("stars"); });
+</script>

@@ -160,7 +160,6 @@ range.addEventListener('input',()=>{s.sec=+range.value;sync();kick()});
 const hit=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,m=META.F,z=m[2]*x+m[5]*y+m[8];return[(m[0]*x+m[3]*y+m[6])/z,(m[1]*x+m[4]*y+m[7])/z]},on=c=>c[0]>META.TX[0]-.06&&c[0]<META.TX[1]+.08&&Math.abs(c[1]-META.TX[2])<Math.max(.07,20/(cv.clientWidth*.34)),to=c=>clamp((c[0]-META.TX[0])/(META.TX[1]-META.TX[0]));
 cv.addEventListener('pointerdown',e=>{if(e.button)return;const c=hit(e);if(!on(c))return;drag=true;dragTo=to(c);root.classList.add('drag');cv.setPointerCapture(e.pointerId);kick()});
 cv.addEventListener('pointermove',e=>{const c=hit(e);if(drag){dragTo=to(c);s.sec=Math.min(TRACKS[s.track].secs-1,dragTo*TRACKS[s.track].secs);kick()}else cv.classList.toggle('seek',on(c))});
-cv.addEventListener('touchstart',e=>{if(on(hit(e.touches[0])))e.preventDefault()},{passive:false});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{if(!drag)return;drag=false;s.sec=Math.min(TRACKS[s.track].secs-1,dragTo*TRACKS[s.track].secs);root.classList.remove('drag');sync();kick()});
 snd.addEventListener('click',()=>{sound=!sound;snd.textContent=sound?'Sound on':'Sound off';snd.setAttribute('aria-pressed',sound);if(ac)out.gain.setTargetAtTime(sound?.8:0,ac.currentTime,.06);if(sound&&s.play&&!ac)playMusic()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});

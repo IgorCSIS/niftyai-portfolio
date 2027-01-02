@@ -1,0 +1,41 @@
+---
+import Label from "./Label.astro";
+const I = "/images/showroom/kitchen";
+---
+<figure class="remodel" id="remodel">
+  <div class="sr-window">
+    <div class="view">
+      <picture><source media="(max-width: 767px)" srcset={`${I}/after-tall.webp`}><img src={`${I}/after.webp`} width="1920" height="1080" alt="The same kitchen after the remodel" loading="lazy" decoding="async" draggable="false"></picture>
+      <picture><source media="(max-width: 767px)" srcset={`${I}/before-tall.webp`}><img class="old" src={`${I}/before.webp`} width="1920" height="1080" alt="A dated kitchen before the remodel" loading="lazy" decoding="async" draggable="false"></picture>
+      <i aria-hidden="true"><svg viewBox="0 0 26 14"><path d="M7 1.500 1.500 7 7 12.500M19 1.500 24.500 7 19 12.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+      <input type="range" min="0" max="100" step="0.1" value="52" aria-label="Show more or less of the old kitchen">
+    </div>
+  </div>
+  <figcaption><Label id="remodel" /></figcaption>
+</figure>
+
+<style>
+  .sr-window { aspect-ratio: 16 / 8.4; }
+  .remodel { position: relative; }
+  @media (min-width: 1024px) {
+    /* The picture leaves a bare wall on the left, so the label hangs there. */
+    figcaption { position: absolute; left: clamp(30px, 3.4vw, 60px); bottom: clamp(28px, 3.2vw, 54px); z-index: 2; width: 250px; margin: 0; pointer-events: none; }
+    figcaption :global(h3) { color: #2a1c12; } figcaption :global(p) { color: #4a382a; } figcaption :global(.fit) { color: #8a4318; }
+  }
+  .view { --x: 52%; position: absolute; inset: 0; overflow: hidden; border-radius: 7px; }
+  .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .old { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  i { position: absolute; left: var(--x); top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #f4efe6; box-shadow: 0 0 14px #0007; pointer-events: none; }
+  i svg { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px; padding: 14px; border-radius: 50%; background: #f4efe6; color: #2a1c12; box-shadow: 0 6px 20px #0009; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .view:has(input:focus-visible) i svg { outline: 3px solid var(--vermilion); outline-offset: 3px; }
+  @media (max-width: 767px) { .sr-window { aspect-ratio: 6 / 5; } }
+</style>
+
+<script>
+  import { calm, touched } from "../../lib/showroom/touch";
+  const view = document.querySelector<HTMLElement>(".remodel .view")!, range = view.querySelector("input")!;
+  let at = 52, goal = 52, raf = 0;
+  const tick = () => { at += (goal - at) * (calm.matches ? 1 : 0.32); if (Math.abs(goal - at) < 0.05) at = goal; view.style.setProperty("--x", at + "%"); raf = at === goal ? 0 : requestAnimationFrame(tick); };
+  range.addEventListener("input", () => { goal = Number(range.value); touched("remodel"); if (!raf) raf = requestAnimationFrame(tick); });
+</script>

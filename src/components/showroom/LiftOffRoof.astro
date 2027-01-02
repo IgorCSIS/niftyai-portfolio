@@ -1,0 +1,87 @@
+---
+// A house kept as nine pictures from one fixed camera, so lifting a layer is a plain move up.
+import { showroom } from "../../data/showroom";
+import Label from "./Label.astro";
+// file, lift as a share of the house width, which named layer it belongs to
+const parts: [string, number, number][] = [["ground", 0, 6], ["pipes", 0.06, 5], ["rooms", 0.44, 4], ["air", 0.77, 3], ["framing", 1.03, 2], ["deck", 1.27, 2], ["underlay", 1.59, 1], ["cover-graphite", 1.95, 0], ["planting", 0, 6]];
+const I = "/images/showroom/roof";
+---
+<figure class="roof" id="lift-off-roof">
+  <div class="sr-window">
+    <div class="air">
+      <div class="house">
+        {parts.map(([n, g, k]) => <img data-lift={g} data-layer={k} data-src={`${I}/${n}-2000.webp`} data-src-m={`${I}/${n}-1200.webp`} alt="" decoding="async" draggable="false">)}
+        <img class="whole" src={`${I}/house-graphite-1200.webp`} srcset={`${I}/house-graphite-1200.webp 1200w, ${I}/house-graphite-2000.webp 2000w`} sizes="(max-width: 767px) 92vw, 60vw" width="2000" height="1400" alt="A cutaway house with a pitched roof, a pool and a garden" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <div class="names" role="group" aria-label="Layers of the house">{showroom.roofLayers.map((n, i) => <button type="button" aria-pressed="false" data-k={i}>{n}</button>)}</div>
+      <label class="pull"><span>Closed</span><input class="sr-range" type="range" min="0" max="100" step="0.1" value="0" aria-label="Lift the house apart"><span>Open</span></label>
+    </div>
+  </div>
+  <figcaption><Label id="roof" /></figcaption>
+</figure>
+
+<style>
+  .sr-window { height: clamp(540px, min(86vh, 84vw), 920px); }
+  .air { position: absolute; inset: 0; overflow: hidden; border-radius: 7px; background: radial-gradient(80% 90% at 58% 46%, #2a50e2 0, #1c3fd1 55%, #1530a8 100%); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .air.drag { cursor: grabbing; }
+  .house { position: absolute; left: 60%; top: 50%; width: 100px; aspect-ratio: 10 / 7; transform-origin: 50% 50%; will-change: transform; }
+  .house img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 260ms linear; will-change: transform; pointer-events: none; max-width: none; }
+  .house.pick img:not(.on) { opacity: 0.16; }
+  .names { position: absolute; left: clamp(20px, 3.4vw, 60px); top: clamp(24px, 3vw, 50px); display: flex; flex-direction: column; align-items: flex-start; }
+  .names button { min-height: 46px; padding: 0 12px 0 0; border: 0; background: none; font-family: "National Park"; font-size: clamp(18px, 1.5vw, 24px); font-weight: 500; color: #fff; opacity: 0.84; cursor: pointer; text-align: left; transition: opacity 160ms linear; }
+  .names button:hover, .names button[aria-pressed="true"] { opacity: 1; }
+  .names button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .names button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+  .pull { position: absolute; left: clamp(20px, 3.4vw, 60px); bottom: clamp(18px, 2.4vw, 40px); width: clamp(250px, 27%, 360px); display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 500; color: #fff; }
+  .pull input { flex: 1; --track: #ffffff52; }
+  @media (max-width: 767px) {
+    .sr-window { height: min(620px, 84svh); }
+    .house { left: 50%; top: 40%; }
+    .names { inset: auto 14px 72px; flex-flow: row wrap; gap: 0 16px; }
+    .names button { min-height: 40px; padding: 0; font-size: 16px; }
+    .pull { left: 18px; bottom: 16px; width: calc(100% - 36px); }
+  }
+</style>
+
+<script>
+  import { calm, touched, watch } from "../../lib/showroom/touch";
+  const air = document.querySelector<HTMLElement>(".roof .air")!, house = air.querySelector<HTMLElement>(".house")!, range = air.querySelector("input")!, names = [...air.querySelectorAll<HTMLButtonElement>(".names button")];
+  const whole = house.querySelector<HTMLElement>(".whole")!, parts = [...house.querySelectorAll<HTMLImageElement>("[data-lift]")];
+  const SPREAD = 0.47, TALL = 0.7, TOP = 1.95 * SPREAD;
+  let open = 0, goal = 0, W = 0, H = 0, raf = 0, last = 0, ready = false, picked = -1;
+  const ease = (x: number) => x * x * (3 - 2 * x);
+  const draw = () => {
+    const small = W < 700, k = ease(open), room = small ? H - 190 : H - 64;
+    const shutU = Math.min(small ? W * 1.02 : W * 0.64, room / TALL), openU = Math.min(small ? W * 0.98 : W * 0.62, room / (TOP + TALL * 0.96));
+    const U = shutU + (openU - shutU) * k, top = small ? 20 : 30;
+    house.style.width = shutU + "px";
+    // The stack stays centred while it grows upward.
+    const y = top + room / 2 + (TOP * U * k) / 2, z = U / shutU;
+    house.style.transform = `translate(-50%,-50%) translateY(${y - H * (small ? 0.4 : 0.5)}px) scale(${z})`;
+    for (const p of parts) p.style.transform = `translateY(${-Number(p.dataset.lift) * SPREAD * shutU * k}px)`;
+    const shut = k < 0.002 && picked < 0; whole.style.visibility = shut || !ready ? "visible" : "hidden";
+    for (const p of parts) p.style.visibility = shut || !ready ? "hidden" : "visible";
+  };
+  const tick = (now: number) => {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
+    open += (goal - open) * (calm.matches ? 1 : 1 - Math.exp(-dt * 9)); if (Math.abs(goal - open) < 0.0008) open = goal;
+    draw(); raf = open !== goal ? requestAnimationFrame(tick) : 0; if (!raf) last = 0;
+  };
+  const go = (v: number) => { goal = Math.max(0, Math.min(1, v)); range.value = String(goal * 100); range.style.setProperty("--v", goal * 100 + "%"); range.setAttribute("aria-valuetext", Math.round(goal * 100) + " percent open"); if (goal < 0.02) single(-1); if (!raf) raf = requestAnimationFrame(tick); };
+  const single = (i: number) => { picked = i; names.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); house.classList.toggle("pick", i >= 0); parts.forEach((p) => p.classList.toggle("on", Number(p.dataset.layer) === i)); };
+  range.addEventListener("input", () => { go(Number(range.value) / 100); touched("roof"); });
+  names.forEach((b, i) => b.addEventListener("click", () => { const off = picked === i; single(off ? -1 : i); if (!off && goal < 0.7) go(1); touched("roof"); }));
+  let id = -1, x0 = 0, y0 = 0, g0 = 0, moved = false;
+  air.addEventListener("pointerdown", (e) => { if (e.button || (e.target as Element).closest("button, label")) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; g0 = goal; moved = false; air.setPointerCapture(id); });
+  air.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== id) return; const dx = e.clientX - x0, dy = e.pointerType === "mouse" ? y0 - e.clientY : 0; if (!moved && Math.hypot(dx, dy) < 6) return;
+    moved = true; air.classList.add("drag"); go(g0 + (dx + dy) / Math.min(460, W * 0.7)); touched("roof");
+  });
+  for (const n of ["pointerup", "pointercancel"]) air.addEventListener(n, (e) => { if ((e as PointerEvent).pointerId !== id) return; id = -1; air.classList.remove("drag"); if (!moved && n === "pointerup") { go(goal > 0.5 ? 0 : 1); touched("roof"); } });
+  new ResizeObserver(() => { W = air.clientWidth; H = air.clientHeight; draw(); }).observe(air);
+  watch(air, async () => {
+    const s = innerWidth * Math.min(2, devicePixelRatio) < 1400 ? "srcM" : "src";
+    await Promise.all(parts.map((p) => { p.src = p.dataset[s]!; return p.decode().catch(() => {}); }));
+    ready = true; draw();
+  });
+</script>

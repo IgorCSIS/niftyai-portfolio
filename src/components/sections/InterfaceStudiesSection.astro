@@ -1,6 +1,7 @@
 ---
 // Interface Studies: three working controls. Two run in their own frame and load only as they come near.
-import stars from "../../data/star-bar.json";
+import { withBase } from "../../lib/paths";
+import StarBar from "../StarBar.astro";
 const S = "/images/sections/gallery";
 const frames = [
   { id: "player", src: "/studies/now-playing-card.html#embed", still: `${S}/player.webp`, title: "Now Playing", note: "Press play. The artwork moves with the music.", label: "Music player, a working control" },
@@ -11,9 +12,9 @@ const frames = [
   <header>
     <div>
       <h2 id="ns-is-title">Interface Studies</h2>
-      <p class="lead">Working controls I designed and coded. Play the track, slide the cloud, set the stars.</p>
+      <p class="lead">Working controls I designed and coded. Play the track, slide the cloud, set the stars. There are more in the Showroom.</p>
     </div>
-    <a href="#contact" class="tlink">Want controls like these on your site?</a>
+    <a href={withBase("showroom/")} class="ns-key key--dark"><span>Visit the Showroom</span></a>
   </header>
   <div class="room">
     <picture class="wall">
@@ -29,13 +30,7 @@ const frames = [
       ))}
     </div>
     <figure class="rating">
-      <div class="bar" id="ns-is-bar" role="radiogroup" aria-label="Crystal star rating" data-map={JSON.stringify(stars)}>
-        <img src={`${S}/stars/still.webp`} width="1200" height="432" alt="" loading="lazy" decoding="async" draggable="false">
-        <canvas width="1200" height="432" aria-hidden="true"></canvas>
-        {stars.stars.map(([x, y]: number[], i: number) => (
-          <button type="button" role="radio" aria-checked={i === 3 ? "true" : "false"} aria-label={`${i + 1} out of 5 stars`} tabindex={i === 3 ? 0 : -1} style={`left:${(x / 12).toFixed(2)}%;top:${(y / 4.32).toFixed(2)}%`}></button>
-        ))}
-      </div>
+      <StarBar />
       <figcaption><b>Crystal Rating</b><span>Tap a star to set the score.</span></figcaption>
     </figure>
   </div>
@@ -60,20 +55,13 @@ const frames = [
   .window > :global(iframe) { color-scheme: dark; }
 
   .rating { width: min(600px, 100%); margin: clamp(26px, 2.6vw, 50px) auto 0; }
-  .bar { position: relative; aspect-ratio: 1200 / 432; }
-  .bar > img, .bar canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: float 7s ease-in-out infinite; }
-  .bar.live > img { visibility: hidden; }
-  .bar button { position: absolute; width: 13.2%; height: 46%; padding: 0; border: 0; border-radius: 14px; background: none; transform: translate(-50%, -50%); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .bar button:focus-visible { outline: 3px solid var(--vermilion-mid); outline-offset: 0; }
   .rating figcaption { margin-top: 4px; }
-  @keyframes float { 50% { transform: translateY(-7px); } }
 
   @media (max-width: 767px) {
     .windows { grid-template-columns: 1fr; gap: 44px; }
     figcaption { margin-top: 28px; }
     .rating { margin-top: 36px; width: calc(100% + 16px); margin-inline: -8px; }
   }
-  @media (prefers-reduced-motion: reduce) { .bar > img, .bar canvas { animation: none; } }
 </style>
 
 <script>
@@ -90,62 +78,4 @@ const frames = [
   }, { rootMargin: "500px 0px" });
   document.querySelectorAll(".ns-studies .window").forEach((w) => near.observe(w));
 
-  // Star bar: every crystal is a strip of rendered frames. 0 is clear and resting, the last is gold and lit.
-  const bar = document.getElementById("ns-is-bar")!;
-  const map = JSON.parse(bar.dataset.map!), last = map.n - 1;
-  const keys = [...bar.querySelectorAll("button")], cv = bar.querySelector("canvas")!, g = cv.getContext("2d")!;
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const at = [last, last, last, last, 0], from = [...at], to = [...at], t0 = [0, 0, 0, 0, 0];
-  let score = 4, shown = 4, prev = 4, roll = 0, raf = 0, base: HTMLImageElement, strip: HTMLImageElement;
-  const TURN = 760, GAP = 110, ROLL = 420;
-  const [p0, p1, , p3] = map.num as number[][];
-  const draw = (now: number) => {
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, 1200, 432); g.drawImage(base, 0, 0);
-    g.globalCompositeOperation = "lighter";
-    map.cells.forEach(([x, y, w, h]: number[], i: number) => g.drawImage(strip, map.cw * Math.round(at[i]), map.ch * i, w, h, x, y, w, h));
-    // The score sits on the face of the bar and rolls like a counter.
-    g.globalCompositeOperation = "source-over";
-    const W = 200, H = 118; g.setTransform((p1[0] - p0[0]) / W, (p1[1] - p0[1]) / W, (p3[0] - p0[0]) / H, (p3[1] - p0[1]) / H, p0[0], p0[1]);
-    g.save(); g.beginPath(); g.rect(-10, 4, W + 20, H - 8); g.clip();
-    g.font = '600 92px "Clash Display"'; g.textBaseline = "middle"; g.textAlign = "center"; g.fillStyle = "#f2ece2";
-    const r = roll ? Math.min(1, Math.max(0, (now - roll) / ROLL)) : 1, e = 1 - (1 - r) ** 3, up = shown > prev ? 1 : -1;
-    if (r < 1) g.fillText(`${prev}.0`, W / 2, H / 2 - e * H * up);
-    g.fillText(`${shown}.0`, W / 2, H / 2 + (1 - e) * H * up); g.restore();
-    if (r >= 1) roll = 0;
-  };
-  const tick = (now: number) => {
-    let busy = false;
-    for (let i = 0; i < 5; i++) {
-      if (at[i] === to[i]) continue;
-      const k = Math.min(1, Math.max(0, (now - t0[i]) / (TURN * Math.abs(to[i] - from[i]) / last)));
-      at[i] = k === 1 ? to[i] : from[i] + (to[i] - from[i]) * k; busy ||= k < 1;
-    }
-    draw(now); raf = busy || roll ? requestAnimationFrame(tick) : 0;
-  };
-  const set = (n: number) => {
-    keys.forEach((k, i) => { k.setAttribute("aria-checked", String(i + 1 === n)); k.tabIndex = i + 1 === n ? 0 : -1; });
-    if (n === score) return;
-    const now = performance.now(), up = n > score; let d = 0;
-    const order = up ? [0, 1, 2, 3, 4] : [4, 3, 2, 1, 0];
-    for (const i of order) {
-      const goal = i < n ? last : 0; if (to[i] === goal) continue;
-      from[i] = at[i]; to[i] = goal; t0[i] = now + GAP * d++;
-      if (still.matches) at[i] = goal;
-    }
-    prev = shown; shown = n; score = n; roll = still.matches ? 0 : now + 120;
-    if (base && strip && !raf) raf = requestAnimationFrame(tick);
-  };
-  keys.forEach((k, i) => {
-    k.addEventListener("click", () => set(i + 1));
-    k.addEventListener("keydown", (e) => {
-      const n = e.key === "ArrowRight" || e.key === "ArrowUp" ? Math.min(5, score + 1) : e.key === "ArrowLeft" || e.key === "ArrowDown" ? Math.max(1, score - 1) : e.key === "Home" ? 1 : e.key === "End" ? 5 : 0;
-      if (n) { e.preventDefault(); set(n); keys[n - 1].focus(); }
-    });
-  });
-  const load = (src: string) => { const im = new Image(); im.src = src; return im.decode().then(() => im); };
-  new IntersectionObserver(async (l, o) => {
-    if (!l.some((e) => e.isIntersecting)) return; o.disconnect();
-    [base, strip] = await Promise.all([load("/images/sections/gallery/stars/bar.webp"), load("/images/sections/gallery/stars/stars.webp"), document.fonts.load('600 92px "Clash Display"')]) as any;
-    draw(performance.now()); bar.classList.add("live");
-  }, { rootMargin: "600px 0px" }).observe(bar);
 </script>
