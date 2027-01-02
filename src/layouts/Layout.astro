@@ -6,6 +6,7 @@
  * FAQPage), sticky nav, and page slot. Canonical URLs always carry a trailing
  * slash so they match the sitemap.
  */
+import { existsSync } from "node:fs";
 import "../styles/fonts.css";
 import "../styles/global.css";
 import "../styles/consistency.css";
@@ -15,6 +16,8 @@ import { site, meta, faq, work } from "../data/site";
 import { canonicalHref, withBase } from "../lib/paths";
 import baseJsonLd from "../data/jsonld-home.json";
 import { withPrices } from "../lib/priced-jsonld";
+import { withBrand } from "../lib/brand-jsonld";
+import { brand } from "../data/brand.mjs";
 
 interface Props {
   title?: string;
@@ -45,18 +48,20 @@ const live = work.projects.flatMap((p, i) => (i === 0 ? p.views.slice(0, 1) : p.
   name: i === 0 ? `${p.name} (demo brand)` : v.label,
   url: v.href,
   description: i === 0 ? p.tagline : `${v.about[0].toUpperCase()}${v.about.slice(1)}.`,
-  creator: { "@id": "https://niftystudio.pages.dev/#person" },
+  creator: { "@id": `${brand.url}/#person` },
   ...(i === 0 ? {} : { applicationCategory: "BusinessApplication", operatingSystem: "Any (web browser)" }),
 })));
-const workList = { "@type": "ItemList", "@id": "https://niftystudio.pages.dev/#work-list", name: "Live work by Nifty Studio", itemListElement: live.map((item, i) => ({ "@type": "ListItem", position: i + 1, item })) };
-const homeJsonLd = { "@graph": [...withPrices(baseJsonLd["@graph"]), workList] };
+const workList = { "@type": "ItemList", "@id": `${brand.url}/#work-list`, name: `Live work by ${brand.name}`, itemListElement: live.map((item, i) => ({ "@type": "ListItem", position: i + 1, item })) };
+const homeJsonLd = { "@graph": [...withPrices(withBrand(baseJsonLd["@graph"])), workList] };
 const seoGraph: any[] = (isHome ? homeJsonLd["@graph"] : [...homeJsonLd["@graph"].filter((n: any) => ["WebSite", "Person", "ProfessionalService"].includes(n["@type"])), ...((extraJsonLd as any)?.["@graph"] ?? [])])
   .filter((n: any) => n["@type"] !== "FAQPage" || includeFaq || n.mainEntity.length > 0)
   .map((n: any) => n["@type"] === "FAQPage" && n.mainEntity.length === 0
     ? { ...n, mainEntity: faq.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }
     : n);
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": seoGraph }).replace(/</g, "\\u003c");
-const ogAlt = "Nifty Studio. Brand and websites for local businesses that want more calls. Igor Lima, El Cajon, CA.";
+const ogAlt = `${brand.name}. Brand and websites for local businesses that want more calls. Igor Lima, El Cajon, CA.`;
+/** The link appears once the brand package adds public/apple-touch-icon.png. */
+const hasTouchIcon = existsSync("public/apple-touch-icon.png");
 const isPreviewBuild = Boolean(process.env.CF_PAGES) && Boolean(process.env.CF_PAGES_BRANCH) && process.env.CF_PAGES_BRANCH !== "main";
 ---
 
@@ -78,10 +83,9 @@ const isPreviewBuild = Boolean(process.env.CF_PAGES) && Boolean(process.env.CF_P
         }
       })();
     </script>
-    <!-- Search Console verification: add a meta tag named google-site-verification when a token exists. -->
-    <!-- Bing verification: add a meta tag named msvalidate.01 when a token exists. -->
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+    {hasTouchIcon && <link rel="apple-touch-icon" href={withBase("apple-touch-icon.png")} />}
 
     {isHome && <link rel="preload" as="image" type="image/webp" imagesrcset="/images/hero/plate-1344.webp 1344w, /images/hero/plate-2016.webp 2016w, /images/hero/plate-2688.webp 2688w" imagesizes="(max-width: 900px) 186vw, 100vw" fetchpriority="high" />}
     <link rel="preload" href={withBase("fonts/clash-display-600.woff2")} as="font" type="font/woff2" crossorigin />

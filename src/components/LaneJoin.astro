@@ -1,0 +1,14 @@
+---
+// The front edge of the bench. Brass brackets hold the two lanes as they leave a machine and run down the wall.
+interface Props { at: string; page?: string }
+const { at, page = "local-seo" } = Astro.props;
+const DIR = `/images/sections/${page}/join`;
+---
+<picture class={`join join-${at}`}>
+  <source media="(max-width: 899px)" srcset={`${DIR}/${at}-m.webp`} width="1170" height="400">
+  <img src={`${DIR}/${at}-d.webp`} width="2880" height="270" alt="" loading="lazy" decoding="async">
+</picture>
+<style>
+  .join { position: relative; z-index: 2; display: block; pointer-events: none; }
+  .join img { display: block; width: 100%; height: auto; }
+</style>

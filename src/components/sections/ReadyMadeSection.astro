@@ -1,5 +1,143 @@
 ---
-import PriceShelf from "./PriceShelf.astro";
-import { readyMade } from "../../data/site";
+// Two tools that plug into one unit. Each tool can be pressed in or popped out, and the glass shows what that costs.
+// The unit is a render. Only the top strip moves, so the glass and the slip stay sharp and still.
+import { readyMade as data } from "../../data/site";
+const DIR = "/images/sections/ready-made";
+const [lead, pair, review] = data.items;
+const views = [["lead", lead], ["both", pair], ["review", review]] as const;
 ---
-<PriceShelf id="ready-made" data={readyMade} per="one time" bestFirst />
+<section class="ns-sec ns-ready ns-unit" id="ready-made" aria-labelledby="ns-ready-made-title">
+  <div class="unit" data-set="both">
+    <h2 class="sr-only" id="ns-ready-made-title">{data.title}</h2>
+    <p class="hint">{data.hint}</p>
+    <picture>
+      <source media="(max-width: 1000px)" srcset={`${DIR}/m-base.webp`} width="1170" height="4360">
+      <img src={`${DIR}/d-base.webp`} width="2880" height="2760" alt="" loading="lazy" decoding="async">
+    </picture>
+    <canvas data-dir={DIR} aria-hidden="true"></canvas>
+    <button type="button" class="plug plug-lead" aria-pressed="true" aria-controls="ready-glass"><span class="sr-only">{lead.name}</span></button>
+    <button type="button" class="plug plug-review" aria-pressed="true" aria-controls="ready-glass"><span class="sr-only">{review.name}</span></button>
+    <div class="glass" id="ready-glass" aria-live="polite">
+      {views.map(([key, item]) => (
+        <article class={`face face-${key}`}>
+          <div class="sum">
+            <h3>{item.name}</h3>
+            <p class="price">{item.price}<span>one time</span></p>
+            <p class="hook">{item.hook}</p>
+          </div>
+          <div class="more">
+            <ul>{item.bullets.map((b) => <li>{b}</li>)}</ul>
+            <div class="asks">
+              <a class="ns-key" href="#contact" data-need={item.need}><span>{item.cta}</span></a>
+              {item.demo && <a class="tlink" href={item.demo} target="_blank" rel="noopener noreferrer">Try the demo<span class="sr-only"> of {item.name}</span></a>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <dl class="slip">
+      {data.terms.map((t) => <div><dt>{t.k}</dt><dd>{t.v}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<script>
+  import { Reel, frames } from "../../lib/reel";
+  const unit = document.querySelector<HTMLElement>(".ns-unit .unit");
+  const canvas = unit?.querySelector("canvas");
+  const plugs = unit ? [...unit.querySelectorAll<HTMLButtonElement>(".plug")] : [];
+  if (unit && canvas && plugs.length === 2) {
+    // Picture 0 has only the left tool in, 12 has both, and 24 has only the right one.
+    const STOPS = { lead: 0, both: 12, review: 24 } as const;
+    const small = matchMedia("(max-width: 1000px)");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const reels: Partial<Record<"d" | "m", Reel>> = {};
+    const size = () => (small.matches ? "m" : "d");
+    const reel = () => (reels[size()] ??= new Reel(canvas, frames(canvas.dataset.dir ?? "", size(), 25), [0, 12, 24], 12));
+    let at = 12, run = 0;
+    const load = () => reel().load(Math.round(at));
+    const draw = (f: number) => { at = f; reel().show(f); };
+    const go = async (set: keyof typeof STOPS) => {
+      unit.dataset.set = set;
+      plugs[0].setAttribute("aria-pressed", String(set !== "review"));
+      plugs[1].setAttribute("aria-pressed", String(set !== "lead"));
+      const me = ++run;
+      await load();
+      if (me !== run) return;
+      const from = at, to = STOPS[set], start = performance.now(), time = still.matches ? 1 : 230 * Math.max(1, Math.abs(to - from) / 12);
+      const step = (now: number) => {
+        if (me !== run) return;
+        const t = Math.min(1, Math.max(0, (now - start) / time));
+        draw(from + (to - from) * t);
+        if (t < 1) requestAnimationFrame(step); else navigator.vibrate?.(14);
+      };
+      requestAnimationFrame(step);
+    };
+    plugs.forEach((plug, i) => plug.addEventListener("click", () => {
+      const mine = i ? "review" : "lead", other = i ? "lead" : "review";
+      go(unit.dataset.set === "both" || unit.dataset.set === mine ? other : "both");
+    }));
+    new IntersectionObserver(([hit]) => { if (hit.isIntersecting) void load(); else reels[size()]?.rest(); }, { rootMargin: "500px" }).observe(unit);
+    small.addEventListener("change", async () => { await load(); draw(at); });
+  }
+</script>
+
+<style>
+  .ns-unit { padding: clamp(20px, 3vw, 56px) 0 0; color: var(--ink-1); }
+  .unit { position: relative; container-type: inline-size; margin: 0 auto; }
+  .unit img { display: block; width: 100%; height: auto; }
+  /* The edges sink into the page with plain overlays, which cost a phone nothing to scroll. */
+  .unit::before { content: ""; position: absolute; z-index: 1; inset: -1px 0; pointer-events: none; background: var(--sink); }
+  .plug, .glass, .slip { z-index: 2; }
+  canvas { position: absolute; left: 0; top: var(--strip); width: 100%; height: auto; pointer-events: none; -webkit-mask: linear-gradient(#0000, #000 9%); mask: linear-gradient(#0000, #000 9%); }
+  .plug { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; }
+  .plug:focus-visible { outline: 3px solid var(--ink-1); outline-offset: 4px; }
+  .glass { position: absolute; display: grid; border-radius: 12px; background: radial-gradient(90% 70% at 20% 0, #D9AE7824, #0000 70%), linear-gradient(115deg, #ffffff12, #ffffff05 31%, #0000 31.4%); }
+  .face { grid-area: 1 / 1; display: grid; min-width: 0; opacity: 0; visibility: hidden; transform: translateY(10px); }
+  [data-set="lead"] .face-lead, [data-set="both"] .face-both, [data-set="review"] .face-review { opacity: 1; visibility: visible; transform: none; transition: opacity 260ms 140ms, transform 420ms var(--ease-out) 140ms; }
+  h3 { font-family: "National Park"; font-weight: 600; color: #E6BE8B; }
+  .price { font-family: "Clash Display"; font-weight: 600; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: lining-nums; color: #FF6A3A; white-space: nowrap; }
+  .price span { margin-left: 0.6em; font-family: "Satoshi"; font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+  .hook { font-weight: 500; line-height: 1.35; color: var(--ink-1); text-wrap: pretty; }
+  .glass ul { list-style: none; margin: 0; padding: 0; }
+  .glass li { display: flex; gap: 12px; line-height: 1.35; color: var(--ink-1); }
+  .glass li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: calc(0.7em - 4px); border-radius: 2px; background: #D9AE78; }
+  .asks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+  .slip { position: absolute; display: grid; margin: 0; color: #1d1713; }
+  .slip dt { font-family: "National Park"; font-weight: 600; color: #8f2600; }
+  .slip dd { margin: 2px 0 0; line-height: 1.4; text-wrap: pretty; }
+  .hint { position: absolute; z-index: 2; text-align: center; font-family: "National Park"; font-weight: 600; font-size: 18px; color: #E6BE8B; }
+
+  @media (min-width: 1001px) {
+    .unit { max-width: 1728px; --strip: 23.768%; --sink: linear-gradient(90deg, #090807, #09080700 12%, #09080700 88%, #090807), linear-gradient(#090807, #09080700 8.5%, #09080700 95%, #090807); }
+    .plug { top: 27.14%; width: 32.4%; height: 15.97%; }
+    .plug-lead { left: 14.7%; } .plug-review { left: 52.9%; }
+    .glass { left: 12.16%; right: 12.16%; top: 48.19%; bottom: 30.53%; padding: 1.9cqw 2.4cqw; }
+    .face { grid-template-columns: 1.1fr 1fr; gap: 3cqw; align-items: center; }
+    h3 { font-size: clamp(18px, 1.7cqw, 25px); }
+    .price { margin: 0.9cqw 0 1cqw; font-size: 6.2cqw; }
+    .hook { font-size: clamp(17px, 1.42cqw, 22px); max-width: 32ch; }
+    .glass li { padding-block: 0.34cqw; font-size: clamp(16px, 1.34cqw, 20px); }
+    .asks { margin-top: 1.3cqw; }
+    .slip { left: 18.6%; right: 18.6%; top: 76.07%; bottom: 11.72%; grid-template-columns: 1.3fr 1fr 1fr 1.15fr; gap: 2.2cqw; align-items: start; }
+    .slip dt { font-size: clamp(16px, 1.3cqw, 20px); } .slip dd { font-size: clamp(15px, 1.2cqw, 18px); }
+    .hint { left: 0; right: 0; top: 21.98%; }
+  }
+  @media (max-width: 1000px) {
+    .unit { max-width: 560px; margin-top: 4px; --strip: 15.138%; --sink: linear-gradient(#090807, #09080799 1.6%, #09080700 5%, #09080700 97.6%, #090807); }
+    .plug { top: 17.02%; width: 43%; height: 9.68%; }
+    .plug-lead { left: 6%; } .plug-review { left: 51%; }
+    .glass { left: 7.8%; right: 7.8%; top: 29.17%; bottom: 38.36%; padding: 4.6cqw 5.2cqw; }
+    .face { grid-template-rows: auto 1fr; gap: 3.6cqw; }
+    h3 { font-size: 5cqw; }
+    .price { margin: 2cqw 0 2.6cqw; font-size: 15.5cqw; }
+    .hook { font-size: 4.65cqw; }
+    .more { display: flex; flex-direction: column; }
+    .glass li { padding-block: 1.25cqw; font-size: 4.3cqw; }
+    .asks { margin-top: auto; justify-content: space-between; }
+    .slip { left: 15%; right: 15%; top: 64.94%; bottom: 6.9%; align-content: space-evenly; }
+    .slip dt { font-size: 4.4cqw; } .slip dd { font-size: 4.05cqw; line-height: 1.36; }
+    .hint { left: 9.1%; top: 13.3%; font-size: 4.15cqw; }
+  }
+  @media (prefers-reduced-motion: reduce) { .face { transition: none !important; } }
+</style>

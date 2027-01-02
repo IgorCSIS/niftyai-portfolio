@@ -1,0 +1,9 @@
+---
+import Layout from "@layouts/Layout.astro";
+import LocalSeoPage from "../components/LocalSeoPage.astro";
+import { localSeoPage as page } from "../data/site";
+import { servicePageGraph } from "../lib/brand-jsonld";
+---
+<Layout extraJsonLd={servicePageGraph({ slug: "local-seo", name: "Local SEO and AI Search Setup", faq: page.faq })} title={page.title} description={page.description} includeFaq={false}>
+  <LocalSeoPage />
+</Layout>

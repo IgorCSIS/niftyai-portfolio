@@ -1,7 +1,8 @@
 ---
 // Three brand boards, modelled and lit as one shelf. The wall stays still; the boards slide along it.
+import { brand } from "../../data/brand.mjs";
 const brands = [
-  { id: "nifty", name: "Nifty Studio", tab: "Nifty", note: "My own studio brand.", font: "Clash Display", line: "Websites that feel built, not templated.", colors: "#F7F3EB, #FF4D1A and #35312A" },
+  { id: "nifty", name: brand.name, tab: brand.name, note: "My own studio brand.", font: "Host Grotesk", line: "Branding and websites that look built to last.", colors: "#F4EFE6, #FF4D1A, #D9AE78 and #0E0D0C" },
   { id: "ridgeview", name: "Ridgeview Remodeling", tab: "Ridgeview", note: "Demo brand for a remodeler.", font: "Fraunces", line: "Remodels that finish on schedule and on budget.", colors: "#E2D0BE, #C2410C and #0B1F33" },
   { id: "hyper", name: "HyperReceipt", tab: "HyperReceipt", note: "Brand for a tool I am building.", font: "Inter", line: "Every fee, on one receipt.", colors: "#F6FEFD, #97FCE4 and #0D171C" },
 ];

@@ -1,12 +1,13 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import { site } from "../data/site";
 ---
-<Layout title="Page not found | Nifty Studio" description="The link may be old or mistyped. Everything is on the main page: the work, prices and the quote form." noindex={true}>
+<Layout title={`Page not found | ${site.studio}`} description="The link may be old or mistyped. Everything is on the main page: the work, prices and the quote form." noindex={true}>
   <section class="ns-notfound">
     <h1>This page is not here.</h1>
     <p>The link may be old or mistyped. Everything is on the main page: the work, prices and the quote form.</p>
     <div class="ns-notfound-actions">
-      <a href="/" class="ns-key key--dark"><span>Back to Nifty Studio</span></a>
+      <a href="/" class="ns-key key--dark"><span>Back to {site.studio}</span></a>
       <a href="/#contact" class="ns-key"><span>Get a fixed quote</span></a>
     </div>
   </section>

@@ -1,10 +1,10 @@
-# Nifty Studio
+# Lima Lane Studio
 
 Brand and websites for local businesses that want more calls.
 
-**[Live site: niftystudio.pages.dev](https://niftystudio.pages.dev/)** · [Nifty Studio](https://niftystudio.pages.dev/)
+**[Live site: limalane.com](https://limalane.com/)**
 
-[![Nifty Studio brand and websites for local businesses](assets/readme-hero.webp)](https://niftystudio.pages.dev/)
+[![Lima Lane brand and websites for local businesses](assets/readme-hero.webp)](https://limalane.com/)
 
 ## Features
 
@@ -32,7 +32,11 @@ Plans are month to month. Unused time does not roll over, and bigger jobs get th
 
 ## Deployment
 
-Publish the `dist/` folder to the niftystudio project on Cloudflare Pages.
+Publish the `dist/` folder to the `niftystudio` project on Cloudflare Pages.
+
+## Name and domain
+
+The studio name, domain and email live in `src/data/brand.mjs`. Change them there only.
 
 ## How to run
 
@@ -49,4 +53,4 @@ All rights reserved. See [LICENSE](LICENSE).
 
 ---
 
-Built by Igor Lima for **[Nifty Studio](https://niftystudio.pages.dev/)**. [Get a fixed quote](https://niftystudio.pages.dev/#contact).
+Built by Igor Lima for **[Lima Lane](https://limalane.com/)**. [Get a fixed quote](https://limalane.com/#contact).

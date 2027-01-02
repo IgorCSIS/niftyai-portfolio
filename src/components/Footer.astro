@@ -1,53 +1,49 @@
 ---
 import { site } from "../data/site";
 import { homeHash, withBase } from "../lib/paths";
+import BrandLogo from "./BrandLogo.astro";
+const home = ["Work", "Services", "Pricing", "About", "Contact"].map((name) => [name, homeHash(name === "Pricing" ? "packages" : name.toLowerCase())]);
 ---
 
-<footer class="border-t border-white/10 bg-[#090807] py-14 text-[#F7F3EB]">
+<footer>
   <div class="page-wrap">
-    <div class="grid gap-10 md:grid-cols-3">
-      <div>
-        <a href={withBase()} class="font-display text-lg font-semibold tracking-tight text-[#F7F3EB]">
-          Nifty Studio
-        </a>
-        <p class="mt-3 max-w-sm text-sm leading-relaxed text-[var(--ink-2)]">
-          Brand, vector logos and interactive websites for small businesses in El Cajon, San Diego and worldwide. Automation when the week is the problem.</p>
-        <p class="mt-3 max-w-sm text-xs leading-relaxed" style="color: var(--ink-2)">Serving El Cajon, La Mesa, Santee, Lakeside, Alpine, Spring Valley and San Diego County, and clients anywhere remotely.
-        </p>
+    <div class="top">
+      <div class="who">
+        <a href={withBase()} class="logo"><BrandLogo /></a>
+        <p>Based in El Cajon, serving La Mesa, Santee, Lakeside, Alpine, Spring Valley and San Diego County, and clients anywhere.</p>
       </div>
-
-      <div>
-        <p class="foot-h text-[17px] font-semibold text-[var(--ink-1)]">Sections</p>
-        <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--ink-2)]">
-          <li><a href={homeHash("work")} class="hover:text-[#FF4D1A]">Work</a></li>
-          <li><a href={homeHash("services")} class="hover:text-[#FF4D1A]">Services</a></li>
-          <li><a href={homeHash("packages")} class="hover:text-[#FF4D1A]">Pricing</a></li>
-          <li><a href={homeHash("about")} class="hover:text-[#FF4D1A]">About</a></li>
-          <li><a href={homeHash("contact")} class="hover:text-[#FF4D1A]">Contact</a></li>
-          <li><a href={withBase("branding/")} class="hover:text-[#FF4D1A]">Branding</a></li>
-          <li><a href={withBase("websites/")} class="hover:text-[#FF4D1A]">Websites</a></li>
+      <nav aria-label="Services">
+        <ul>
+          <li><a href={withBase("branding/")}>Branding</a></li>
+          <li><a href={withBase("websites/")}>Websites</a></li>
+          <li><a href={withBase("local-seo/")}>Local SEO</a></li>
+          <li><a href={withBase("automation/")}>Automation</a></li>
         </ul>
-      </div>
-
-      <div>
-        <a
-          href={homeHash("contact")}
-          class="ns-key"><span>Get a fixed quote</span>
-        </a>
-        <p class="mt-4 text-sm text-[var(--ink-2)]">
-          <a href={site.phoneHref} class="hover:text-[#FF4D1A]">{site.phone}</a><br />
-          <a href={`mailto:${site.email}`} class="hover:text-[#FF4D1A]">{site.email}</a>. El Cajon, California.
-        </p>
-        <p class="mt-2 flex gap-4 text-xs text-[var(--ink-2)]">
-          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-[#F7F3EB]">LinkedIn</a>
-          <a href={site.github} target="_blank" rel="noopener noreferrer" class="hover:text-[#F7F3EB]">GitHub</a>
-        </p>
-      </div>
+      </nav>
+      <nav aria-label="Home page sections" class="home"><ul>{home.map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul></nav>
+      <ul>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
     </div>
-
-    <div class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-[var(--ink-2)] sm:flex-row sm:items-center sm:justify-between">
-      <p>Made in El Cajon. Working worldwide. Fixed quotes, and you own what I build.</p>
-      <p>© {new Date().getFullYear()} Igor Lima. Nifty Studio. All rights reserved. Please don't copy the code, design or artwork, or use them to train AI.</p>
-    </div>
+    <p class="legal">© {new Date().getFullYear()} Igor Lima. {site.studio}. All rights reserved. Please don't copy the code, design or artwork, or use them to train AI.</p>
   </div>
 </footer>
+
+<style>
+  footer { position: relative; padding: clamp(44px, 5vw, 80px) 0 clamp(32px, 3vw, 48px); background: #090807; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+  /* The two lanes, seen from the side. */
+  footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; background: linear-gradient(#e2b67e, #9a7143) top / 100% 3px no-repeat, linear-gradient(#ff6a38, #d2380a) bottom / 100% 3px no-repeat; }
+  .top { display: grid; gap: 36px clamp(32px, 5vw, 90px); }
+  .logo { display: inline-block; }
+  .logo :global(.brand-logo) { display: block; width: 176px; height: auto; }
+  .who p { margin: 18px 0 0; max-width: 40ch; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a { display: inline-block; padding: 6px 0; color: var(--ink-1); transition: color 200ms; }
+  li a:hover { color: #FF7A4D; }
+  .legal { margin: clamp(32px, 4vw, 56px) 0 0; max-width: 90ch; color: var(--ink-3); }
+  @media (min-width: 900px) { .top { grid-template-columns: 1.6fr auto auto auto; } }
+  @media (max-width: 899px) { .top { grid-template-columns: 1fr 1fr; gap: 28px 20px; } .who, .top > ul { grid-column: 1 / -1; } li a { padding: 9px 0; } .top > ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; } .top > ul li:nth-child(-n + 2) { grid-column: 1; } .top > ul li:nth-child(n + 3) { grid-column: 2; } .top > ul li:nth-child(3) { grid-row: 1; } }
+</style>

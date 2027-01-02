@@ -1,15 +1,9 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import ServicePage from "../components/ServicePage.astro";
+import BrandingPage from "../components/BrandingPage.astro";
 import { brandingPage as page } from "../data/site";
-import base from "../data/jsonld-branding.json";
-
-const faq = {
-  "@type": "FAQPage",
-  "@id": "https://niftystudio.pages.dev/branding/#faq",
-  mainEntity: page.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
+import { servicePageGraph } from "../lib/brand-jsonld";
 ---
-<Layout extraJsonLd={{ "@graph": [...base["@graph"], faq] }} title={page.title} description={page.description} includeFaq={false}>
-  <ServicePage page={page} kind="branding" other="websites/" otherLabel="See website work" />
+<Layout extraJsonLd={servicePageGraph({ slug: "branding", name: "Logo and Brand Design", faq: page.faq })} title={page.title} description={page.description} includeFaq={false}>
+  <BrandingPage />
 </Layout>

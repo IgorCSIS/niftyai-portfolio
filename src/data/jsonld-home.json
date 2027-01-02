@@ -3,23 +3,23 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://niftystudio.pages.dev/#website",
-      "url": "https://niftystudio.pages.dev/",
-      "name": "Nifty Studio",
-      "alternateName": "Igor Lima / Nifty Studio",
-      "description": "Brand and web design for small businesses by Igor Lima of Nifty Studio, based in El Cajon, San Diego, working with clients worldwide.",
+      "@id": "{{url}}/#website",
+      "url": "{{url}}/",
+      "name": "{{name}}",
+      "alternateName": "{{fullName}}",
+      "description": "Brand and web design for small businesses by Igor Lima of {{name}}, based in El Cajon, San Diego, working with clients worldwide.",
       "inLanguage": "en-US",
       "publisher": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       }
     },
     {
       "@type": "Person",
-      "@id": "https://niftystudio.pages.dev/#person",
+      "@id": "{{url}}/#person",
       "name": "Igor Lima",
-      "url": "https://niftystudio.pages.dev/",
+      "url": "{{url}}/",
       "jobTitle": "Brand designer, web developer, and automation engineer",
-      "email": "niftystudiodesigns@gmail.com",
+      "email": "{{email}}",
       "telephone": "+1-619-665-4392",
       "knowsLanguage": [
         "en",
@@ -42,7 +42,7 @@
         "addressCountry": "US"
       },
       "worksFor": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
       "sameAs": [
         "https://github.com/IgorCSIS",
@@ -52,17 +52,17 @@
     },
     {
       "@type": "ProfessionalService",
-      "@id": "https://niftystudio.pages.dev/#business",
-      "name": "Nifty Studio",
-      "alternateName": "Nifty Studio / Igor Lima",
-      "url": "https://niftystudio.pages.dev/",
-      "logo": "https://niftystudio.pages.dev/images/logo-512.png",
-      "image": "https://niftystudio.pages.dev/images/og-image.png",
-      "description": "Nifty Studio is Igor Lima's studio in El Cajon, San Diego. Brand identity, vector logos, interactive websites, local SEO and AI search setup, and workflow automation for small businesses in San Diego County and worldwide.",
-      "email": "niftystudiodesigns@gmail.com",
+      "@id": "{{url}}/#business",
+      "name": "{{fullName}}",
+      "alternateName": "{{name}}",
+      "url": "{{url}}/",
+      "logo": "{{url}}/images/logo-512.png",
+      "image": "{{url}}/images/og-image.png",
+      "description": "{{name}} is Igor Lima's studio in El Cajon, San Diego. Brand identity, vector logos, interactive websites, local SEO and AI search setup, and workflow automation for small businesses in San Diego County and worldwide.",
+      "email": "{{email}}",
       "telephone": "+1-619-665-4392",
       "founder": {
-        "@id": "https://niftystudio.pages.dev/#person"
+        "@id": "{{url}}/#person"
       },
       "address": {
         "@type": "PostalAddress",
@@ -118,15 +118,18 @@
         "es"
       ],
       "sameAs": [
-        "https://github.com/IgorCSIS",
-        "https://www.linkedin.com/in/mrigorlima"
+        "https://x.com/{{handle}}",
+        "https://www.instagram.com/{{handle}}/",
+        "https://www.youtube.com/@{{handle}}",
+        "https://www.tiktok.com/@{{handle}}",
+        "https://www.linkedin.com/company/{{handle}}/"
       ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",
-        "email": "niftystudiodesigns@gmail.com",
+        "email": "{{email}}",
         "telephone": "+1-619-665-4392",
-        "url": "https://niftystudio.pages.dev/#contact",
+        "url": "{{url}}/#contact",
         "availableLanguage": [
           "English",
           "Portuguese",
@@ -135,30 +138,30 @@
       },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Nifty Studio services",
+        "name": "{{name}} services",
         "itemListElement": [
           {
-            "@id": "https://niftystudio.pages.dev/#service-brand-vector-logo-kit"
+            "@id": "{{url}}/#service-brand-vector-logo-kit"
           },
           {
-            "@id": "https://niftystudio.pages.dev/#service-interactive-flagship-site"
+            "@id": "{{url}}/#service-interactive-flagship-site"
           },
           {
-            "@id": "https://niftystudio.pages.dev/#service-local-seo-ai-search"
+            "@id": "{{url}}/#service-local-seo-ai-search"
           },
           {
-            "@id": "https://niftystudio.pages.dev/#service-workflow-automation"
+            "@id": "{{url}}/#service-workflow-automation"
           }
         ]
       }
     },
     {
       "@type": "Service",
-      "@id": "https://niftystudio.pages.dev/#service-brand-vector-logo-kit",
+      "@id": "{{url}}/#service-brand-vector-logo-kit",
       "name": "Brand + Vector Logo Kit",
       "description": "Vector-traced logo pack with SVG, PNG, favicon, social and Google Business Profile covers, and an extracted color and font guide.",
       "provider": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
       "areaServed": [
         {
@@ -210,17 +213,17 @@
           "@type": "PriceSpecification",
           "priceCurrency": "USD"
         },
-        "url": "https://niftystudio.pages.dev/#packages"
+        "url": "{{url}}/#packages"
       },
-      "url": "https://niftystudio.pages.dev/branding/"
+      "url": "{{url}}/branding/"
     },
     {
       "@type": "Service",
-      "@id": "https://niftystudio.pages.dev/#service-interactive-flagship-site",
+      "@id": "{{url}}/#service-interactive-flagship-site",
       "name": "Interactive Flagship Site",
       "description": "Custom interactive Astro site with a working lead form, $0/mo hosting, and an interactive Before/After or quote estimator.",
       "provider": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
       "areaServed": [
         {
@@ -272,17 +275,17 @@
           "@type": "PriceSpecification",
           "priceCurrency": "USD"
         },
-        "url": "https://niftystudio.pages.dev/#packages"
+        "url": "{{url}}/#packages"
       },
-      "url": "https://niftystudio.pages.dev/websites/"
+      "url": "{{url}}/websites/"
     },
     {
       "@type": "Service",
-      "@id": "https://niftystudio.pages.dev/#service-local-seo-ai-search",
+      "@id": "{{url}}/#service-local-seo-ai-search",
       "name": "Local SEO + AI Search Setup",
       "description": "Service and city pages, LocalBusiness schema, listing sync checklist, and a printable QR review card.",
       "provider": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
       "areaServed": [
         {
@@ -334,16 +337,17 @@
           "@type": "PriceSpecification",
           "priceCurrency": "USD"
         },
-        "url": "https://niftystudio.pages.dev/#packages"
-      }
+        "url": "{{url}}/#packages"
+      },
+      "url": "{{url}}/local-seo/"
     },
     {
       "@type": "Service",
-      "@id": "https://niftystudio.pages.dev/#service-workflow-automation",
+      "@id": "{{url}}/#service-workflow-automation",
       "name": "Workflow Automation",
       "description": "Python and workflow automation. Starts with an audit, credited toward the first build.",
       "provider": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
       "areaServed": [
         {
@@ -395,12 +399,13 @@
           "@type": "PriceSpecification",
           "priceCurrency": "USD"
         },
-        "url": "https://niftystudio.pages.dev/#packages"
-      }
+        "url": "{{url}}/#packages"
+      },
+      "url": "{{url}}/automation/"
     },
     {
       "@type": "Offer",
-      "@id": "https://niftystudio.pages.dev/#offer-brand-flagship-site",
+      "@id": "{{url}}/#offer-brand-flagship-site",
       "name": "Brand + Flagship Site",
       "description": "Vector logo pack, brand guide, and a custom interactive site with a working lead form.",
       "priceCurrency": "USD",
@@ -409,9 +414,9 @@
         "priceCurrency": "USD"
       },
       "seller": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
-      "url": "https://niftystudio.pages.dev/#packages",
+      "url": "{{url}}/#packages",
       "areaServed": [
         {
           "@type": "City",
@@ -457,7 +462,7 @@
     },
     {
       "@type": "Offer",
-      "@id": "https://niftystudio.pages.dev/#offer-full-local-authority",
+      "@id": "{{url}}/#offer-full-local-authority",
       "name": "Full Local Authority",
       "description": "Everything in Brand + Flagship Site, plus service and city pages, schema, listing sync checklist, and a QR review card.",
       "priceCurrency": "USD",
@@ -466,9 +471,9 @@
         "priceCurrency": "USD"
       },
       "seller": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
-      "url": "https://niftystudio.pages.dev/#packages",
+      "url": "{{url}}/#packages",
       "areaServed": [
         {
           "@type": "City",
@@ -514,7 +519,7 @@
     },
     {
       "@type": "Offer",
-      "@id": "https://niftystudio.pages.dev/#offer-plan-care",
+      "@id": "{{url}}/#offer-plan-care",
       "name": "Care",
       "description": "Optional monthly plan: monitoring, fixes if something breaks, and up to 30 minutes of small edits a month. Month to month. Unused time does not roll over.",
       "priceCurrency": "USD",
@@ -524,9 +529,9 @@
         "unitText": "month"
       },
       "seller": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
-      "url": "https://niftystudio.pages.dev/#plans",
+      "url": "{{url}}/#plans",
       "areaServed": [
         {
           "@type": "City",
@@ -572,7 +577,7 @@
     },
     {
       "@type": "Offer",
-      "@id": "https://niftystudio.pages.dev/#offer-plan-growth",
+      "@id": "{{url}}/#offer-plan-growth",
       "name": "Growth",
       "description": "Optional monthly plan: everything in Care and up to 2 hours of work a month, covering photos, reviews, a seasonal promo, listing upkeep and a short monthly report. Month to month. Unused time does not roll over.",
       "priceCurrency": "USD",
@@ -582,9 +587,9 @@
         "unitText": "month"
       },
       "seller": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
-      "url": "https://niftystudio.pages.dev/#plans",
+      "url": "{{url}}/#plans",
       "areaServed": [
         {
           "@type": "City",
@@ -630,7 +635,7 @@
     },
     {
       "@type": "Offer",
-      "@id": "https://niftystudio.pages.dev/#offer-plan-partner",
+      "@id": "{{url}}/#offer-plan-partner",
       "name": "Partner",
       "description": "Optional monthly plan: everything in Growth, up to 5 hours of work a month, a new page or automation improvement each month, and priority replies. Month to month. Unused time does not roll over.",
       "priceCurrency": "USD",
@@ -640,9 +645,9 @@
         "unitText": "month"
       },
       "seller": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
-      "url": "https://niftystudio.pages.dev/#plans",
+      "url": "{{url}}/#plans",
       "areaServed": [
         {
           "@type": "City",
@@ -688,7 +693,7 @@
     },
     {
       "@type": "Offer",
-      "@id": "https://niftystudio.pages.dev/#offer-automation-audit",
+      "@id": "{{url}}/#offer-automation-audit",
       "name": "Automation audit",
       "description": "Written map of repetitive workflows with fixed prices on each recommendation. Credited toward the first build.",
       "priceCurrency": "USD",
@@ -697,13 +702,13 @@
         "priceCurrency": "USD"
       },
       "seller": {
-        "@id": "https://niftystudio.pages.dev/#business"
+        "@id": "{{url}}/#business"
       },
-      "url": "https://niftystudio.pages.dev/#contact"
+      "url": "{{url}}/#contact"
     },
     {
       "@type": "FAQPage",
-      "@id": "https://niftystudio.pages.dev/#faq",
+      "@id": "{{url}}/#faq",
       "mainEntity": []
     }
   ]

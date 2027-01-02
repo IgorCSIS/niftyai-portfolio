@@ -11,7 +11,7 @@ const sides = [
       { name: "Interactive Flagship Site", price: price.site, note: "Custom site, working lead form, and a Before/After or quote estimator.", time: "5 to 8 days" },
       { name: "Local SEO + AI Search Setup", price: price.seo, note: "Service and city pages, business details search engines can read, listing sync checklist, printable QR review card.", time: "4 to 7 days" },
     ],
-    links: [{ label: "See packages and pricing", href: "#packages" }, { label: "Website work", href: "/websites/" }, { label: "Branding work", href: "/branding/" }],
+    links: [{ label: "See packages and pricing", href: "#packages" }, { label: "Website work", href: "/websites/" }, { label: "Branding work", href: "/branding/" }, { label: "Local SEO", href: "/local-seo/" }],
   },
   {
     id: "automation", tab: "Automation", title: "Python and workflow automation",
@@ -20,7 +20,7 @@ const sides = [
       { name: "Automation audit", price: automation.steps[0].price, note: "A written map of every repetitive workflow, the hours it burns, and what to automate first, with a fixed price on each item. Credited toward your first build.", time: "About one week" },
       { name: "Custom automation build", price: automation.steps[1].price, note: "Fixed quote agreed before I start, working software every week, and at handover the code, the documentation, and a walkthrough.", time: "Usually two to four weeks" },
     ],
-    links: [{ label: "Ask about automation", href: "#contact", need: automation.steps[0].need }, { label: "See ready-made tools", href: "#ready-made" }],
+    links: [{ label: "Ask about automation", href: "#contact", need: automation.steps[0].need }, { label: "How automation works", href: "/automation/" }, { label: "See ready-made tools", href: "#ready-made" }],
   },
 ];
 ---
@@ -30,7 +30,6 @@ const sides = [
     <span class="anchor" id="automation" aria-hidden="true"></span>
     <header class="head">
       <div>
-        <p class="label">Services</p>
         <h2 id="ns-svc-title">The public face of the business, and the work behind it.</h2>
       </div>
       <div>
@@ -43,6 +42,7 @@ const sides = [
 
     <div class="stand">
       <img class="plate" src="/images/sections/services/stand-2400.webp" srcset="/images/sections/services/stand-1600.webp 1600w, /images/sections/services/stand-2400.webp 2400w" sizes="100vw" width="2400" height="1430" alt="" loading="lazy" decoding="async">
+      <span class="posts" aria-hidden="true"><i></i><i></i></span>
       <div class="pivot">
         <div class="board" id="ns-svc-board">
           {sides.map((s, i) => (
@@ -66,6 +66,7 @@ const sides = [
           <span class="edge e0" aria-hidden="true"></span><span class="edge e1" aria-hidden="true"></span>
         </div>
       </div>
+      <img class="foot" src="/images/sections/services/foot-m.webp" width="1230" height="440" alt="" loading="lazy" decoding="async">
     </div>
   </section>
 </div>
@@ -81,6 +82,7 @@ const sides = [
   .tabs { display: flex; flex-wrap: wrap; gap: 10px; }
 
   .stand { position: relative; aspect-ratio: 2400 / 1430; margin-top: -4.5vw; }
+  .posts, .foot { display: none; }
   .plate { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(180deg, transparent, #000 22%, #000 90%, transparent); }
   .pivot { position: absolute; left: 9.272%; top: 17.778%; width: 81.457%; height: 58.889%; perspective: 2600px; }
   .board { position: relative; height: 100%; transform-style: preserve-3d; transform: rotateX(var(--a, 0deg)); transition: transform 1100ms cubic-bezier(0.5, 0.02, 0.18, 1); --z: 11px; }
@@ -112,9 +114,18 @@ const sides = [
   @media (max-width: 1199px) {
     .svc { padding: 112px 0 56px; }
     .head { grid-template-columns: 1fr; gap: 18px; align-items: start; }
-    .stand { aspect-ratio: auto; margin: 34px calc(var(--page-gutter) - 4px) 0; }
+    .stand { aspect-ratio: auto; max-width: 760px; margin: 34px auto 0; --post: 5.37%; }
     .plate { display: none; }
-    .pivot { position: static; width: auto; height: auto; perspective: 1800px; }
+    .pivot { position: relative; inset: auto; width: auto; height: auto; margin: 0 8.6%; perspective: 1800px; }
+    /* The tall board hangs between two uprights, held by a turning knob on each side. The feet are the bottom picture. */
+    .posts, .foot { display: block; }
+    .foot { position: relative; width: 100%; height: auto; margin-top: 10px; -webkit-mask: linear-gradient(#0000, #000 24%, #000 72%, #0000); mask: linear-gradient(#0000, #000 24%, #000 72%, #0000); }
+    .posts { position: absolute; inset: -14px 0 0; }
+    .stand { container-type: inline-size; }
+    .posts i { position: absolute; top: 0; bottom: 22cqw; left: var(--post); width: 2.5cqw; margin-left: -1.25cqw; border-radius: 2px 2px 0 0; background: linear-gradient(90deg, #4a3120, #936a48 13%, #a07754 30%, #976f4d 70%, #8a6342 86%, #3a2414); box-shadow: inset 0 1px 0 #d9ab84; }
+    .posts i + i { left: auto; right: var(--post); margin: 0 -1.25cqw 0 0; }
+    .posts i::after { content: ""; position: absolute; top: calc(50% - 6cqw); left: -7.05cqw; width: 11.6cqw; aspect-ratio: 4 / 5; background: url("/images/sections/services/knob-m.webp") center / 100% 100%; }
+    .posts i + i::after { left: auto; right: -7.05cqw; transform: scaleX(-1); }
     /* Tall board: it turns on its upright instead. */
     .board { display: grid; height: auto; transform: rotateY(var(--a, 0deg)); }
     .face { position: relative; inset: auto; grid-area: 1 / 1; padding: 26px 24px 14px; }

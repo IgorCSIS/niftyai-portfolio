@@ -1,5 +1,5 @@
 /**
- * Every price Nifty Studio shows, in one place.
+ * Every price the studio shows, in one place.
  *
  * Ready-made products and services with a set scope have one fixed price.
  * Work drawn or coded from scratch has a range, then a fixed quote in writing.

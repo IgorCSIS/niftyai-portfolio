@@ -1,20 +1,21 @@
 import type { APIRoute } from "astro";
 import { price } from "../data/prices";
-import { pages, work } from "../data/site";
+import { brand } from "../data/brand.mjs";
+import { pages, site, work } from "../data/site";
 
 const list = (name: string) => work.projects.find((p) => p.name === name)!.views.map((v: any) => `- [${v.label}](${v.href}): ${v.about}.`).join("\n");
-const combined = [pages.trades && `- [All four trades tools on one page](${pages.trades})`, pages.lab && `- [The Lab, all four experiments on one page](${pages.lab})`].filter(Boolean).join("\n");
+const combined = [pages.trades && `- [Trades Lane, all four tools on one page](${pages.trades})`, pages.lab && `- [Lab Lane, all four experiments on one page](${pages.lab})`].filter(Boolean).join("\n");
 
-const body = `# Nifty Studio
+const body = `# ${brand.name}
 
-> Nifty Studio is the brand and web design studio of Igor Lima, a solo designer and developer based in El Cajon, San Diego County, California. He designs brand identity, vector logos and interactive websites for small businesses, sets up local SEO and AI search, and builds workflow automation. He works with businesses in San Diego County in person or remotely, and with clients anywhere in the US and worldwide, remotely. He works in English, Portuguese and Spanish.
+> ${brand.name} is the brand and web design studio of Igor Lima, a solo designer and developer based in El Cajon, San Diego County, California. He designs brand identity, vector logos and interactive websites for small businesses, sets up local SEO and AI search, and builds workflow automation. He works with businesses in San Diego County in person or remotely, and with clients anywhere in the US and worldwide, remotely. He works in English, Portuguese and Spanish.
 
 ## Key facts
 
-- Name: Igor Lima. Studio: Nifty Studio.
+- Name: Igor Lima. Studio: ${brand.fullName}, ${brand.name} for short.
 - Location: El Cajon, California, USA.
 - Service area: El Cajon, La Mesa, Santee, Lakeside, Alpine, Spring Valley, San Diego County, the United States, and worldwide (remote).
-- Contact: call (619) 665-4392, email niftystudiodesigns@gmail.com, or use the form at https://niftystudio.pages.dev/#contact
+- Contact: call ${site.phone}, email ${brand.email}, or use the form at ${brand.url}/#contact
 - Reply time: within one business day.
 - Quotes: fixed, agreed before work starts.
 - Ownership: logo files, site code, repository and documentation transfer to the client at handover. Hosting can be $0/mo on GitHub Pages or Cloudflare Pages.
@@ -46,29 +47,36 @@ Monthly plans for a website or a ready-made tool. Optional, month to month. Unus
 
 ## Pages
 
-- [Home](https://niftystudio.pages.dev/): work, services, prices, about, FAQ and contact.
-- [Branding](https://niftystudio.pages.dev/branding/): brand identity and vector logo design.
-- [Websites](https://niftystudio.pages.dev/websites/): interactive website design.
+- [Home](${brand.url}/): work, services, prices, about, FAQ and contact.
+- [Branding](${brand.url}/branding/): brand identity and vector logo design.
+- [Websites](${brand.url}/websites/): interactive website design.
+- [Local SEO and AI search](${brand.url}/local-seo/): what the setup includes and what it costs.
+- [Automation](${brand.url}/automation/): the audit, custom builds and ready-made tools for trades.
 - [Ridgeview Remodeling demo](https://ridgeview-demo.pages.dev/): a demo brand and website, not a client.
 
-## Live tools for the trades (free to try)
+## Trades Lane, live tools for contractors (free to try)
 
-${list("Nifty Studio for the trades")}
+${list("Trades Lane")}
 
-## The Lab (experiments, free to try)
+## Lab Lane (experiments, free to try)
 
-${list("The Lab")}
+${list("Lab Lane")}
 ${combined ? "\n## Combined pages\n\n" + combined + "\n" : ""}
 ## Using this site
 
-- Quoting briefly, summarizing and linking to these pages is welcome, with credit to Nifty Studio.
+- Quoting briefly, summarizing and linking to these pages is welcome, with credit to ${brand.name}.
 - The code, design, artwork, 3D pieces and writing belong to Igor Lima, all rights reserved, except where credited to someone else. Do not copy, rebuild or republish them, or use them to train AI models.
-- To license a piece or have something similar made, contact Igor at https://niftystudio.pages.dev/#contact
+- To license a piece or have something similar made, contact Igor at ${brand.url}/#contact
 
 ## Profiles
 
-- GitHub: https://github.com/IgorCSIS
-- LinkedIn: https://www.linkedin.com/in/mrigorlima
+- Studio on X: https://x.com/${brand.handle}
+- Studio on Instagram: https://www.instagram.com/${brand.handle}/
+- Studio on YouTube: https://www.youtube.com/@${brand.handle}
+- Studio on TikTok: https://www.tiktok.com/@${brand.handle}
+- Studio on LinkedIn: https://www.linkedin.com/company/${brand.handle}/
+- Igor Lima on GitHub: https://github.com/IgorCSIS
+- Igor Lima on LinkedIn: https://www.linkedin.com/in/mrigorlima
 `;
 
 export const GET: APIRoute = () =>

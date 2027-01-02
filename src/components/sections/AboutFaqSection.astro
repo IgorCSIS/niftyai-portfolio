@@ -14,7 +14,6 @@ const img = "/images/sections/about";
   <section class="story" id="about" aria-labelledby="ns-ab-title">
     <div class="wrap">
       <div class="opening">
-        <p class="tag">{about.label}</p>
         <h2 id="ns-ab-title">{about.title}</h2>
       </div>
       <div class="copy">
@@ -36,7 +35,6 @@ const img = "/images/sections/about";
 
     <div class="wrap">
       <div class="desk">
-        <p class="tag">{faq.label}</p>
         <h2 id="ns-ab-faq-title">{faq.title}</h2>
         <div class="tabs" role="tablist" aria-label="Question drawers">
           {drawers.map((d, i) => (
@@ -94,7 +92,7 @@ const img = "/images/sections/about";
     border-image: url("/images/sections/about/plaque.webp") 140 160 172 160 fill / 70px 80px 86px / 0 stretch;
   }
   .plaque div { margin: -8px 0; }
-  .plaque dt { font-family: "National Park"; font-size: 15px; font-weight: 600; color: #d9a27c; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85); }
+  .plaque dt { font-family: "National Park"; font-size: 16px; font-weight: 600; color: #d9a27c; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85); }
   .plaque dd { margin: 5px 0 0; font-family: "National Park"; font-size: clamp(17px, 1.3vw, 20px); font-weight: 500; line-height: 1.28; color: #f3e3d2; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 214, 180, 0.08); text-wrap: balance; }
 
   /* Questions */

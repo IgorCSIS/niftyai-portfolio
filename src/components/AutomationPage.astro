@@ -1,0 +1,253 @@
+---
+// The automation page is one job going down the line: a messy pile goes in at the top, the wall shows the long way
+// and the short way, the bench holds the two ready-made tools, and the price prints out at the end.
+import { homeHash } from "../lib/paths";
+import { automationPage as page } from "../data/site";
+import Join from "./LaneJoin.astro";
+const DIR = "/images/sections/automation";
+const [stores, audit, build, jobs, lead, review] = page.sections;
+const names = ["Quotes", "Invoices", "Job reports", "New customers", "Weekly spreadsheet"];
+const tools = [{ ...lead, price: page.offers[2].price }, { ...review, price: page.offers[3].price }];
+const cut = jobs.body.indexOf(". ") + 1; // narrow screens show the first sentence
+---
+<div class="au">
+  <section class="feed" aria-labelledby="au-title">
+    <div class="bed">
+      <picture>
+        <source media="(max-width: 899px)" srcset={`${DIR}/feed/m-00.webp`} width="1170" height="1647">
+        <img src={`${DIR}/feed/d-00.webp`} width="2880" height="1800" alt="A black and brass machine with a hand crank. A loose pile of quotes, invoices and job reports waits behind it, and an empty tray waits in front." fetchpriority="high" decoding="async">
+      </picture>
+      <canvas data-dir={`${DIR}/feed`} aria-hidden="true"></canvas>
+      <div class="grab" aria-hidden="true"></div>
+    </div>
+    <div class="intro">
+      <p class="label">{page.eyebrow}</p>
+      <h1 id="au-title">{page.headline}</h1>
+      <p>{page.answer}</p>
+      <div class="go">
+        <a href={homeHash("contact")} class="ns-key"><span>Get a fixed quote</span></a>
+      </div>
+    </div>
+    <div class="pull"><button type="button" class="ns-key key--dark" data-again={page.machine.again}><span>{page.machine.pull}</span></button><small>{page.machine.hint}</small></div>
+    <p class="sr-only" role="status" data-facts={page.machine.status}></p>
+    <Join at="feed" page="automation" />
+  </section>
+
+  <div class="told">
+    <h2>{jobs.title}</h2><p>{jobs.body}</p>
+  </div>
+
+  <section class="sc two" aria-label="How each job runs today, and how it runs after">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/two-m.webp`} width="1170" height="3405">
+      <img src={`${DIR}/two-d.webp`} width="2880" height="2916" alt="" loading="lazy" decoding="async">
+    </picture>
+    <div class="say"><h2>{jobs.title}</h2><p>{jobs.body.slice(0, cut)}<span>{jobs.body.slice(cut)}</span></p></div>
+    {page.jobs.map((j, i) => (
+      <dl class={`j${i}`}>
+        <dt class="sr-only">{names[i]}</dt>
+        <dd><b>Today</b>{j.now}</dd>
+        <dd><b>After</b>{j.then}</dd>
+      </dl>
+    ))}
+  </section>
+
+  <section class="sc bench" aria-label="Two tools that are ready now">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/bench-m.webp`} width="1170" height="1213">
+      <img src={`${DIR}/bench-d.webp`} width="2880" height="2160" alt="A brass counter bell with a card that reads Missed call, text sent back. Next to it, a phone shows a thank you message with a Leave a review button." loading="lazy" decoding="async">
+    </picture>
+    <Join at="bench" page="automation" />
+    <div class="told">
+      {tools.map((t, i) => (
+        <article><h2>{t.title}</h2><p>{t.body}</p><p class="buy"><b>{t.price}</b> one time <a href={page.tools[i]} target="_blank" rel="noopener noreferrer">Try it free<span class="sr-only">: {t.title}</span></a></p></article>
+      ))}
+      {[audit, build].map((t) => (<div class="more"><h2>{t.title}</h2><p>{t.body}</p></div>))}
+    </div>
+  </section>
+
+  <section class="sc roll" aria-labelledby="au-cost">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/roll-m.webp`} width="1170" height="3960">
+      <img src={`${DIR}/roll-d.webp`} width="2880" height="2239" alt="" loading="lazy" decoding="async">
+    </picture>
+    <div class="side"><h2>{audit.title}</h2><p>{audit.body}</p></div>
+    <div class="side"><h2>{build.title}</h2><p>{build.body}</p></div>
+    <div class="slip">
+      <h2 id="au-cost">What it costs</h2>
+      <ul>{page.offers.map((o) => (<li><h3>{o.name}</h3><b>{o.price}</b><p>{o.body}</p><small>{o.time}</small></li>))}</ul>
+      <p class="fine">You see the range first. Then you get one fixed price in writing, before any work starts.</p>
+    </div>
+  </section>
+
+  <section class="sc binder" aria-labelledby="au-faq">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/binder-m.webp`} width="1170" height="3740">
+      <img src={`${DIR}/binder-d.webp`} width="2880" height="1800" alt="" loading="lazy" decoding="async">
+    </picture>
+    <div class="pages">
+      {[page.faq.slice(0, 3), page.faq.slice(3)].map((set, i) => (
+        <div>{i === 0 && <h2 id="au-faq">Questions people ask</h2>}<dl>{set.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}</dl></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="end">
+    <img src="/images/sections/local-seo/mark.webp" width="2000" height="667" alt="" loading="lazy" decoding="async">
+    <div class="wrap">
+      <h2>{stores.title}.</h2>
+      <p>{stores.body}</p>
+      <a href={homeHash("contact")} class="ns-key"><span>{page.cta}</span></a>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { pull } from "../lib/pull";
+  pull(document.querySelector<HTMLElement>(".au .feed"), { last: 47, mark: 43, fps: 20, commit: 10, upright: true });
+</script>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .au { --wall: url("/images/sections/local-seo/wall.webp") center top / cover; color: var(--ink-1); background: var(--stage); overflow: clip; }
+  h1, h2, h3 { font-family: "Clash Display"; font-weight: 600; letter-spacing: -0.02em; word-spacing: 0.08em; text-wrap: balance; }
+  h1 { margin: 12px 0 0; font-size: clamp(38px, 4.9vw, 84px); line-height: 1.02; }
+  h2 { margin: 0; font-size: clamp(27px, 2.7vw, 44px); line-height: 1.08; }
+  p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+  h2 + p { margin-top: 14px; }
+
+  /* ---- The machine ---- */
+  .feed { position: relative; max-width: 2000px; margin: 0 auto; }
+  .bed { position: relative; }
+  .bed::after { content: ""; position: absolute; inset: -1px 0 0; pointer-events: none; background: linear-gradient(#090807, #09080700 14%); }
+  .bed img, .bed canvas { display: block; width: 100%; height: auto; }
+  .bed canvas { position: absolute; inset: 0; height: 100%; }
+  .grab { position: absolute; z-index: 1; cursor: grab; touch-action: none; }
+  .grab:active { cursor: grabbing; }
+  .intro p:not(.label) { margin-top: 22px; }
+  .go { display: flex; flex-wrap: wrap; gap: 16px 22px; margin-top: 28px; }
+  .pull { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .pull small { font-family: "National Park"; font-size: 17px; color: var(--ink-2); }
+  .loading .pull button { cursor: progress; }
+
+  /* ---- One run of wall ---- */
+  .sc + .sc, .sc:not(:first-child) { margin-top: -1px; }   /* no gap between pictures on in-between screen scales */
+  .sc { position: relative; container-type: inline-size; max-width: 2000px; margin: 0 auto; }
+  .sc picture img { display: block; width: 100%; height: auto; }
+  .two dl, .say, .side, .slip, .pages { position: absolute; z-index: 1; margin: 0; }
+  .two dd { position: absolute; top: 0; margin: 0; transform: translateY(-50%); line-height: 1.35; color: var(--ink-1); text-wrap: balance; }
+  .two dd b { display: block; font-family: "National Park"; font-weight: 600; color: #E6BE8B; }
+  .two dd + dd b { color: #FF7A4D; }
+  .buy { font-family: "National Park"; }
+  .buy b { font-family: "Clash Display"; font-weight: 600; font-size: 1.5em; color: var(--ink-1); margin-right: 0.2em; }
+  .buy a { display: inline-block; margin-left: 14px; padding: 11px 0; color: var(--ink-1); font-weight: 600; text-decoration: underline; text-decoration-color: #D9AE78; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .slip { color: #20150a; }
+  .slip p { color: #3a2e21; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 1.2em; border-top: 2px dashed #20150a59; }
+  li h3 { margin: 0; line-height: 1.15; }
+  li b { font-family: "Clash Display"; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: lining-nums; white-space: nowrap; justify-self: end; }
+  li p { grid-column: 1; }
+  li small { grid-column: 2; text-align: right; font-family: "National Park"; font-weight: 600; color: #8a3a12; }
+  .slip .fine { border-top: 2px dashed #20150a59; }
+  .binder::after { content: ""; position: absolute; inset: auto 0 -1px; height: 8%; background: linear-gradient(#09080700, #090807); }
+  .pages { color: #20150a; }
+  .pages dl { margin: 0; }
+  .pages dt { font-family: "Clash Display"; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+  .pages dd { margin: 0; color: #3a2e21; line-height: 1.45; text-wrap: pretty; }
+
+  @media (min-width: 900px) {
+    .au > .told { display: none; }
+    .feed :global(.join), .bench :global(.join) { margin: -1.06% 0 -8.315%; -webkit-mask: linear-gradient(#000 57%, #0000 63%); mask: linear-gradient(#000 57%, #0000 63%); }
+    .intro { position: absolute; z-index: 1; left: var(--page-gutter); top: calc(var(--header-h, 80px) + 3.4vw); width: min(38vw, 720px); }
+    .intro p:not(.label) { max-width: 31vw; font-size: clamp(16px, 1.25vw, 22px); line-height: 1.5; }
+    .feed .pull { position: absolute; z-index: 1; left: var(--page-gutter); top: 50.5vw; }
+    .feed .grab { left: 85%; top: 36%; width: 11%; height: 22%; }
+    .say { left: 9.6%; top: 6.4%; width: 34%; }
+    .say h2, .side h2 { font-size: clamp(24px, 2.9cqw, 52px); }
+    .say p { font-size: clamp(16px, 1.35cqw, 24px); line-height: 1.45; }
+    .two dl { left: 0; right: 0; height: 0; }
+    .two dd { left: 13.8%; width: 31%; font-size: clamp(16px, 1.5cqw, 27px); }
+    .two dd + dd { left: 56%; width: 31%; }
+    .two dd b { font-size: 0.86em; }
+    .j0 { top: 28.93%; } .j1 { top: 44.48%; } .j2 { top: 60.03%; } .j3 { top: 75.58%; } .j4 { top: 91.13%; }
+    .bench .told { position: static; }
+    .bench article { position: absolute; z-index: 1; top: 12%; left: 8%; width: 32%; }
+    .bench article + article { left: 60%; }
+    .bench h2 { font-size: clamp(24px, 2.6cqw, 48px); }
+    .bench p { font-size: clamp(16px, 1.35cqw, 24px); line-height: 1.5; }
+    .bench .buy { margin-top: 0.7em; }
+    .side { top: 24%; left: 3.6%; width: 18.6%; }
+    .side + .side { left: 78.4%; }
+    .side h2 { font-size: clamp(21px, 2.1cqw, 38px); }
+    .side p { font-size: clamp(15px, 1.25cqw, 22px); line-height: 1.5; }
+    .slip { left: 28%; right: 28%; top: 16.6%; }
+    .slip h2 { font-size: 3.1cqw; }
+    .slip ul { margin-top: 1.7cqw; }
+    li { padding: 1.45cqw 0 1.5cqw; }
+    li h3, li b { font-size: 1.85cqw; } li p, li small, .slip .fine { font-size: clamp(13.5px, 1.3cqw, 24px); line-height: 1.4; } li p { margin-top: 0.35cqw; } li small { margin-top: 0.35cqw; }
+    .slip .fine { padding-top: 1.1cqw; }
+    .pages { left: 9%; right: 9%; top: 18.5%; display: grid; grid-template-columns: 1fr 1fr; gap: 9.5%; }
+    .pages h2 { font-size: 3.1cqw; margin-bottom: 2cqw; }
+    .pages div + div { padding-top: 0.4cqw; }
+    .pages dt { font-size: 1.95cqw; } .pages dd { margin: 0.6cqw 0 2.5cqw; font-size: clamp(14px, 1.5cqw, 27px); }
+  }
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .say { top: 4.9%; } .say p { margin-top: 6px; line-height: 1.38; } .say span { display: none; }
+    .two dd { width: 33%; }
+    .slip { top: 16.2%; }
+    .slip ul { margin-top: 1.2cqw; }
+    li { padding: 1.05cqw 0 1.1cqw; }
+    .slip .fine { padding-top: 0.9cqw; }
+  }
+  @media (min-width: 900px) and (max-width: 1099px) {   /* room for both buttons on tablets */
+    .intro { top: calc(var(--header-h, 72px) + 14px); }
+    .intro h1 { font-size: 3.7vw; }
+    .intro p:not(.label) { margin-top: 12px; line-height: 1.4; }
+    .go { margin-top: 14px; }
+    .feed .pull { top: max(50.5vw, 486px); }
+  }
+  @media (max-width: 899px) {
+    .feed { display: flex; flex-direction: column; }
+    .intro { order: -2; padding: calc(var(--header-h, 72px) + 34px) var(--page-gutter) 0; }
+    .go .ns-key { width: 100%; }
+    .bed { margin-top: -4vw; }
+    .feed .grab { left: 74%; top: 34%; width: 26%; height: 24%; }
+    .feed .pull { order: -1; position: relative; z-index: 2; padding: 26px var(--page-gutter) 0; }
+    .au :global(.join) { margin-top: -2.17vw; }
+    .told { --in: 10.5vw; position: relative; margin-top: -32.01vw; padding: 29vw var(--in) 15vw; background: linear-gradient(#15100c00 70%, #15100c), var(--wall); }
+    .told::before, .told::after { content: ""; position: absolute; top: 31.9vw; bottom: -1px; left: 0; width: 8.547vw; background: url("/images/sections/automation/join/lane-0.webp") 0 0 / 100% 100%; }
+    .told::after { left: auto; right: 0; background-image: url("/images/sections/automation/join/lane-1.webp"); }
+    .say { display: none; }
+    .two, .roll { margin-top: -12vw; }
+    .two picture, .roll picture { display: block; -webkit-mask: linear-gradient(#0000, #000 12vw); mask: linear-gradient(#0000, #000 12vw); }
+    .two dl { left: 0; right: 0; height: 0; }
+    .two dd { left: 9.8%; width: 34%; font-size: 4.15cqw; }
+    .two dd + dd { left: 57.5%; width: 37%; }
+    .two dd b { font-size: 3.9cqw; }
+    .j0 { top: 22.92%; } .j1 { top: 39.47%; } .j2 { top: 56.02%; } .j3 { top: 72.56%; } .j4 { top: 89.11%; }
+    .bench article + article { margin-top: 44px; }
+    .bench .buy { margin-top: 8px; }
+    .side { display: none; }
+    .slip { left: 13%; right: 13%; top: 11.2%; }
+    .slip h2 { font-size: 8cqw; }
+    .slip ul { margin-top: 5cqw; }
+    li { grid-template-columns: 1fr; padding: 4.4cqw 0; }
+    li b { grid-column: 1; justify-self: start; margin-top: 1cqw; font-size: 7.4cqw; } li h3 { font-size: 5.2cqw; }
+    li p { margin-top: 1.6cqw; font-size: 4.25cqw; line-height: 1.4; } li small { grid-column: 1; margin-top: 1.4cqw; text-align: left; font-size: 4.25cqw; }
+    .slip .fine { padding-top: 4.4cqw; font-size: 4.1cqw; line-height: 1.4; }
+    .pages { left: 12.5%; right: 12%; top: 11.6%; }
+    .pages h2 { font-size: 8cqw; margin-bottom: 6cqw; }
+    .pages dt { font-size: 5.1cqw; } .pages dd { margin: 1.6cqw 0 6.2cqw; font-size: 4.35cqw; }
+  }
+
+  /* ---- Close ---- */
+  .end { position: relative; max-width: 2000px; margin: clamp(40px, 5vw, 90px) auto 0; }
+  .end img { display: block; width: 100%; height: auto; -webkit-mask: linear-gradient(#0000, #000 22%, #000 78%, #0000); mask: linear-gradient(#0000, #000 22%, #000 78%, #0000); }
+  .end h2 { font-size: clamp(36px, 4.6vw, 76px); }
+  .end p { max-width: 42ch; }
+  .end a { margin-top: 28px; }
+  .wrap { max-width: 1728px; margin: 0 auto; padding-inline: var(--page-gutter); }
+  @media (min-width: 900px) { .end .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .more { display: none; } }
+  @media (max-width: 899px) { .end { padding-bottom: 72px; } .end img { width: 190%; max-width: none; margin-left: -90%; margin-bottom: -4px; } .end .ns-key, .pull .ns-key { width: 100%; } .more { margin-top: 44px; } }
+</style>

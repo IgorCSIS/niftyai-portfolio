@@ -4,13 +4,14 @@ import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { brand } from "./src/data/brand.mjs";
 
 // Resolve __dirname in an ESM-friendly way. Astro configs are ESM modules
 // so the CommonJS __dirname global isn't available; we derive it from
 // import.meta.url instead.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const site = (process.env.SITE_URL ?? "https://niftystudio.pages.dev").replace(/\/$/, "");
+const site = brand.url;
 
 function normalizeBase(value) {
   if (!value || value === "/") return "/";
@@ -22,10 +23,10 @@ const base = normalizeBase(process.env.BASE_PATH ?? "/");
 const homeUrl = new URL(base === "/" ? "/" : `${base}/`, `${site}/`).href;
 
 /**
- * Astro config for the Nifty Studio portfolio site.
+ * Astro config for the studio site.
  *
- * Production lives on Cloudflare Pages at the domain root. SITE_URL and
- * BASE_PATH can override the defaults if a later build needs a subpath.
+ * Production lives on Cloudflare Pages at the domain root. The address comes
+ * from src/data/brand.mjs. BASE_PATH can override the default for a subpath.
  */
 export default defineConfig({
   site,
@@ -47,7 +48,6 @@ export default defineConfig({
       priority: 0.7,
       serialize(item) {
         if (!item.url.endsWith("/")) item.url += "/";
-            item.lastmod = new Date().toISOString();
         if (item.url === homeUrl) {
           item.priority = 1;
         }

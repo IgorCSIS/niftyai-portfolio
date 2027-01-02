@@ -1,5 +1,162 @@
 ---
-import PriceShelf from "./PriceShelf.astro";
-import { plans } from "../../data/site";
+// A wall timer. The orange part is the time I put in each month, so turning the handle picks the plan.
+// The timer is a set of renders. Only the round part moves, so the wall around it stays still.
+import { plans as data } from "../../data/site";
+const DIR = "/images/sections/plans";
 ---
-<PriceShelf id="plans" data={plans} per="a month" />
+<section class="ns-sec ns-plans" id="plans" aria-labelledby="ns-plans-title">
+  <div class="lanes" aria-hidden="true"><i></i><i></i></div>
+  <div class="timer">
+    <picture>
+      <source media="(max-width: 1000px)" srcset={`${DIR}/m-13.webp`} width="1170" height="1367">
+      <img src={`${DIR}/d-base.webp`} width="2880" height="2000" alt="A brass wall timer with a black face marked from one to six hours. An orange part of the face shows how many hours a month the plan covers." loading="lazy" decoding="async">
+    </picture>
+    <canvas data-dir={DIR} aria-hidden="true"></canvas>
+    <div class="turn" aria-hidden="true"></div>
+  </div>
+
+  <div class="say">
+    <h2 id="ns-plans-title">{data.title}</h2>
+    <fieldset>
+      <legend class="sr-only">Monthly plan</legend>
+      {data.items.map((item) => (
+        <label><input type="radio" name="plan" value={item.id} checked={item.featured}><span>{item.name}</span></label>
+      ))}
+    </fieldset>
+    <div class="faces">
+      {data.items.map((item) => (
+        <article class={`face face-${item.id}`}>
+          <h3 class="sr-only">{item.name}</h3>
+          <p class="price">{item.price}<span>a month</span></p>
+          <p class="hook">{item.hook}</p>
+          <div class="asks">
+            <a class="ns-key" href="#contact" data-need={item.need}><span>{item.cta}</span></a>
+            {"note" in item && <p class="note">{item.note}</p>}
+          </div>
+          <ul>{item.bullets.map((b) => <li>{b}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <dl class="terms">
+    {data.terms.map((t) => <div><dt>{t.k}</dt><dd>{t.v}</dd></div>)}
+  </dl>
+</section>
+
+<script>
+  import { Reel, frames } from "../../lib/reel";
+  const plans = document.querySelector<HTMLElement>(".ns-plans");
+  const canvas = plans?.querySelector("canvas");
+  const turn = plans?.querySelector<HTMLElement>(".turn");
+  const picks = plans ? [...plans.querySelectorAll<HTMLInputElement>('input[name="plan"]')] : [];
+  if (plans && canvas && turn && picks.length === 3) {
+    // 41 pictures run from half an hour to five hours. These are the stops for 30 minutes, 2 hours and 5 hours.
+    const STOPS = [0, 13, 40], LAST = 40;
+    const small = matchMedia("(max-width: 1000px)");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const reels: Partial<Record<"d" | "m", Reel>> = {};
+    const size = () => (small.matches ? "m" : "d");
+    const reel = () => (reels[size()] ??= new Reel(canvas, frames(canvas.dataset.dir ?? "", size(), LAST + 1), STOPS));
+    let at = Math.max(0, STOPS[picks.findIndex((p) => p.checked)] ?? 13), run = 0;
+    const load = () => reel().load(Math.round(at));
+    const draw = (f: number) => { at = Math.max(0, Math.min(LAST, f)); reel().show(at); };
+    const glide = (to: number) => {
+      const me = ++run, from = at, start = performance.now(), time = still.matches ? 1 : 260 + Math.abs(to - from) * 14;
+      const step = (now: number) => {
+        if (me !== run) return;
+        const t = Math.min(1, Math.max(0, (now - start) / time));
+        draw(from + (to - from) * (1 - (1 - t) ** 3));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const near = (f: number) => STOPS.reduce((best, s, i) => (Math.abs(s - f) < Math.abs(STOPS[best] - f) ? i : best), 0);
+    const pick = (i: number) => { if (!picks[i].checked) { picks[i].checked = true; navigator.vibrate?.(10); } };
+    picks.forEach((p, i) => p.addEventListener("change", async () => { await load(); glide(STOPS[i]); }));
+    // Follow the finger round the face. A turn stops at both ends instead of jumping across the top.
+    let last = 0, moved = 0, live = false;
+    const angle = (e: PointerEvent) => { const r = turn.getBoundingClientRect(); return (Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)) * 180) / Math.PI; };
+    turn.addEventListener("pointerdown", async (e) => { turn.setPointerCapture(e.pointerId); last = angle(e); moved = 0; await load(); run++; live = true; });
+    turn.addEventListener("pointermove", (e) => {
+      if (!live || !turn.hasPointerCapture(e.pointerId)) return;
+      const now = angle(e), by = ((now - last + 540) % 360) - 180;
+      last = now; moved += Math.abs(by);
+      if (moved > 3) { draw(at + (by / 270) * LAST); pick(near(at)); }
+    });
+    const end = (e: PointerEvent) => {
+      if (!live) return;
+      live = false;
+      if (moved <= 3 && e.type === "pointerup") { const a = (angle(e) + 360) % 360; pick(near(((Math.min(a, 330) - 30) / 270) * LAST)); }
+      glide(STOPS[picks.findIndex((p) => p.checked)]);
+    };
+    turn.addEventListener("pointerup", end);
+    turn.addEventListener("pointercancel", end);
+    new IntersectionObserver(([hit]) => { if (hit.isIntersecting) load().then(() => draw(at)); else reels[size()]?.rest(); }, { rootMargin: "500px" }).observe(plans);
+    small.addEventListener("change", async () => { await load(); draw(at); });
+  }
+</script>
+
+<style>
+  .ns-plans { position: relative; padding: 0 0 clamp(20px, 3vw, 60px); color: var(--ink-1); }
+  .timer { position: relative; container-type: inline-size; max-width: 1728px; margin: 0 auto; }
+  .timer img { display: block; width: 100%; height: auto; }
+  .timer::after { content: ""; position: absolute; inset: -1px 0; pointer-events: none; background: var(--sink); }
+  canvas { position: absolute; height: auto; pointer-events: none; }
+  .turn { position: absolute; z-index: 2; border-radius: 50%; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+  .turn:active { cursor: grabbing; }
+  /* The two lanes come down from the unit above and run into the timer. */
+  .lanes { position: absolute; z-index: 1; left: 50%; top: calc(var(--up) * -1); width: min(100vw, var(--wide)); height: calc(var(--up) + var(--in)); transform: translateX(-50%); pointer-events: none; }
+  .lanes i { position: absolute; top: 0; bottom: 0; width: var(--pipe); margin-left: calc(var(--pipe) / -2); border-radius: 2px; background: linear-gradient(90deg, #3d2812, #c0915a 22%, #ffe6bb 38%, #c4935a 58%, #4a3116 90%); box-shadow: 0.5em 0 0.7em #000a; }
+  .lanes i + i { background: linear-gradient(90deg, #4f1000, #e03808 24%, #ff9a74 38%, #f0410f 58%, #5c1400 92%); }
+  h2 { font-size: clamp(34px, 3.6vw, 62px); font-weight: 600; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+  fieldset { display: flex; gap: clamp(20px, 2.4vw, 40px); margin: clamp(24px, 2.4vw, 40px) 0 0; padding: 0; border: 0; }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label span { display: flex; align-items: center; min-height: 48px; font-family: "Clash Display"; font-weight: 600; font-size: clamp(24px, 2vw, 34px); letter-spacing: -0.02em; color: #a79b8d; background: linear-gradient(#FF4D1A, #FF4D1A) 0 100% / 0 3px no-repeat; transition: color 200ms, background-size 360ms var(--ease-out); }
+  input:checked + span { color: var(--ink-1); background-size: 100% 3px; }
+  input:focus-visible + span { outline: 2px solid var(--ink-1); outline-offset: 5px; }
+  @media (hover: hover) { label:hover span { color: var(--ink-1); } }
+  .faces { display: grid; margin-top: clamp(20px, 2vw, 34px); }
+  .face { grid-area: 1 / 1; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(10px); }
+  .ns-plans:has([value="care"]:checked) .face-care, .ns-plans:has([value="growth"]:checked) .face-growth, .ns-plans:has([value="partner"]:checked) .face-partner { opacity: 1; visibility: visible; transform: none; transition: opacity 260ms 80ms, transform 420ms var(--ease-out) 80ms; }
+  .price { font-family: "Clash Display"; font-weight: 600; font-size: clamp(62px, 6vw, 104px); line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: lining-nums; }
+  .price span { margin-left: 0.7em; font-family: "Satoshi"; font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+  .hook { margin-top: 14px; font-size: clamp(20px, 1.5vw, 25px); font-weight: 500; line-height: 1.35; }
+  ul { list-style: none; margin: 20px 0 0; padding: 0; }
+  li { display: flex; gap: 12px; padding-block: 5px; font-size: 18px; line-height: 1.4; color: #ddd3c5; }
+  li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: calc(0.72em - 4px); border-radius: 2px; background: #D9AE78; }
+  .asks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 22px; }
+  .note { font-family: "National Park"; font-weight: 600; font-size: 18px; color: #E6BE8B; }
+  /* The terms are cut into a brass plate under the timer. */
+  .terms { display: grid; margin: 0; color: #24170a; text-shadow: 0 1px 0 #ffe9c180; }
+  .terms dt { font-family: "Clash Display"; font-weight: 600; letter-spacing: -0.01em; }
+  .terms dd { margin: 3px 0 0; font-weight: 500; line-height: 1.4; text-wrap: pretty; }
+
+  @media (min-width: 1001px) {
+    .ns-plans { --wide: 1728px; --up: calc(min(100vw, 1728px) * 0.0652); --in: calc(min(100vw, 1728px) * 0.0772); --pipe: calc(min(100vw, 1728px) * 0.00986); }
+    .timer { --sink: linear-gradient(90deg, #090807, #09080700 6%, #09080700 94%, #090807), linear-gradient(#090807, #090807d9 3%, #09080780 7%, #09080733 11%, #09080700 16%, #09080700 97%, #090807); }
+    .lanes i { left: 26.983%; } .lanes i + i { left: 28.899%; }
+    canvas { left: 5.2778%; top: 11%; width: 45.5556%; }
+    .turn { left: 8.94%; top: 14.6%; width: 38%; }
+    .say { position: absolute; left: max(53vw, calc(50vw + 52px)); right: var(--page-gutter); top: calc(min(100vw, 1728px) * 0.045); max-width: 680px; }
+    .terms { --w: min(100vw, 1728px); position: absolute; left: 49.47%; top: calc(var(--w) * 0.5706); width: calc(var(--w) * 0.79); height: calc(var(--w) * 0.082); transform: translateX(-50%); grid-template-columns: repeat(3, 1fr); gap: calc(var(--w) * 0.03); align-content: center; }
+    .terms dt { font-size: clamp(18px, 1.4vw, 24px); } .terms dd { font-size: clamp(16px, 1.16vw, 20px); }
+  }
+  @media (min-width: 1001px) and (max-width: 1500px) { li { padding-block: 3px; font-size: 17px; } fieldset { margin-top: 18px; } .faces { margin-top: 16px; } .asks { margin-top: 16px; } }
+  @media (max-width: 1000px) {
+    .ns-plans { --wide: 560px; --up: calc(min(100vw, 560px) * 0.0957); --in: calc(min(100vw, 560px) * 0.1402); --pipe: calc(min(100vw, 560px) * 0.0202); }
+    .timer { max-width: 560px; --sink: linear-gradient(#090807, #090807d9 3%, #09080780 6.5%, #09080733 10%, #09080700 15%, #09080700 91%, #090807); }
+    .lanes i { left: 48.039%; } .lanes i + i { left: 51.961%; }
+    canvas { left: 0; top: 0; width: 100%; }
+    .turn { left: 6%; top: 11.8%; width: 88%; }
+    .say, .terms { max-width: 560px; margin-inline: auto; }
+    .say { padding-inline: var(--page-gutter); }
+    .say { position: relative; z-index: 2; margin-top: -8px; }
+    .faces { position: relative; }
+    .ns-plans:has([value="care"]:checked) .face:not(.face-care), .ns-plans:has([value="growth"]:checked) .face:not(.face-growth), .ns-plans:has([value="partner"]:checked) .face:not(.face-partner) { position: absolute; inset: 0 0 auto; }
+    .terms { box-sizing: border-box; aspect-ratio: 1170 / 1043; align-content: space-evenly; margin-top: 20px; padding: 10.5% 11%; background: linear-gradient(#090807, #09080700 8%, #09080700 94%, #090807), url("/images/sections/plans/plate-m.webp") center / 100% 100%; }
+    .terms dt { font-size: clamp(18px, 4.9vw, 26px); line-height: 1.2; } .terms dd { margin-top: 1px; font-size: clamp(15px, 4.15vw, 22px); line-height: 1.35; }
+  }
+  @media (prefers-reduced-motion: reduce) { .face, label span { transition: none !important; } }
+</style>

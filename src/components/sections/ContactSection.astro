@@ -1,5 +1,6 @@
 ---
 import { contact, site } from "../../data/site";
+import BrandLogo from "../BrandLogo.astro";
 ---
 <div class="ns-sec ns-contact ns-sec--defer">
 <svg class="finish-defs" aria-hidden="true" focusable="false">
@@ -50,15 +51,14 @@ import { contact, site } from "../../data/site";
 
     <div class="scene-m">
       <header class="head pc">
-        <p class="eyebrow">Contact</p>
         <h2 class="title" id="contact-title">Tell me about your business. I will reply with next steps.</h2>
         <p class="intro"><span class="intro-line">A short note is enough. I read everything myself and reply within one business day.</span> <span class="intro-line">If it looks like a fit, you get a fixed quote in writing.</span> <span class="intro-line">Rather talk it through first? Call me at <a class="tel" href={site.phoneHref}>{site.phone}</a>.</span></p>
       </header>
 
       <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <input type="hidden" name="access_key" value="ef3b7dc4-1daa-4e14-9b56-46037585436f">
-        <input type="hidden" name="subject" value="Nifty Studio project inquiry">
-        <input type="hidden" name="from_name" value="Nifty Studio site">
+        <input type="hidden" name="subject" value={`${site.studio} project inquiry`}>
+        <input type="hidden" name="from_name" value={`${site.studio} site`}>
         <input type="hidden" name="sales_brief" id="cf-brief" value="">
         <input type="hidden" name="trade" id="cf-trade" value="">
         <input type="hidden" name="vibe" id="cf-vibe" value="">
@@ -177,10 +177,10 @@ import { contact, site } from "../../data/site";
               <span class="send-in"><span data-submit-label>Send my note</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 11.2 20.6 3.6c.5-.2 1 .3.8.8l-7.6 17.2c-.2.5-1 .5-1.1-.1l-2-6.9-6.9-2c-.6-.2-.6-.9-.4-1.4ZM10.9 14.4 20 5"/></svg></span>
             </button>
 
-            <button type="button" class="tag pc" id="copy-email" data-email="niftystudiodesigns@gmail.com" aria-label="Copy email address niftystudiodesigns@gmail.com">
+            <button type="button" class="tag pc" id="copy-email" data-email={site.email} aria-label={`Copy email address ${site.email}`}>
               <span class="tag-body">
                 <img src="/images/sections/contact/img-03.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">
-                <span class="tag-text" aria-hidden="true"><span>niftystudiodesigns</span><span>@gmail.com</span><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5v-.2A2.3 2.3 0 0 0 13.200 3H5.300A2.300 2.300 0 0 0 3 5.300v7.900a2.300 2.300 0 0 0 2.300 2.300h.2"/></svg></span>
+                <span class="tag-text" aria-hidden="true"><span>{site.email!.split("@")[0]}</span><span>@{site.email!.split("@")[1]}</span><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5v-.2A2.3 2.3 0 0 0 13.200 3H5.300A2.300 2.300 0 0 0 3 5.300v7.900a2.300 2.300 0 0 0 2.300 2.300h.2"/></svg></span>
                 <span class="tag-copied" aria-hidden="true">Copied</span>
               </span>
             </button>
@@ -193,7 +193,7 @@ import { contact, site } from "../../data/site";
 
       </form>
       <div id="ns-contact-error-summary"></div>
-      <p class="form-note pc">I never share your details with anyone. Form giving you trouble? Email me straight at <a href="mailto:niftystudiodesigns@gmail.com">niftystudiodesigns@gmail.com</a>.</p>
+      <p class="form-note pc">I never share your details with anyone. Form giving you trouble? Email me straight at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     </div>
   </div>
 
@@ -221,7 +221,7 @@ import { contact, site } from "../../data/site";
           <h3>Elsewhere</h3>
           <p class="where">Monday to Friday, Pacific time. Based in El Cajon. Working with clients worldwide.</p>
           <p class="where">Phone: <a class="mail-link" href={site.phoneHref}>{site.phone}</a></p>
-          <p class="where">Email: <a class="mail-link" href="mailto:niftystudiodesigns@gmail.com">niftystudiodesigns@gmail.com</a></p>
+          <p class="where">Email: <a class="mail-link" href={`mailto:${site.email}`}>{site.email}</a></p>
           <div class="else">
             <a href="https://www.linkedin.com/in/mrigorlima" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://ridgeview-demo.pages.dev/" target="_blank" rel="noopener noreferrer">Ridgeview demo</a>
@@ -232,16 +232,7 @@ import { contact, site } from "../../data/site";
       <div class="foot-grid">
         <div>
           <a href="/" class="foot-brand">
-            <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true" role="presentation">
-  <rect x="3.5" y="3.5" width="57" height="57" stroke="currentColor" stroke-width="1.8" />
-  <path d="M3.5 14 V3.5 H14" stroke="currentColor" stroke-width="2.4" />
-  <path d="M50 3.5 H60.5 V14" stroke="currentColor" stroke-width="2.4" />
-  <path d="M60.5 50 V60.5 H50" stroke="currentColor" stroke-width="2.4" />
-  <path d="M14 60.5 H3.5 V50" stroke="currentColor" stroke-width="2.4" />
-  <path d="M18 48.5 V15.5 H25.2 L38.8 36.4 V15.5 H46 V48.5 H38.8 L25.2 27.6 V48.5 H18 Z" fill="currentColor" />
-  <path d="M25.2 15.5 L38.8 36.4" stroke="#0F0E0C" stroke-width="1.15" opacity="0.4" />
-</svg>
-            <span>Igor Lima</span>
+            <BrandLogo />
           </a>
           <p class="foot-desc">Brand, vector logos and interactive websites for small businesses in El Cajon, San Diego and worldwide. Automation when the week is the problem.</p><p class="ns-service-area">Serving El Cajon, La Mesa, Santee, Lakeside, Alpine, Spring Valley and San Diego County, and clients anywhere remotely.</p>
         </div>
@@ -255,12 +246,14 @@ import { contact, site } from "../../data/site";
             <li><a href="#contact">Contact</a></li>
             <li><a href="/branding/">Branding</a></li>
             <li><a href="/websites/">Websites</a></li>
+            <li><a href="/local-seo/">Local SEO</a></li>
+            <li><a href="/automation/">Automation</a></li>
           </ul>
         </nav>
         <div>
           <p class="foot-h">Start here</p>
           <a href="#contact" class="ns-key foot-cta" data-main-cta><span>Get a fixed quote</span></a>
-          <p class="foot-contact"><a class="mail-link" href={site.phoneHref}>{site.phone}</a><br><a class="mail-link" href="mailto:niftystudiodesigns@gmail.com">niftystudiodesigns@gmail.com</a>. El Cajon, California.</p>
+          <p class="foot-contact"><a class="mail-link" href={site.phoneHref}>{site.phone}</a><br><a class="mail-link" href={`mailto:${site.email}`}>{site.email}</a>. El Cajon, California.</p>
           <div class="foot-social">
             <a href="https://www.linkedin.com/in/mrigorlima" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://github.com/IgorCSIS" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -268,7 +261,7 @@ import { contact, site } from "../../data/site";
         </div>
       </div>
       <div class="legal">
-        <p>&copy; {new Date().getFullYear()} Igor Lima. Nifty Studio. All rights reserved. Please don't copy the code, design or artwork, or use them to train AI.</p>
+        <p>&copy; {new Date().getFullYear()} Igor Lima. {site.studio}. All rights reserved. Please don't copy the code, design or artwork, or use them to train AI.</p>
         <p>Made in El Cajon. Working worldwide. Fixed quotes, and you own what I build.</p>
       </div>
     </div>
@@ -2525,7 +2518,7 @@ import { contact, site } from "../../data/site";
   document.querySelectorAll("[data-main-cta]").forEach(function (el) {
     el.textContent = CTA_LABELS.main;
   });
-  var fallbackEmail = "niftystudiodesigns@gmail.com";
+  var fallbackEmail = document.getElementById("copy-email").dataset.email;
   var fallbackLine = " Email me at " + fallbackEmail + " instead.";
   var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -2754,7 +2747,7 @@ import { contact, site } from "../../data/site";
   }
   function markCopied(ok) {
     if (!ok) {
-      copyStatus.textContent = "Copy did not work. The address is niftystudiodesigns@gmail.com.";
+      copyStatus.textContent = "Copy did not work. The address is " + fallbackEmail + ".";
       return;
     }
     tag.classList.add("is-copied");
@@ -2872,7 +2865,7 @@ import { contact, site } from "../../data/site";
     var chosen = estNeed || (sel ? sel.value : "");
     if (briefField) {
       briefField.value = [
-        "Nifty Studio brief",
+        "Project brief",
         "Estimator Package: " + (chosen || "Not picked"),
         estSummary ? "Estimate Details: " + estSummary : ""
       ].filter(Boolean).join("\n");
@@ -2948,4 +2941,13 @@ import { contact, site } from "../../data/site";
     .ns-contact.ns-contact.ns-contact .tag.pc { max-width: none; margin: 0; }
     .ns-contact.ns-contact.ns-contact .knob { display: none; }
   }
+
+  /* On a phone the form has just ended, so the foot keeps only what isn't already on screen: no second button, phone number or set of links. */
+  @media (max-width: 1099px) {
+    .ns-contact.ns-contact.ns-contact .notes > div:last-child, .ns-contact.ns-contact.ns-contact .foot-grid .foot-h:has(+ .foot-cta), .ns-contact.ns-contact.ns-contact .foot-cta { display: none; }
+    .ns-contact.ns-contact.ns-contact .foot-links li:has(a[href^="#"]) { display: none; }
+    .ns-contact.ns-contact.ns-contact :is(.ns-service-area, .legal, .legal p, .n, .foot-contact, .foot-social a, .form-note, .etch .opt) { font-size: 16px; }
+    .ns-contact.ns-contact.ns-contact .foot-contact { display: none; }
+  }
+  .ns-contact.ns-contact.ns-contact .foot-brand svg { width: 148px; }
 </style>

@@ -14,11 +14,12 @@
  *  - No em dashes or en dashes in user-facing copy.
  */
 
+import { brand } from "./brand.mjs";
 import { custom, fixed, money, need, price } from "./prices";
 
 export const site = {
   name: "Igor Lima",
-  studio: "Nifty Studio",
+  studio: brand.name,
   role: "Branding, websites, and automation for local businesses",
   city: "El Cajon",
   metro: "San Diego",
@@ -29,7 +30,7 @@ export const site = {
   eastCounty: "East County San Diego",
   linkedin: "https://www.linkedin.com/in/mrigorlima",
   github: "https://github.com/IgorCSIS",
-  email: "niftystudiodesigns@gmail.com" as string | null,
+  email: brand.email as string | null,
   phone: "(619) 665-4392",
   phoneHref: "tel:+16196654392",
   /**
@@ -42,9 +43,9 @@ export const site = {
 } as const;
 
 export const meta = {
-  title: "Brand and Web Design for Small Businesses | Nifty Studio",
+  title: `Web Design, Branding and Automation in San Diego | ${brand.name}`,
   description:
-    "Igor Lima of Nifty Studio designs brands and interactive websites for small businesses in San Diego and worldwide. Fixed quotes, files you own.",
+    "Websites, logos, local SEO and automation for small businesses in El Cajon, San Diego and beyond, by Igor Lima. Fixed quotes, and you own it all.",
 } as const;
 
 export const nav = [
@@ -56,7 +57,7 @@ export const nav = [
 ] as const;
 
 export const hero = {
-  eyebrow: "Igor Lima / Nifty Studio / El Cajon, CA",
+  eyebrow: `Igor Lima / ${brand.name} / El Cajon, CA`,
   headline: "Brand and websites for local businesses that want more calls.",
   subcopy: "I design logos, brands and interactive websites for small businesses in San Diego and for clients anywhere. You get a fixed quote, and you own everything I make.",
   proof: "Based in El Cajon. Clients in San Diego and worldwide. Replies within one business day.",
@@ -97,7 +98,7 @@ export const lanes = {
 
 export const estimator = {
   label: "Quote estimator",
-  title: "Tap what you need. See a range before you write.",
+  title: "Pick what you need. See a range before you write.",
   intro:
     "These are the same ranges as my packages. Nothing is hidden behind a call. Pick what you need, then send the estimate with the form already filled in.",
   cards: [
@@ -246,7 +247,7 @@ export const plans = {
     },
   ],
   terms: [
-    { k: "Month to month", v: "Every plan is optional. Cancel whenever." },
+    { k: "Month to month", v: "You never need a plan to keep what I build. Cancel whenever." },
     { k: "Your time", v: "Time you do not use does not roll over to the next month." },
     { k: "Bigger jobs", v: "Work beyond your plan gets its own fixed quote before I start." },
   ],
@@ -278,25 +279,25 @@ export const work = {
       ],
     },
     {
-      name: "Nifty Studio for the trades",
+      name: "Trades Lane",
       status: "Four tools",
       tagline: "Answer the lead, follow up, ask for the review, then check the job cost.",
       views: [
-        { shot: "trades1", label: "Instant Lead Response", about: "texts a missed caller back in seconds and sends you the name, job and city", alt: "Instant Lead Response: a missed call gets a text back while a clock counts the seconds", href: onPage(pages.trades, "reply", "https://nifty-lead-response.pages.dev/"), open: "Try it" },
-        { shot: "trades2", label: "Lead Follow-up", about: "drafts follow-up texts and emails from your list of leads", alt: "Lead Follow-up: a written follow-up message on a clipboard", href: onPage(pages.trades, "follow", "https://nifty-lead-followup.pages.dev/"), open: "Try it" },
-        { shot: "trades3", label: "Review Ask", about: "asks a happy customer for a Google review while the job is still fresh", alt: "Review Ask: a gold star on a shelf above the review request steps", href: onPage(pages.trades, "review", "https://nifty-review-ask.pages.dev/"), open: "Try it" },
-        { shot: "trades4", label: "Job Cost Check", about: "compares closed jobs and points at the cost that does not fit", alt: "Job Cost Check: an open ledger with one dot for each closed job", href: onPage(pages.trades, "jobs", "https://nifty-job-cost.pages.dev/"), open: "Try it" },
+        { shot: "trades1", label: "Instant Lead Response", about: "texts a missed caller back in seconds and sends you the name, job and city", alt: "Instant Lead Response: two phones on a dark wooden stage with a brass hand between them that counts the seconds until the caller gets a text", href: onPage(pages.trades, "reply", "https://nifty-lead-response.pages.dev/"), open: "Try it" },
+        { shot: "trades2", label: "Lead Follow-up", about: "drafts follow-up texts and emails from your list of leads", alt: "Lead Follow-up: a list of leads beside a written reply coming out of a blue envelope", href: onPage(pages.trades, "follow", "https://nifty-lead-followup.pages.dev/"), open: "Try it" },
+        { shot: "trades3", label: "Review Ask", about: "asks a happy customer for a Google review while the job is still fresh", alt: "Review Ask: a bronze star on a stand between a text message and a list of the five steps", href: onPage(pages.trades, "review", "https://nifty-review-ask.pages.dev/"), open: "Try it" },
+        { shot: "trades4", label: "Job Cost Check", about: "compares closed jobs and points at the cost that does not fit", alt: "Job Cost Check: a rack of steel plates, one for each closed job, beside a card with the middle value of each cost", href: onPage(pages.trades, "jobs", "https://nifty-job-cost.pages.dev/"), open: "Try it" },
       ],
     },
     {
-      name: "The Lab",
+      name: "Lab Lane",
       status: "Four tools",
       tagline: "Four experiments that turned into working software. Each one runs in your browser.",
       views: [
         { shot: "lab1", label: "Scripture RAG", about: "answers a question and shows the exact lines the answer came from", alt: "Scripture RAG: a question answered with highlighted lines from an open book", href: onPage(pages.lab, "book", "https://nifty-scripture-rag.pages.dev/"), open: "Try it" },
-        { shot: "lab2", label: "NiftyStats", about: "turns a pasted table into charts and statistics you can check", alt: "NiftyStats: twenty rows of numbers on a clipboard beside a bar chart made of blocks", href: onPage(pages.lab, "stats", "https://niftystats.pages.dev/"), open: "Try it" },
-        { shot: "lab3", label: "PolicyGuard", about: "checks each log line against written rules and marks it alert, allow or ignore", alt: "PolicyGuard: a log line stopped at a gate and marked let it through", href: onPage(pages.lab, "gate", "https://nifty-policyguard.pages.dev/"), open: "Try it" },
-        { shot: "lab4", label: "Prompt Library", about: "shows how a strong prompt is built, layer by layer", alt: "Prompt Library: the nine layers of a prompt stacked on a shelf", href: onPage(pages.lab, "prompts", "https://nifty-prompt-library.pages.dev/"), open: "Try it" },
+        { shot: "lab2", label: "Stats Lane", about: "turns a pasted table into charts and statistics you can check", alt: "Stats Lane: a chart of marketing spend and revenue with the finding written out beside it", href: onPage(pages.lab, "stats", "https://niftystats.pages.dev/"), open: "Try it" },
+        { shot: "lab3", label: "PolicyGuard", about: "checks each log line against written rules and marks it alert, allow or ignore", alt: "PolicyGuard: log lines on a dark screen, each marked ignore, allow or alert, beside an open padlock", href: onPage(pages.lab, "gate", "https://nifty-policyguard.pages.dev/"), open: "Try it" },
+        { shot: "lab4", label: "Prompt Library", about: "shows how a strong prompt is built, layer by layer", alt: "Prompt Library: a prompt split into nine purple layers, with the full text beside it", href: onPage(pages.lab, "prompts", "https://nifty-prompt-library.pages.dev/"), open: "Try it" },
       ],
     },
   ],
@@ -305,6 +306,7 @@ export const work = {
 /** Finished tools with a set scope and one price each. */
 export const readyMade = {
   label: "Ready-made for trades",
+  hint: "Press a tool on top to add it or take it out.",
   title: "Two finished tools. One set price each.",
   intro:
     "These are already designed and built, so there is no range to guess at. I install them on top of Jobber or Housecall Pro and hand you the keys. Work drawn from scratch starts as a range, then a fixed quote.",
@@ -344,6 +346,7 @@ export const readyMade = {
     },
   ],
   terms: [
+    { k: "What you get", v: "Tools that are already designed and built. I install them on top of Jobber or Housecall Pro and hand you the keys." },
     { k: "How you pay", v: "Half to start. Half when it is live and sending, not before." },
     { k: "After that", v: `Nothing you have to pay me. Monthly plans are optional, from ${price.care}.` },
     { k: "Yours to cover", v: "Your own text messaging usage, and Jobber or Housecall Pro if you use them." },
@@ -503,7 +506,7 @@ export const contact = {
 } as const;
 
 export const brandingPage = {
-  title: "Brand Identity and Vector Logo Design | Nifty Studio",
+  title: `Logo and Brand Design in San Diego | ${brand.name}`,
   description:
     `Vector logo kits and brand identity for small businesses in San Diego and remote. SVG, PNG, favicon, social covers and a color and font guide. ${price.brand}.`,
   eyebrow: "Brand identity",
@@ -511,6 +514,19 @@ export const brandingPage = {
   answer:
     `I draw logos and brands for small businesses in San Diego and for clients anywhere. A Brand + Vector Logo Kit is ${price.brand} and takes 4 to 6 days.`,
   cta: "Ask about a brand",
+  /** The opening: an arm traces the small icon and paints the same logo on a truck door. */
+  arm: {
+    pull: "Draw it", again: "Draw it again", hint: "Or drag the orange ball.",
+    status: "The arm traced the small icon, and the same logo is now painted on the truck door.",
+    note: "Ridgeview is a demo brand I made.",
+  },
+  /** The magnifier over a fuzzy old logo. */
+  /** The fan deck: one blade for each part of the kit. `src` is its picture, `alt` what it shows. */
+  deck: {
+    hint: "Drag the deck, or tap a blade.", label: "The brand kit as a fan deck. Use the arrow keys to turn it.",
+    blades: ["Logo, as SVG and PNG", "Logo for dark backgrounds, as SVG and PNG", "Favicon, sharp when tiny", "Covers for social pages and Google", "Colors, with print and web codes", "Fonts for headings and text"],
+  },
+  loupe: { hint: "Drag the magnifier.", label: "Magnifier. Drag it, or use the arrow keys, to see the redrawn logo under the fuzzy one." },
   sections: [
     {
       title: "What you get",
@@ -538,7 +554,7 @@ export const brandingPage = {
 } as const;
 
 export const websitesPage = {
-  title: "Interactive Website Design for Small Business | Nifty Studio",
+  title: `Small Business Website Design, San Diego | ${brand.name}`,
   description:
     "Custom interactive websites for small businesses, built in San Diego for clients anywhere. Lead forms, local SEO and AI Search setup, $0/mo hosting.",
   eyebrow: "Interactive websites",
@@ -546,6 +562,25 @@ export const websitesPage = {
   answer:
     `I design and build custom websites for small businesses in San Diego and for clients anywhere. An Interactive Flagship Site is ${price.site} and takes 5 to 8 days.`,
   cta: "Ask about a website",
+  /** The opening: a shop shutter goes up and the lit window is the website. */
+  shop: {
+    pull: "Open the shop", again: "Open it again", hint: "Or drag the orange ball up.",
+    status: "The shutter is up. Behind it, a lit window with a headline and a model house.",
+  },
+  /** The meter on the wall. */
+  meter: { big: "$0", small: "a month to host", label: "Tap the meter" },
+  /** The turntable. */
+  turn: { hint: "Turn the model.", label: "Model house on a turntable. Drag it, or use the arrow keys, to turn it." },
+  /** The counter bell. Each press sends out the next sample request. */
+  bell: {
+    label: "Ring the bell", hint: "Ring the bell.", again: "Ring it again.",
+    head: "New quote request", foot: "Sample. Yours go to your inbox.",
+    cards: [
+      { name: "Dana", job: "Kitchen remodel", place: "La Mesa", when: "Starting in spring" },
+      { name: "Marcus", job: "Two bathrooms", place: "Santee", when: "As soon as possible" },
+      { name: "Elena", job: "Backyard ADU", place: "El Cajon", when: "Still planning" },
+    ],
+  },
   sections: [
     {
       title: "What it has to do",
@@ -570,5 +605,152 @@ export const websitesPage = {
     { q: "How long does it take?", a: "A site on its own takes 5 to 8 days. A brand and a site together take about 10 to 14 days." },
     { q: "Will people find me on Google and in AI search?", a: `Every site is built so search engines can read it. Full Local Authority, ${price.authority}, adds service and city pages, business details in the format search engines use, and a checklist for your listings. Nobody can honestly promise a ranking.` },
     { q: "What do I pay each month?", a: `Nothing you have to pay me. Hosting can sit on a free plan. Monthly plans are optional, from ${price.care}, and you can cancel whenever.` },
+  ],
+} as const;
+
+export const localSeoPage = {
+  title: `Local SEO and AI Search Setup in El Cajon | ${brand.name}`,
+  description:
+    `Help nearby customers find you on Google Maps, in search and in AI answers. Service pages, business details and listings for San Diego shops. ${price.seo}.`,
+  eyebrow: "Local SEO and AI search",
+  headline: "Be easy to find when someone nearby needs you.",
+  answer:
+    `I set up the pages, business details and listings that Google and AI search read, for local businesses in El Cajon, East County and San Diego. Local SEO + AI Search Setup is ${price.seo} and takes 4 to 7 days.`,
+  cta: "Ask about local search",
+  /** The map in the opening: who searches, from where, and what on your side answers it. */
+  searches: [
+    { from: "La Mesa", ask: "kitchen remodel near me", gets: "Your kitchen remodeling page" },
+    { from: "Lakeside", ask: "who fixes AC on a Sunday?", gets: "Your hours and phone number" },
+    { from: "Spring Valley", ask: "best reviewed roofer nearby", gets: "Your Google reviews" },
+  ],
+  mapNote: "The roads and hills are real. The searches are examples, and no one can promise a ranking.",
+  mapCredit: "Roads \u00a9 OpenStreetMap contributors, Overture Maps. Terrain: USGS.",
+  /** The demo on the page: one question, what the page says, and what a search engine takes from it. */
+  exhibit: [
+    { ask: "What do you do?", page: "Kitchen remodels, bathroom remodels, ADUs and whole-home remodels.", fact: "Services", value: "Kitchen, bathroom, ADU, whole home" },
+    { ask: "Where do you work?", page: "We work in El Cajon, La Mesa, Santee, Alpine and Rancho San Diego.", fact: "Area served", value: "Five East County communities" },
+    { ask: "How do I reach you?", page: "Call (619) 555-0180 or send the quote form.", fact: "Phone", value: "(619) 555-0180" },
+  ],
+  /** The press after the map: the same page before and after the visitor pulls the handle. */
+  press: {
+    title: "I write the page for people, then press out the facts for search.",
+    pull: "Pull the press",
+    again: "Press it again",
+    hint: "Or drag the orange handle.",
+    note: "Example from Ridgeview Remodeling, a demo brand I made.",
+  },
+  /** The cabinet after the press: three places that disagree until the visitor turns the crank. */
+  listings: {
+    title: "Everywhere they look, they find the same number.",
+    pull: "Turn the crank",
+    again: "Turn it again",
+    hint: "Or drag the orange handle.",
+    before: "An old phone number on one site and an old address on another make people doubt you. I give you a checklist to line up Google Business Profile, Bing Places and the other places people look.",
+    after: "You also get a printed card with a QR code, so a happy customer can leave a review in a few taps.",
+    note: "Ridgeview is a demo brand with invented details. Your card opens your own review form.",
+    status: "Google, Bing and Maps now show the same name and phone number, and a printed review card came out of the top.",
+  },
+  sections: [
+    {
+      title: "Pages that answer the search",
+      body: "A page for each service you want to be known for, and for a city when you have something real to say about working there. I don't copy one page twenty times and swap the city name.",
+    },
+    {
+      title: "Details a machine can read",
+      body: "Your services, area, phone number and common questions, marked up in the format search engines use. They say the same thing everywhere, so nothing contradicts your listing.",
+    },
+    {
+      title: "Listings and reviews",
+      body: "A checklist to line up Google Business Profile, Bing Places and the other places people look, and a printed card with a QR code so a happy customer can leave a review in a few taps.",
+    },
+    {
+      title: "Made for East County",
+      body: "I live and work in El Cajon. If you serve La Mesa, Santee, Lakeside, Alpine or Spring Valley, I can meet you there and write about the work you do there.",
+    },
+    {
+      title: "What AI search needs",
+      body: "Google says its AI answers use the same basics as normal search: pages it can open, clear facts and something worth quoting. So this is one job, not two.",
+    },
+    {
+      title: "What I won't promise",
+      body: "Nobody controls where Google or ChatGPT puts you. I won't sell you a number one spot. You get the groundwork done properly and a list of what to keep doing.",
+    },
+  ],
+  offers: [
+    { name: "Local SEO + AI Search Setup", price: price.seo, time: "4 to 7 days", body: "Service and city pages, business details, the listings checklist and the review card, added to a site you already have." },
+    { name: "Full Local Authority", price: price.authority, time: "About 2 to 3 weeks", body: "The same setup with a new logo kit and a custom website, for less than buying them apart." },
+    { name: "Growth, monthly plan", price: price.growth, time: "Month to month", body: "Optional. Up to 2 hours a month for photos, reviews, listing upkeep and a short report." },
+  ],
+  faq: [
+    { q: "How much does local SEO cost?", a: `The one-time setup is ${price.seo}. You get one fixed price in writing before any work starts. Monthly upkeep is optional, from ${price.care}.` },
+    { q: "How long until people find me?", a: "The setup takes 4 to 7 days. After that, search engines decide when to visit and what to show. It can take weeks or months, and a brand new site usually takes longer." },
+    { q: "Can I be on Google Maps if I work from home?", a: "Usually, yes, if you meet customers in person, like a contractor who goes to their homes. You hide your home address and list the area you serve. A business that only works online doesn't qualify." },
+    { q: "How do I show up in ChatGPT or Google's AI answers?", a: "Start with the same things: a site search engines can read, the same facts everywhere, and real reviews and mentions on other sites. Nobody can buy or guarantee a place in the answer." },
+    { q: "Do I need a new website first?", a: "Not always. Send me the link. If your site can be edited and loads well, I add to it. If it gets in the way, I'll tell you." },
+    { q: "Who sets up the accounts?", a: "You own them. Your Google Business Profile, Search Console and Bing accounts are in your name, and I work as a guest." },
+  ],
+} as const;
+
+export const automationPage = {
+  title: `Business Automation for Small Business, San Diego | ${brand.name}`,
+  description:
+    `Custom software that takes quotes, invoices and follow-ups off your desk, plus ready-made tools for contractors. Start with a ${price.automationAudit} audit.`,
+  eyebrow: "Automation and tools for trades",
+  headline: "Take the repeat work off your desk.",
+  answer:
+    `I build small, dependable software for local businesses in San Diego and clients anywhere. It starts with a ${price.automationAudit} audit, credited toward your first build. Contractors can also pick a ready-made tool at one set price.`,
+  cta: "Ask about automation",
+  machine: {
+    pull: "Turn the handle", again: "Do it again", hint: "Or drag the orange ball.",
+    status: "The pile went through the machine and came out as one stack. Quotes sent, invoices filed, reports ready.",
+  },
+  jobs: [
+    { now: "Typed from scratch every time.", then: "Filled in from the request, ready for you to check." },
+    { now: "Copied over from the quote.", then: "Made from the quote they approved." },
+    { now: "Photos and notes in five places.", then: "One page, built from the day's notes." },
+    { now: "The same details typed again and again.", then: "Typed once, then sent where they're needed." },
+    { now: "Put together by hand, late.", then: "Waiting for you on Monday." },
+  ],
+  tools: [onPage(pages.trades, "reply", "https://nifty-lead-response.pages.dev/"), onPage(pages.trades, "review", "https://nifty-review-ask.pages.dev/")],
+  sections: [
+    {
+      title: "I ran stores first",
+      body: "Payroll, inventory, vendors and the daily reports were my job before software was. I know what it costs when one number is typed wrong on a Tuesday.",
+    },
+    {
+      title: "Start with the audit",
+      body: "I watch how the work gets done and write it down. You get a map of the repeated jobs, an honest estimate of the hours they take and a fixed price to fix each one. It's yours to keep either way.",
+    },
+    {
+      title: "Then build one thing",
+      body: "Pick an item and I build it. You see working software every week. At handover you get the code, the instructions and a walkthrough.",
+    },
+    {
+      title: "Good jobs to hand over",
+      body: "Quotes and invoices, job reports, new customer intake, and the weekly spreadsheet nobody wants to touch. If someone copies the same data between the same places, it's a good start.",
+    },
+    {
+      title: "Instant Lead Response",
+      body: "When you miss a call, the customer gets a text back while you are still on the job, and you get their name, job and city. It works on top of Jobber or Housecall Pro.",
+    },
+    {
+      title: "Review Ask",
+      body: "When the job is done, the customer gets one polite message with your real Google review link, and a single reminder only if they never tapped it.",
+    },
+  ],
+  offers: [
+    { name: "Automation audit", price: price.automationAudit, time: "About one week", body: "A written map of the repeat work, with a fixed price on each fix. Credited toward your first build." },
+    { name: "Custom automation build", price: price.automationBuild, time: "Usually two to four weeks", body: "One job from the map, built, tested and handed over with the code." },
+    { name: "Instant Lead Response", price: price.instantLead, time: "One time", body: "Installed on your number and your form." },
+    { name: "Review Ask", price: price.reviewAsk, time: "One time", body: "Your branded page, your wording and your real review link." },
+    { name: "Both tools together", price: price.tradesPair, time: "One time", body: `One install, ${price.pairSaving} less than buying them apart.` },
+  ],
+  faq: [
+    { q: "How much does automation cost?", a: `The audit is ${price.automationAudit}, credited toward the first build. Custom builds run ${price.automationBuild}. Ready-made tools for trades start at ${price.reviewAsk}.` },
+    { q: "Can I try the tools first?", a: "Yes. All four trade tools have a free demo you can use in your browser, including Lead Follow-up and Job Cost Check." },
+    { q: "Do I own the software?", a: "For a custom build, yes. The code, the repository and the instructions are yours at handover." },
+    { q: "What else will I pay for?", a: "Your own text messaging, and Jobber or Housecall Pro if you use them. Some builds use a paid service, and I tell you what it costs before you commit." },
+    { q: "How much of my time does it take?", a: "About two hours during the audit, plus a walkthrough of how the work gets done today and a few sample files." },
+    { q: "Do you work outside San Diego?", a: "Yes. I work remotely with clients across the US and in other countries, in English, Portuguese and Spanish." },
   ],
 } as const;

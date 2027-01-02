@@ -1,0 +1,291 @@
+---
+// The branding page: an arm draws one logo at two sizes, then a magnifier shows a fuzzy logo redrawn clean.
+import { homeHash } from "../lib/paths";
+import { brandingPage as page } from "../data/site";
+const DIR = "/images/sections/branding";
+const [kit, redraw, next] = page.sections;
+---
+<div class="br">
+  <section class="arm" aria-labelledby="br-title">
+    <div class="bed">
+      <picture>
+        <source media="(max-width: 899px)" srcset={`${DIR}/arm/m-00.webp`} width="1170" height="1647">
+        <img src={`${DIR}/arm/d-00.webp`} width="2880" height="1800" alt="A navy truck door lettered Ridgeview Remodeling, with an empty space for its logo. A jointed brass arm reaches from the door to a small blank app icon." fetchpriority="high" decoding="async">
+      </picture>
+      <canvas data-dir={`${DIR}/arm`} aria-hidden="true"></canvas>
+      <div class="grab" aria-hidden="true"></div>
+    </div>
+    <div class="intro">
+      <p class="label">{page.eyebrow}</p>
+      <h1 id="br-title">{page.headline}</h1>
+      <p>{page.answer}</p>
+      <div class="go"><a href={homeHash("contact")} class="ns-key"><span>Get a fixed quote</span></a></div>
+    </div>
+    <div class="pull"><button type="button" class="ns-key key--dark" data-again={page.arm.again}><span>{page.arm.pull}</span></button><small>{page.arm.hint}</small></div>
+    <p class="sr-only" role="status" data-facts={page.arm.status}></p>
+  </section>
+
+  <section class="sc redraw" aria-labelledby="br-redraw">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/sheet-m.webp`} width="1170" height="2340">
+      <img src={`${DIR}/sheet-d.webp`} width="2880" height="1800" alt="A small, blurry logo printed large on a sheet of paper. Ridgeview Remodeling, with soft edges and smudged letters." loading="lazy" decoding="async">
+    </picture>
+    <div class="glass" role="slider" tabindex="0" aria-label={page.loupe.label} aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
+      <div class="lens" aria-hidden="true"><picture>
+        <source media="(max-width: 899px)" srcset={`${DIR}/clean-m.webp`} width="1170" height="2340">
+        <img src={`${DIR}/clean-d.webp`} width="2880" height="1800" alt="" loading="lazy" decoding="async">
+      </picture></div>
+      <img class="bezel" src={`${DIR}/ring.webp`} width="1280" height="1280" alt="" loading="lazy" decoding="async" draggable="false">
+      <i class="knob" aria-hidden="true"></i>
+    </div>
+    <div class="say"><h2 id="br-redraw">{redraw.title}</h2><p>{redraw.body}</p><small>{page.loupe.hint}</small></div>
+  </section>
+
+  <section class="sc kit" aria-labelledby="br-kit">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/deck-m.webp`} width="1170" height="2340">
+      <img src={`${DIR}/deck-d.webp`} width="2880" height="1620" alt="" loading="lazy" decoding="async">
+    </picture>
+    <div class="fan" role="slider" tabindex="0" aria-label={page.deck.label} aria-valuemin="1" aria-valuemax={page.deck.blades.length} aria-valuenow="3" aria-valuetext={page.deck.blades[2]}>
+      {page.deck.blades.map((name, i) => <div class="blade" data-name={name}><img src={`${DIR}/blade-${i}.webp`} width="860" height="2218" alt={name} loading="lazy" decoding="async" draggable="false"></div>)}
+      <img class="screw" src={`${DIR}/screw.webp`} width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <div class="told"><h2 id="br-kit">{kit.title}</h2><p>{kit.body}</p><small>{page.deck.hint}</small></div>
+  </section>
+
+  <section class="sc spread" aria-labelledby="br-next">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/blank-m.webp`} width="1170" height="2430">
+      <img src={`${DIR}/blank-d.webp`} width="2880" height="1800" alt="" loading="lazy" decoding="async">
+    </picture>
+    <picture class="painted">
+      <source media="(max-width: 899px)" srcset={`${DIR}/done-m.webp`} width="1170" height="2430">
+      <img src={`${DIR}/done-d.webp`} width="2880" height="1800" alt="Four boards in one brand: the Ridgeview Remodeling website, a Google cover that says Remodels done right, a social card and a profile picture." loading="lazy" decoding="async">
+    </picture>
+    <div class="roller" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 899px)" srcset={`${DIR}/roller-m.webp`} width="1170" height="200">
+        <img src={`${DIR}/roller-d.webp`} width="2880" height="220" alt="" loading="lazy" decoding="async">
+      </picture>
+      <div class="nap"><i></i></div>
+    </div>
+    <div class="onward"><h2 id="br-next">{next.title}</h2><div><p>{next.body}</p><small>{page.arm.note}</small></div></div>
+  </section>
+
+  <section class="sc cans" aria-labelledby="br-cost">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/cans-m.webp`} width="1170" height="2680">
+      <img src={`${DIR}/cans-d.webp`} width="2880" height="1700" alt="" loading="lazy" decoding="async">
+    </picture>
+    <div class="cost"><h2 id="br-cost">What it costs</h2><p>You see the range first. Then you get one fixed price in writing, before any work starts.</p></div>
+    {page.offers.map((o) => (<div class="label-on"><h3>{o.name}</h3><b>{o.price}</b><p>{o.body}</p><small>{o.time}</small></div>))}
+  </section>
+
+  <section class="sc chips" aria-labelledby="br-faq">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/chips-m.webp`} width="1170" height="3060">
+      <img src={`${DIR}/chips-d.webp`} width="2880" height="1560" alt="" loading="lazy" decoding="async">
+    </picture>
+    <h2 id="br-faq">Questions people ask</h2>
+    <dl>{page.faq.map((f) => (<div><dt>{f.q}</dt><dd>{f.a}</dd></div>))}</dl>
+  </section>
+
+  <section class="end">
+    <img src="/images/sections/local-seo/mark.webp" width="2000" height="667" alt="" loading="lazy" decoding="async">
+    <div class="wrap">
+      <h2>{redraw.title}, send it.</h2>
+      <p>A fuzzy picture or a photo of a sign is enough to start. If you have nothing yet, tell me what the business does.</p>
+      <a href={homeHash("contact")} class="ns-key"><span>{page.cta}</span></a>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { pull } from "../lib/pull";
+  import { loupe } from "../lib/loupe";
+  import { deck } from "../lib/deck";
+  import { roll } from "../lib/roll";
+  pull(document.querySelector<HTMLElement>(".br .arm"), { last: 47, mark: 38, fps: 18, commit: 8, upright: true });
+  loupe(document.querySelector<HTMLElement>(".br .redraw"));
+  deck(document.querySelector<HTMLElement>(".br .kit"));
+  roll(document.querySelector<HTMLElement>(".br .spread"));
+</script>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .br { color: var(--ink-1); background: var(--stage); overflow: clip; }
+  h1, h2 { font-family: "Clash Display"; font-weight: 600; letter-spacing: -0.02em; word-spacing: 0.08em; text-wrap: balance; }
+  h1 { margin: 12px 0 0; font-size: clamp(38px, 4.5vw, 80px); line-height: 1.03; }
+  h2 { margin: 0; font-size: clamp(27px, 2.7vw, 50px); line-height: 1.08; }
+  p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+  h2 + p { margin-top: 14px; }
+  small { font-family: "National Park"; font-size: 17px; color: var(--ink-2); }
+
+  /* ---- The drawing arm ---- */
+  .arm { position: relative; max-width: 2000px; margin: 0 auto; }
+  .bed { position: relative; }
+  .bed::after { content: ""; position: absolute; inset: -1px 0 0; pointer-events: none; background: linear-gradient(#090807, #09080700 14%); }
+  .bed img, .bed canvas { display: block; width: 100%; height: auto; }
+  .bed canvas { position: absolute; inset: 0; height: 100%; }
+  .grab { position: absolute; z-index: 1; cursor: grab; touch-action: none; }
+  .grab:active { cursor: grabbing; }
+  .intro p:not(.label) { margin-top: 22px; }
+  .go { display: flex; flex-wrap: wrap; gap: 16px 22px; margin-top: 28px; }
+  .pull { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .loading .pull button { cursor: progress; }
+
+  /* ---- The magnifier ---- */
+  .sc + .sc, .sc:not(:first-child) { margin-top: -1px; }   /* no gap between pictures on in-between screen scales */
+  .sc { position: relative; container-type: inline-size; max-width: 2000px; margin: 0 auto; }
+  .sc > picture img { display: block; width: 100%; height: auto; }
+  /* the ring is 6.4 units wide in its picture, its opening 4.06 units, centred at 39.69% */
+  .glass { --r: calc(var(--d) * 0.3172); position: absolute; z-index: 2; left: 0; top: 0; width: var(--d); height: var(--d); margin: calc(var(--d) * -0.3969) 0 0 calc(var(--d) * -0.3969); cursor: grab; touch-action: pan-y; will-change: transform; transform: translate3d(var(--x), var(--y), 0); user-select: none; -webkit-user-select: none; filter: drop-shadow(0 22px 20px #0008); }
+  .glass:active { cursor: grabbing; }
+  .glass:focus-visible { outline: none; }
+  .glass:focus-visible .bezel { outline: 3px solid #FF7A4D; outline-offset: -2px; border-radius: 24px; }
+  .lens { position: absolute; left: calc(39.69% - var(--r)); top: calc(39.69% - var(--r)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; overflow: hidden; background: #e9e2d6; }
+  .lens img { position: absolute; left: 0; top: 0; width: 100cqw; max-width: none; height: auto; transform-origin: 0 0; transform: translate3d(calc(var(--r) - var(--x) * 1.3), calc(var(--r) - var(--y) * 1.3), 0) scale(1.3); }
+  .lens::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(128deg, #fff5 4%, #fff0 30%, #fff0 74%, #fff2); box-shadow: inset 0 0 calc(var(--r) * 0.16) #2a1a0a8c; }
+  .bezel { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .knob { position: absolute; left: 66%; top: 66%; width: 24%; height: 24%; touch-action: none; }
+  .say { position: absolute; z-index: 1; }
+  .say small { display: block; margin-top: 18px; }
+
+  /* ---- The fan deck: every blade turns on the screw, 1.997 of 19.6 units above its foot ---- */
+  .kit { overflow: clip; }
+  .fan { position: absolute; inset: 0; z-index: 1; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .fan:active { cursor: grabbing; }
+  .fan:focus-visible { outline: none; }
+  .fan:focus-visible .screw { outline: 3px solid #FF7A4D; outline-offset: 4px; border-radius: 50%; }
+  .blade { position: absolute; left: calc(var(--px) - var(--b) / 2); top: calc(var(--py) - var(--b) * 2.3158); width: var(--b); transform-origin: 50% 89.795%; will-change: transform; }
+  .blade::before { content: ""; position: absolute; inset: 1.6% 2.8% 1.6%; border-radius: 4% 4% 33% 33% / 1.6% 1.6% 12.6% 12.6%; box-shadow: 0 0 calc(var(--b) * 0.09) #000a, calc(var(--b) * 0.02) calc(var(--b) * 0.03) calc(var(--b) * 0.03) #0006; }
+  .blade img { position: relative; display: block; width: 100%; height: auto; }
+  .screw { position: absolute; left: calc(var(--px) - var(--b) * 0.11); top: calc(var(--py) - var(--b) * 0.11); width: calc(var(--b) * 0.22); height: auto; filter: drop-shadow(0 3px 4px #0009); }
+  .told { position: absolute; z-index: 2; pointer-events: none; }
+  .told small { display: block; }
+
+  /* ---- The paint roller ---- */
+  .spread { overflow: clip; }
+  .spread > .painted { position: absolute; inset: 0; will-change: clip-path; }
+  .roller { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--rh) / -2); height: var(--rh); will-change: transform; pointer-events: none; }
+  .roller::before { content: ""; position: absolute; inset: 22% var(--re) 8%; border-radius: 1cqw; box-shadow: 0 calc(var(--rh) * 0.16) calc(var(--rh) * 0.24) #000b; }
+  .roller img { position: relative; display: block; width: 100%; height: auto; }
+  .nap { position: absolute; inset: 19% var(--re) 19%; overflow: hidden; mask-image: linear-gradient(#0000, #000 30%, #000 70%, #0000); }
+  .nap i { position: absolute; inset: -64px 0; background: url(/images/sections/branding/nap.webp) 0 0 / 64px 64px; will-change: transform; }
+  .onward { position: absolute; z-index: 2; }
+  .onward small { display: block; }
+
+  /* ---- Prices on the paint cans, questions on the paint chips ---- */
+  h3 { margin: 0; font-family: "Clash Display"; font-weight: 600; letter-spacing: -0.01em; word-spacing: 0.06em; line-height: 1.12; text-wrap: balance; }
+  .cost, .label-on { position: absolute; z-index: 1; }
+  .label-on { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #16283A; }
+  .label-on b { font-family: "National Park"; font-weight: 700; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
+  .label-on p, .label-on small { color: inherit; text-wrap: balance; }
+  .label-on ~ .label-on { color: #F6F0E4; }
+  .chips::after { content: ""; position: absolute; inset: auto 0 -1px; height: 9%; background: linear-gradient(#09080700, #090807); }
+  .chips h2 { position: absolute; z-index: 1; }
+  .chips dl { position: absolute; z-index: 1; inset: 0; margin: 0; }
+  .chips dl div { position: absolute; color: #16283A; }
+  .chips dt { font-family: "National Park"; font-weight: 700; line-height: 1.18; text-wrap: balance; }
+  .chips dd { margin: 0.5em 0 0; text-wrap: pretty; line-height: 1.45; }
+
+  .end { position: relative; max-width: 2000px; margin: clamp(40px, 5vw, 90px) auto 0; }
+  .end img { display: block; width: 100%; height: auto; -webkit-mask: linear-gradient(#0000, #000 22%, #000 78%, #0000); mask: linear-gradient(#0000, #000 22%, #000 78%, #0000); }
+  .end h2 { font-size: clamp(36px, 4.6vw, 76px); }
+  .end p { max-width: 42ch; }
+  .end .wrap { padding-inline: var(--page-gutter); }
+  .end a { margin-top: 28px; }
+
+  @media (min-width: 900px) {
+    .cost { left: 9cqw; top: 4.4cqw; width: 33cqw; }
+    .cost h2, .chips h2 { font-size: clamp(28px, 3.4cqw, 66px); }
+    .cost p { margin-top: 1cqw; font-size: clamp(16px, 1.55cqw, 30px); line-height: 1.45; }
+    .label-on { left: 11.5cqw; width: 29.5cqw; top: 29.6cqw; height: 21.6cqw; }
+    .label-on ~ .label-on { left: 51.5cqw; width: 34.4cqw; top: 21.4cqw; height: 30cqw; }
+    .label-on h3 { font-size: clamp(18px, 1.9cqw, 37px); }
+    .label-on b { margin-top: 1.3cqw; font-size: 3.7cqw; }
+    .label-on p { margin-top: 1.2cqw; font-size: clamp(16px, 1.65cqw, 32px); line-height: 1.4; }
+    .label-on small { margin-top: 1cqw; font-size: clamp(16px, 1.5cqw, 29px); font-weight: 600; }
+    .label-on ~ .label-on h3 { font-size: clamp(20px, 2.3cqw, 45px); }
+    .label-on ~ .label-on b { font-size: 4.1cqw; }
+    .chips h2 { left: 9cqw; top: 6.4cqw; }
+    .chips dl div { top: 29.2cqw; width: 17.2cqw; }
+    .chips dl div:nth-child(1) { left: 8.5cqw; } .chips dl div:nth-child(2) { left: 30.3cqw; } .chips dl div:nth-child(3) { left: 52.1cqw; } .chips dl div:nth-child(4) { left: 73.9cqw; }
+    .chips dt { font-size: clamp(16px, 1.55cqw, 30px); }
+    .chips dd { font-size: clamp(15px, 1.32cqw, 25px); }
+  }
+  @media (max-width: 899px) {
+    .cost { inset: 2.5cqw 10.5cqw auto; }
+    .label-on { left: 13cqw; right: 13cqw; top: 64cqw; height: 48cqw; }
+    .label-on ~ .label-on { top: 161cqw; height: 52cqw; }
+    .label-on h3 { font-size: 5.5cqw; }
+    .label-on b { margin-top: 3.4cqw; font-size: 8.4cqw; }
+    .label-on p { margin-top: 3.4cqw; font-size: max(16px, 4.3cqw); line-height: 1.4; }
+    .label-on small { margin-top: 2.6cqw; font-size: max(16px, 4.3cqw); font-weight: 600; }
+    .chips h2 { left: 10.5cqw; top: 10cqw; }
+    .chips dl div { left: 12.5cqw; right: 12.5cqw; }
+    .chips dl div:nth-child(1) { top: 49.3cqw; } .chips dl div:nth-child(2) { top: 108cqw; } .chips dl div:nth-child(3) { top: 166.9cqw; } .chips dl div:nth-child(4) { top: 209.6cqw; }
+    .chips dt { font-size: max(17px, 4.6cqw); }
+    .chips dd { font-size: max(15.5px, 4.1cqw); }
+  }
+  @media (min-width: 900px) { .end h2 { max-width: 46vw; } .end .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } }
+  @media (max-width: 899px) { .end { padding-bottom: 72px; } .end img { width: 190%; max-width: none; margin-left: -90%; margin-bottom: -4px; } .end .ns-key { width: 100%; } }
+
+  @media (min-width: 900px) {
+    .spread { --rh: 7.64cqw; --re: 6.6cqw; }
+    .onward { left: 9cqw; right: 9cqw; top: 6.2cqw; display: grid; grid-template-columns: 30cqw 1fr; gap: 6cqw; align-items: start; }
+    .onward h2 { font-size: clamp(28px, 3.4cqw, 66px); }
+    .onward p { font-size: clamp(16px, 1.45cqw, 28px); line-height: 1.5; }
+    .onward small { margin-top: 0.9cqw; font-size: clamp(16px, 1.2cqw, 22px); }
+    .kit { --b: 15.2cqw; --px: 58.6cqw; --py: 43cqw; }
+    .told { left: 9cqw; top: 47%; width: 23cqw; transform: translateY(-50%); }
+    .told h2 { font-size: clamp(28px, 3.4cqw, 66px); }
+    .told p { margin-top: 1.5cqw; font-size: clamp(16px, 1.45cqw, 28px); line-height: 1.5; }
+    .told small { margin-top: 1.8cqw; font-size: clamp(16px, 1.3cqw, 24px); }
+    .intro { position: absolute; z-index: 1; left: var(--page-gutter); top: calc(var(--header-h, 80px) + 3.4vw); width: min(35vw, 690px); }
+    .intro p:not(.label) { max-width: 30vw; font-size: clamp(16px, 1.25vw, 22px); line-height: 1.5; }
+    .arm .pull { position: absolute; z-index: 1; left: var(--page-gutter); top: 50.5vw; }
+    .arm .grab { left: 49%; top: 58%; width: 9%; height: 22%; }
+    .redraw { --d: 29cqw; --x: 27cqw; --y: 20cqw; }
+    .say { left: 61.5%; top: 52%; width: 30.5%; transform: translateY(-50%); }
+    .say h2 { font-size: clamp(28px, 3.4cqw, 66px); }
+    .say p { margin-top: 1.5cqw; font-size: clamp(16px, 1.6cqw, 30px); line-height: 1.5; }
+    .say small { margin-top: 1.8cqw; font-size: clamp(16px, 1.3cqw, 24px); }
+  }
+  @media (max-width: 899px) {
+    .arm { display: flex; flex-direction: column; }
+    .intro { order: -2; padding: calc(var(--header-h, 72px) + 34px) var(--page-gutter) 0; }
+    .go :global(.ns-key) { width: 100%; }
+    .bed { margin-top: -4vw; }
+    .arm .grab { left: 8%; top: 64%; width: 30%; height: 24%; }
+    .arm .pull { order: -1; position: relative; z-index: 2; padding: 26px var(--page-gutter) 0; }
+    .arm .pull button { width: 100%; }
+    .redraw { --d: 56cqw; --x: 46cqw; --y: 73cqw; }
+    .say { inset: 29cqw 10.5cqw 0; }
+    .say p { position: absolute; top: 105cqw; left: 0; right: 0; }
+    .say small { position: absolute; top: 96cqw; left: 0; margin: 0; }
+    .spread { --rh: 17.1cqw; --re: 6.5cqw; }
+    .onward { inset: 3.6cqw 10.5cqw auto; }
+    .onward p { margin-top: 14px; }
+    .onward small { margin-top: 10px; }
+    .kit { --b: 44cqw; --px: 50cqw; --py: 158cqw; }
+    .told { inset: 6cqw 10.5cqw 0; }
+    .told small { position: absolute; top: 181cqw; left: 0; right: 0; text-align: center; }
+  }
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .intro { top: calc(var(--header-h, 72px) + 14px); }
+    .intro h1 { font-size: 3.7vw; }
+    .intro p:not(.label) { margin-top: 12px; line-height: 1.4; }
+    .intro .go { margin-top: 14px; }
+    .arm .pull small { max-width: 8.5em; line-height: 1.3; }
+    .chips dl div { width: 18.2cqw; margin-left: -0.5cqw; }
+    .chips dd { margin-top: 0.35em; font-size: 14px; line-height: 1.34; }
+  }
+  @media (max-width: 379px) {   /* the smallest screens: type scales with the pictures */
+    .cost h2, .chips h2, .told h2, .onward h2, .say h2 { font-size: 7.2cqw; }
+    .cost p, .onward p, .onward small, .told p, .say p { font-size: 4.5cqw; line-height: 1.45; }
+    .label-on p, .label-on small { font-size: 4.3cqw; }
+    .chips dt { font-size: 4.5cqw; }
+    .chips dd { font-size: 4.05cqw; }
+  }
+</style>

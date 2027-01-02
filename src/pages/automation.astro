@@ -1,0 +1,9 @@
+---
+import Layout from "@layouts/Layout.astro";
+import AutomationPage from "../components/AutomationPage.astro";
+import { automationPage as page } from "../data/site";
+import { servicePageGraph } from "../lib/brand-jsonld";
+---
+<Layout extraJsonLd={servicePageGraph({ slug: "automation", name: "Automation for Small Business", faq: page.faq })} title={page.title} description={page.description} includeFaq={false}>
+  <AutomationPage />
+</Layout>

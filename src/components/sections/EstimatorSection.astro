@@ -33,7 +33,7 @@ const sitePricesJson = JSON.stringify({
 
 
     <div class="head" id="ns-est-head">
-            <h2 id="ns-est-estHeading"><span class="verb-touch">Tap</span><span class="verb-pointer">Pick</span> what you need. See a range before you write.</h2>
+            <h2 id="ns-est-estHeading">Pick what you need. See a range before you write.</h2>
       <p class="lead">These are the same ranges as my packages. Nothing is hidden behind a call. Pick what you need, then send the estimate with the form already filled in.</p>
     </div>
 
@@ -464,10 +464,7 @@ const sitePricesJson = JSON.stringify({
 
 
 
-    .ns-est .verb-pointer { display: none; }
     @media (pointer: fine) {
-      .ns-est .verb-touch { display: none; }
-      .ns-est .verb-pointer { display: inline; }
       .ns-est .price.is-empty .roll { font-size: 0; }
       .ns-est .price.is-empty .roll::before {
         content: "Pick a key to start";
@@ -686,7 +683,7 @@ const sitePricesJson = JSON.stringify({
 
       .ns-est .est.is-mobile .head h2 { font-size: 30px; }
 
-      .ns-est .est.is-mobile .head .lead { font-size: 14.5px; margin-top: 10px; }
+      .ns-est .est.is-mobile .head .lead { font-size: 16px; margin-top: 10px; }
 
 
 
@@ -851,7 +848,7 @@ const sitePricesJson = JSON.stringify({
 
       .ns-est .est.is-mobile .head h2 { font-size: 27px; margin-top: 6px; }
 
-      .ns-est .est.is-mobile .head .lead { font-size: 13px; line-height: 1.4; margin-top: 6px; }
+      .ns-est .est.is-mobile .head .lead { font-size: 15px; line-height: 1.4; margin-top: 6px; }
 
     }
 
@@ -1709,7 +1706,7 @@ const sitePricesJson = JSON.stringify({
   .ns-est .m-send { width: 100%; }
   @media (min-width: 600px) { .ns-est .m-con > img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(transparent 0, #000 5%, #000 95%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(transparent 0, #000 5%, #000 95%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; } }
   .ns-est .m-pkg-h b { font-size: 16px; font-weight: 500; color: #d9a47f; }
-  .ns-est .m-pkg-d { font-size: 15px; }
-  .ns-est .m-pkgs ul li { font-size: 15.5px; padding-top: 4px; }
+  .ns-est .m-pkg-d { font-size: 16px; }
+  .ns-est .m-pkgs ul li { font-size: 16px; padding-top: 4px; }
   .ns-est .m-pkgs a { font-family: "National Park"; font-size: 16px; color: var(--ink-1); }
 </style>

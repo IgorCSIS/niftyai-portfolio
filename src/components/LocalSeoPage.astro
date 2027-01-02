@@ -1,0 +1,475 @@
+---
+// The local search page. The opening is a stone map of East County that lights the road from a search to a shop.
+// The later sections are made from the same materials: bone paper, lane brass and night stone.
+import { homeHash, withBase } from "../lib/paths";
+import { localSeoPage as page } from "../data/site";
+import map from "../data/east-county-map.json";
+import Join from "./LaneJoin.astro";
+const DIR = "/images/sections/local-seo";
+const [pages, details, , county, ai, promise] = page.sections;
+const [main, ...rest] = page.offers;
+const towns = ["El Cajon", "La Mesa", "Santee", "Lakeside", "Alpine", "Spring Valley"];
+const views = [["d", map.d], ["m", map.m]] as const;
+---
+<div class="ls">
+  <section class="find" aria-labelledby="ls-title">
+    <div class="intro">
+      <p class="label">{page.eyebrow}</p>
+      <h1 id="ls-title">{page.headline}</h1>
+    </div>
+    <div class="map">
+      <picture>
+        <source media="(max-width: 899px)" srcset={`${DIR}/map-m.webp`} width="1170" height="1280">
+        <img src={`${DIR}/map-d.webp`} width="2400" height="1440" alt="A dark stone relief map of El Cajon and East County San Diego, with brass roads and one orange marker standing in El Cajon." fetchpriority="high" decoding="async">
+      </picture>
+      {views.map(([id, v]) => (
+        <svg class={`lit lit-${id}`} viewBox={`0 0 ${v.w} ${v.h}`} aria-hidden="true" focusable="false">
+          <mask id={`road-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={v.w} height={v.h}>
+            {v.routes.map((d, i) => (
+              <g class={`road r${i + 1}`}>
+                {[150, 84, 34].map((w, k) => <path d={d} pathLength="1" stroke-width={id === "d" ? w : w * 0.72} stroke-opacity={[0.22, 0.4, 1][k]} />)}
+              </g>
+            ))}
+            <g class="lamp">
+              {[[230, 0.08], [130, 0.14], [80, 1]].map(([r, o]) => <circle cx={v.pin[0]} cy={v.pin[1] + (r > 90 ? r * 0.6 : 0)} r={id === "d" ? r : r * 0.72} fill-opacity={o} />)}
+            </g>
+          </mask>
+          <image data-src={`${DIR}/map-${id}-lit.webp`} width={v.w} height={v.h} mask={`url(#road-${id})`} />
+        </svg>
+      ))}
+      {views.map(([id, v]) => (
+        <div class={`towns towns-${id}`} aria-hidden="true">
+          {Object.entries(v.towns).map(([name, [x, y]]) => <span class={name.toLowerCase().replace(" ", "-")} style={`left:${x}%;top:${y}%`}>{name}</span>)}
+        </div>
+      ))}
+    </div>
+    <div class="ask">
+      <fieldset>
+        <legend>Someone nearby searches</legend>
+        {page.searches.map((s, i) => (
+          <label>
+            <input type="radio" name="search" value={i} checked={i === 0}>
+            <span class="q"><b>{s.ask}</b><small>from {s.from}</small></span>
+          </label>
+        ))}
+      </fieldset>
+      <p class="gets"><span>They find</span>{page.searches.map((s) => <b>{s.gets}</b>)}</p>
+    </div>
+    <div class="pitch">
+      <p class="answer">{page.answer}</p>
+      <div class="go">
+        <a href={homeHash("contact")} class="ns-key"><span>Get a fixed quote</span></a>
+        <a href={withBase("websites/")} class="ns-key key--dark"><span>See website work</span></a>
+      </div>
+    </div>
+    <p class="credit">{page.mapNote} <small>{page.mapCredit}</small></p>
+  </section>
+
+  <section class="press scene" aria-labelledby="press-title">
+    <div class="bed">
+      <picture>
+        <source media="(max-width: 899px)" srcset={`${DIR}/press/m-00.webp`} width="1170" height="1647">
+        <img src={`${DIR}/press/d-00.webp`} width="2880" height="1800" alt="A black and brass press standing over two lanes, one brass and one orange. A paper page for Ridgeview Remodeling waits in front of it." loading="lazy" decoding="async">
+      </picture>
+      <canvas data-dir={`${DIR}/press`} aria-hidden="true"></canvas>
+      <div class="grab" aria-hidden="true"></div>
+    </div>
+    <h2 id="press-title">{page.press.title}</h2>
+    <Join at="press" />
+    <div class="told">
+    <div class="pull"><button type="button" class="ns-key" data-again={page.press.again}><span>{page.press.pull}</span></button><small>{page.press.hint}</small></div>
+    <div class="steps">
+      <p class="in">{pages.body}</p>
+      <p class="out">{details.body}</p>
+      <p class="eg">{page.press.note}</p>
+    </div>
+    </div>
+    <p class="sr-only" role="status" data-facts={`The press stamped these facts into brass. ${page.exhibit.map((e) => `${e.fact}: ${e.value}.`).join(" ")}`}></p>
+  </section>
+
+  <section class="lists scene" aria-labelledby="lists-title">
+    <div class="bed">
+      <picture>
+        <source media="(max-width: 899px)" srcset={`${DIR}/listings/m-00.webp`} width="1170" height="1755">
+        <img src={`${DIR}/listings/d-00.webp`} width="2880" height="1800" alt="A black and brass cabinet with three windows named Google, Bing and Maps. Each one shows a different old detail for Ridgeview Remodeling." loading="lazy" decoding="async">
+      </picture>
+      <canvas data-dir={`${DIR}/listings`} aria-hidden="true"></canvas>
+      <div class="grab" aria-hidden="true"></div>
+    </div>
+    <h2 id="lists-title">{page.listings.title}</h2>
+    <img class="into" src={`${DIR}/join/in-m.webp`} width="1170" height="250" alt="" loading="lazy" decoding="async">
+    <Join at="cab" />
+    <div class="told">
+    <div class="pull"><button type="button" class="ns-key" data-again={page.listings.again}><span>{page.listings.pull}</span></button><small>{page.listings.hint}</small></div>
+    <div class="steps">
+      <p class="in">{page.listings.before}</p>
+      <p class="out">{page.listings.after}</p>
+      <p class="eg">{page.listings.note}</p>
+    </div>
+    </div>
+    <p class="sr-only" role="status" data-facts={page.listings.status}></p>
+  </section>
+
+  <section class="sc signs" aria-label="Where I work">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/signs/m-base.webp`} width="1170" height="2664">
+      <img src={`${DIR}/signs/d-base.webp`} width="2880" height="2060" alt={`A signpost on two lanes, one brass and one orange. The signs read ${towns.join(", ")}.`} loading="lazy" decoding="async">
+    </picture>
+    <canvas data-dir={`${DIR}/signs`} aria-hidden="true"></canvas>
+    <div class="on">
+      <div><h2>{county.title}</h2><p>{county.body}</p></div>
+      <div><h2>{ai.title}</h2><p>{ai.body}</p></div>
+    </div>
+  </section>
+
+  <section class="sc vow">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/vow-m.webp`} width="1170" height="1800">
+      <img src={`${DIR}/vow-d.webp`} width="2880" height="1613" alt="" loading="lazy" decoding="async">
+    </picture>
+    <h2 class="sr-only">{promise.title}</h2>
+    <p>{promise.body}</p>
+  </section>
+
+  <section class="sc rail">
+    <div class="hang">
+    <picture>
+      <source media="(max-width: 899px)" srcset={`${DIR}/rail-m.webp`} width="1170" height="3000">
+      <img src={`${DIR}/rail-d.webp`} width="2880" height="1700" alt="" loading="lazy" decoding="async">
+    </picture>
+    <h2>What it costs</h2>
+    {[main, ...rest].map((o) => (
+      <article><h3>{o.name}</h3><p class="sum">{o.price}</p><p>{o.body}</p><p class="time">{o.time}</p></article>
+    ))}
+    </div>
+    <p class="fine">You see the range first. Then you get one fixed price in writing, before any work starts.</p>
+  </section>
+
+  <section class="sc file">
+    <i class="lane" aria-hidden="true"></i><i class="lane" aria-hidden="true"></i>
+    <div class="box">
+      <h2>Questions people ask</h2>
+      <div class="cards">
+        {page.faq.map((f) => (<details name="local-faq"><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>))}
+      </div>
+      <img src={`${DIR}/tray.webp`} width="2400" height="500" alt="" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <section class="end">
+    <img src={`${DIR}/mark.webp`} width="2000" height="667" alt="" loading="lazy" decoding="async">
+    <div class="wrap">
+      <h2>Send me your link.</h2>
+      <p>I'll tell you if your site is ready for this or if something gets in the way first.</p>
+      <a href={homeHash("contact")} class="ns-key"><span>{page.cta}</span></a>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { pull } from "../lib/pull";
+  import { Reel, frames } from "../lib/reel";
+  // The signs swing round to face their towns the first time they come into view.
+  function swing(root: HTMLElement | null) {
+    const canvas = root?.querySelector("canvas");
+    if (!root || !canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) return canvas?.remove();
+    const LAST = 24, reel = new Reel(canvas, frames(canvas.dataset.dir ?? "", matchMedia("(max-width: 899px)").matches ? "m" : "d", LAST + 1), [0, LAST]);
+    const near = new IntersectionObserver(([seen]) => {
+      if (!seen.isIntersecting) return;
+      near.disconnect();
+      void reel.load(0).then(() => { reel.show(0); view.observe(canvas); }).catch(() => canvas.remove());
+    }, { rootMargin: "900px" });
+    const view = new IntersectionObserver(([seen]) => {
+      if (!seen.isIntersecting) return;
+      view.disconnect();
+      const start = performance.now();
+      const step = (now: number) => {
+        const f = Math.min(LAST, Math.max(0, now - start) / 1000 * 17);
+        reel.show(f);
+        if (f < LAST) return void requestAnimationFrame(step);
+        setTimeout(() => { canvas.remove(); reel.rest(); }, 400);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.35 });
+    near.observe(root);
+  }
+  // Load only the lit picture that this screen size needs, and hold the first run until it is ready.
+  const root = document.querySelector<HTMLElement>(".ls .map");
+  const small = matchMedia("(max-width: 899px)");
+  const load = () => {
+    const image = root?.querySelector<SVGImageElement>(`.lit-${small.matches ? "m" : "d"} image`);
+    const src = image?.dataset.src;
+    if (!root || !image || !src || image.hasAttribute("href")) return;
+    const probe = new Image();
+    probe.onload = () => { image.setAttribute("href", src); root.closest(".find")?.classList.add("ready"); };
+    probe.src = src;
+  };
+  load();
+  small.addEventListener("change", load);
+
+  // The press and the cabinet. Every picture is one moment of the same pull, so a drag can hold it anywhere.
+  pull(document.querySelector<HTMLElement>(".ls .press"), { last: 47, mark: 25, fps: 21, commit: 12, thud: true });
+  swing(document.querySelector<HTMLElement>(".ls .signs"));
+  pull(document.querySelector<HTMLElement>(".ls .lists"), { last: 44, mark: 25, fps: 20, commit: 9, upright: true });
+</script>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ls { color: var(--ink-1); background: var(--stage); overflow: clip; }
+  .wrap { max-width: 1728px; margin: 0 auto; padding-inline: var(--page-gutter); }
+  h1, h2, h3, .sum, .names { font-family: "Clash Display"; font-weight: 600; letter-spacing: -0.02em; word-spacing: 0.08em; text-wrap: balance; }
+  h1 { margin: 12px 0 0; font-size: clamp(38px, 4.9vw, 84px); line-height: 1.02; }
+  h2 { margin: 0; font-size: clamp(27px, 2.7vw, 44px); line-height: 1.08; }
+  h3 { margin: 0; font-size: clamp(21px, 1.7vw, 27px); line-height: 1.15; }
+  p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+  h2 + p { margin-top: 16px; max-width: 50ch; }
+  .eg, .fine, .credit { font-size: 16px; line-height: 1.5; color: var(--ink-3); }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 14px; font-family: "National Park"; font-size: 17px; color: var(--ink-2); }
+  label { position: relative; display: block; cursor: pointer; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  input:focus-visible + span { outline: 2px solid var(--ink-1); outline-offset: 3px; }
+
+  /* ---- The map ---- */
+  .find { position: relative; max-width: 2000px; margin: 0 auto; }
+  .map { position: relative; }
+  .map img { display: block; width: 100%; height: auto; }
+  .lit { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .road path { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
+  .lamp { opacity: 0; }
+  .lamp circle { fill: #fff; }
+  .ready:has(label:nth-of-type(1) :checked) .r1 path, .ready:has(label:nth-of-type(2) :checked) .r2 path, .ready:has(label:nth-of-type(3) :checked) .r3 path { animation: drive 1500ms cubic-bezier(0.5, 0, 0.2, 1) 150ms forwards; }
+  .ready:has(label:nth-of-type(1) :checked) .lamp { animation: lamp-a 700ms var(--ease-out) 1350ms forwards; }
+  .ready:has(label:nth-of-type(2) :checked) .lamp { animation: lamp-b 700ms var(--ease-out) 1350ms forwards; }
+  .ready:has(label:nth-of-type(3) :checked) .lamp { animation: lamp-c 700ms var(--ease-out) 1350ms forwards; }
+  @keyframes drive { to { stroke-dashoffset: 0; } }
+  @keyframes lamp-a { to { opacity: 1; } }
+  @keyframes lamp-b { to { opacity: 1; } }
+  @keyframes lamp-c { to { opacity: 1; } }
+  .towns span { position: absolute; transform: translate(-50%, 14px); font-family: "National Park"; font-weight: 600; font-size: 16px; line-height: 1; white-space: nowrap; color: var(--ink-2); text-shadow: 0 0 6px #090807, 0 0 12px #090807, 0 1px 2px #090807; transition: color 300ms; }
+  .towns .el-cajon { transform: translate(34px, 6px); color: var(--ink-1); }
+  .towns .lakeside { transform: translate(-50%, -30px); }
+  .towns .santee { transform: translate(-50%, -28px); }
+  .find:has(label:nth-of-type(1) :checked) .la-mesa, .find:has(label:nth-of-type(2) :checked) .lakeside, .find:has(label:nth-of-type(3) :checked) .spring-valley { color: #FF7A4D; }
+
+  .q { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 18px; min-height: 50px; padding: 12px 18px; border-radius: 10px; color: var(--ink-2); transition: background 200ms, color 200ms; }
+  .q b { font-weight: 500; font-size: 18px; line-height: 1.3; }
+  .q small { flex: none; font-family: "National Park"; font-size: 16px; color: var(--ink-3); }
+  .ask label + label .q:not(:checked + *) { box-shadow: 0 -1px 0 rgba(247, 243, 235, 0.09); }
+  .ask label input:checked + .q { color: var(--ink-1); background: #FF4D1A1f; box-shadow: inset 3px 0 0 #FF4D1A; }
+  .ask input:checked + .q small { color: var(--ink-2); }
+  @media (hover: hover) { .ask label:hover .q { color: var(--ink-1); } }
+  .gets { display: grid; margin-top: 16px; padding-top: 16px; border-top: 1px solid #D9AE7866; }
+  .gets > span { font-family: "National Park"; font-size: 17px; color: #E6BE8B; }
+  .gets b { grid-area: 2 / 1; font-family: "Clash Display"; font-weight: 600; font-size: clamp(22px, 1.9vw, 29px); line-height: 1.2; color: var(--ink-1); opacity: 0; visibility: hidden; transform: translateY(6px); }
+  .ask:has(label:nth-of-type(1) :checked) .gets b:nth-of-type(1), .ask:has(label:nth-of-type(2) :checked) .gets b:nth-of-type(2), .ask:has(label:nth-of-type(3) :checked) .gets b:nth-of-type(3) { opacity: 1; visibility: visible; transform: none; transition: opacity 400ms 900ms, transform 500ms var(--ease-out) 900ms; }
+  .go { display: flex; flex-wrap: wrap; gap: 16px 22px; margin-top: 28px; }
+
+  @media (min-width: 900px) {
+    .lit-m, .towns-m { display: none; }
+    .find { display: grid; grid-template: "map" auto / 1fr; }
+    .find { overflow: hidden; }
+    .map { grid-area: map; width: 112%; margin: -5% 0 -1%; }
+    .map::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #090807 2%, #090807e6 20%, #09080700 46%), linear-gradient(0deg, #090807 7%, #09080700 26%), linear-gradient(#090807 3%, #09080700 20%); }
+    .towns { position: absolute; inset: 0; z-index: 1; }
+    .intro { position: absolute; z-index: 2; top: calc(var(--header-h, 80px) + clamp(28px, 5vw, 92px)); left: var(--page-gutter); width: min(47vw, 860px); }
+    .pitch { position: absolute; z-index: 2; left: var(--page-gutter); top: calc(var(--header-h, 80px) + clamp(28px, 5vw, 92px) + clamp(38px, 4.9vw, 84px) * 3.06 + 78px); width: min(33vw, 560px); }
+    .ask { position: absolute; z-index: 2; right: var(--page-gutter); bottom: 72px; width: min(36vw, 560px); padding: 20px 22px 22px; border-radius: 16px; background: #0f0d0bd9; box-shadow: inset 0 1px 0 #ffffff14, 0 0 0 1px #D9AE7840, 0 30px 60px -20px #000; }
+    .credit { position: relative; z-index: 2; padding: 0 var(--page-gutter); }
+  }
+  @media (min-width: 900px) and (max-width: 1240px) {
+    .pitch { position: static; width: auto; max-width: 60ch; padding: 24px var(--page-gutter) 30px; }
+    .pitch .answer { font-size: 18px; }
+  }
+  @media (min-width: 900px) and (max-width: 1099px) { .pitch { max-width: 47vw; } .pitch p { font-size: 16px; } }   /* clear of the search card */
+  @media (max-width: 899px) {
+    .lit-d, .towns-d { display: none; }
+    .find { display: flex; flex-direction: column; }
+    .intro { position: relative; z-index: 2; padding: calc(var(--header-h, 72px) + 34px) var(--page-gutter) 0; }
+    .map { margin-top: -34px; }
+    .map::after { content: ""; position: absolute; inset: -1px 0; pointer-events: none; background: linear-gradient(#090807 2%, #09080700 16%, #09080700 84%, #090807 99%); }
+    .towns span { z-index: 1; }
+    .ask, .pitch, .credit { padding-inline: var(--page-gutter); }
+    .ask { position: relative; z-index: 2; margin-top: -22px; }
+    .q { flex-direction: column; gap: 2px; }
+    .ask input:checked + .q { border-radius: 4px 10px 10px 4px; }
+    .pitch { margin-top: 34px; }
+    .credit { margin-top: 26px; }
+  }
+  .credit small { font-size: 14px; color: var(--ink-3); }
+
+  /* ---- The press, and the scenes that share its parts ---- */
+  .scene { position: relative; max-width: 2000px; margin: 0 auto; }
+  .bed { position: relative; }
+  .press .bed::after { content: ""; position: absolute; inset: -1px 0 0; pointer-events: none; background: linear-gradient(#090807, #09080700 9%); }
+  .bed img, .bed canvas { display: block; width: 100%; height: auto; }
+  .bed canvas { position: absolute; inset: 0; height: 100%; }
+  .grab { position: absolute; z-index: 1; cursor: grab; touch-action: pan-y; }
+  .grab:active { cursor: grabbing; }
+  .scene h2 { font-size: clamp(32px, 3.5vw, 62px); line-height: 1.04; }
+  .pull { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .pull small { font-family: "National Park"; font-size: 17px; color: var(--ink-2); }
+  .loading .pull button { cursor: progress; }
+  .steps p:not(.eg) { position: relative; padding-left: 24px; transition: color 500ms; }
+  .steps p:not(.eg)::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 6px; border-radius: 3px; background: linear-gradient(90deg, #ffe2b0, #b98a54); opacity: 0.35; transition: opacity 500ms; }
+  .steps .out::before { background: linear-gradient(90deg, #ff7a4d, #f03c0c) !important; }
+  .steps .out { margin-top: 22px; }
+  .steps .eg { margin-top: 22px; color: var(--ink-2); }
+  .scene:not(.stamped) .in, .stamped .out { color: var(--ink-1); }
+  .scene:not(.stamped) .steps .in.in::before, .stamped .steps .out.out::before { opacity: 1; }
+  .thud .bed { animation: thud 240ms linear; }
+  @keyframes thud { 20% { transform: translateY(7px); } 50% { transform: translateY(-3px); } 75% { transform: translateY(1px); } }
+  @media (min-width: 900px) {
+    .press { margin-top: clamp(20px, 3vw, 60px); }
+    .into { display: none; }
+    /* The bench edge hangs over the top of the next picture, lane on lane. */
+    .scene :global(.join) { margin: -1.06% 0 -8.315%; -webkit-mask: linear-gradient(#000 57%, #0000 63%); mask: linear-gradient(#000 57%, #0000 63%); }
+    .press .grab { left: 46%; top: 0; width: 42%; height: 36%; }
+    .scene h2, .pull, .steps { position: absolute; left: var(--page-gutter); width: min(35vw, 690px); }
+    .scene h2 { top: 13%; }
+    .pull { top: 43%; }
+    .steps { top: 56%; }
+  }
+  @media (min-width: 1440px) { .lists h2 { top: 27%; } .lists .pull { top: 47%; } .lists .steps { top: 58%; } }
+  @media (max-width: 899px) {
+    .scene { display: flex; flex-direction: column; }
+    .press { margin-top: 64px; }
+    .scene h2 { order: -2; position: relative; z-index: 1; padding-inline: var(--page-gutter); }
+    .press .bed::after { background: linear-gradient(#090807 3%, #09080700 15%); }
+    .press .grab { left: 10%; top: 3%; width: 80%; height: 24%; }
+    /* Under each machine the lanes step out to the sides, run down beside the text and step back in. */
+    .scene :global(.join) { margin-top: -2.17vw; }
+    .told, .lists h2 { --in: 10.5vw; position: relative; padding-inline: var(--in); }
+    .told { margin-top: -32.01vw; padding-top: 27.5vw; padding-bottom: 12vw; }
+    .press .told { background: linear-gradient(#15100c00 70%, #15100c), var(--wall); }
+    .told::before, .told::after, .lists h2::before, .lists h2::after { content: ""; position: absolute; top: 31.9vw; bottom: -1px; width: 8.547vw; background: var(--l0) 0 0 / 100% 100%; }
+    .told::before, .lists h2::before { left: 0; }
+    .told::after, .lists h2::after { right: 0; background-image: var(--l1); }
+    .press .told { --l0: url("/images/sections/local-seo/join/lane-p0.webp"); --l1: url("/images/sections/local-seo/join/lane-p1.webp"); }
+    .lists h2 { --l0: url("/images/sections/local-seo/join/lane-h0.webp"); --l1: url("/images/sections/local-seo/join/lane-h1.webp"); padding-block: 2vw 8vw; }
+    .lists h2::before, .lists h2::after { top: -1px; }
+    .lists .told { --l0: url("/images/sections/local-seo/join/lane-c0.webp"); --l1: url("/images/sections/local-seo/join/lane-c1.webp"); padding-bottom: 20vw; }
+    .pull { position: relative; z-index: 3; }
+    .steps { margin-top: 30px; }
+  }
+
+  /* ---- The listings cabinet ---- */
+  .scene { --wall: url("/images/sections/local-seo/wall.webp") center top / cover; }
+  .lists .grab { touch-action: none; }
+  @media (min-width: 900px) {
+    .lists .grab { left: 51%; top: 36%; width: 9%; height: 44%; }
+    .lists h2, .lists .pull, .lists .steps { left: 62%; width: min(32vw, 620px); }
+  }
+  @media (min-width: 900px) and (max-width: 1439px) {
+    .scene h2 { font-size: 3.2vw; top: 7%; }
+    .pull { top: 31%; }
+    .pull small { display: none; }
+    .steps { top: 44%; }
+    .steps p { font-size: clamp(14.5px, 1.5vw, 17px); line-height: 1.45; }
+    .steps .out, .steps .eg { margin-top: 1.2vw; }
+    .lists h2, .lists .pull, .lists .steps { left: 61%; width: 36.5vw; }
+    .lists h2 { top: 23.5%; }
+    .lists .pull { top: 39.5%; }
+    .lists .steps { top: 50%; }
+  }
+  @media (max-width: 899px) {
+    .lists { background: linear-gradient(#15100c, #15100c00 60vw), var(--wall); }
+    .lists .grab { left: 78%; top: 38%; width: 22%; height: 36%; }
+    .into { order: -1; position: relative; z-index: 2; display: block; width: 100%; height: auto; margin-bottom: -12vw; -webkit-mask: linear-gradient(#000 62%, #0000); mask: linear-gradient(#000 62%, #0000); }
+    .lists .bed { -webkit-mask: linear-gradient(#0000, #000 13vw); mask: linear-gradient(#0000, #000 13vw); }
+  }
+
+  /* ---- One run of wall. The two lanes hold up the signs, the sheet and the price tags. ---- */
+  .sc + .sc, .sc:not(:first-child) { margin-top: -1px; }   /* no gap between pictures on in-between screen scales */
+  .sc { position: relative; container-type: inline-size; max-width: 2000px; margin: 0 auto; }
+  .sc picture img { display: block; width: 100%; height: auto; }
+  .sc::after { content: ""; position: absolute; inset: -1px 0; pointer-events: none; background: var(--side, none), linear-gradient(#090807, #09080700 var(--fade-in, 0%)); }
+  .signs { margin-top: -1px; }
+  .signs canvas { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+  .signs .on, .vow p, .rail h2, .rail .fine, .rail article { position: absolute; z-index: 1; }
+  .signs p { margin-top: 12px; }
+  .hang { position: relative; }
+  .vow p { color: #2a2118; font-weight: 500; }
+  .rail h3 { font-size: clamp(18px, 1.95cqw, 34px); }
+  .rail article { display: flex; flex-direction: column; }
+  .rail .sum { font-family: "Clash Display"; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink-1); font-variant-numeric: lining-nums; white-space: nowrap; }
+  .rail .time { margin-top: auto; font-family: "National Park"; font-weight: 600; color: #E6BE8B; }
+  .rail article p:not(.sum, .time) { color: #e4dacb; }
+  .rail article:nth-of-type(1) :is(h3, p, p:not(.sum, .time)) { color: #20150a; }
+  .rail article:nth-of-type(1) p:not(.sum) { font-weight: 500; }
+
+  /* Questions: paper cards standing in a tray, between the two lanes. */
+  .file { padding-block: clamp(40px, 5vw, 90px) clamp(50px, 6vw, 110px); }
+  .file::after { content: none; }
+  .file::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#0e06004d, #0e060000 30%, #09080700 62%, #090807 96%), url("/images/sections/local-seo/wall.webp") center top / cover; }
+  .lane { position: absolute; top: -2px; bottom: 0; border-radius: 1px; -webkit-mask: linear-gradient(#000 60%, #0000); mask: linear-gradient(#000 60%, #0000); }
+  .lane:first-child { background: url("/images/sections/local-seo/lane-d0.webp") 0 0 / 100% 100%; }
+  .lane + .lane { background: url("/images/sections/local-seo/lane-d1.webp") 0 0 / 100% 100%; }
+  .box { position: relative; margin: 0 auto; }
+  .box img { position: relative; z-index: 9; display: block; width: 104%; max-width: none; height: auto; margin: -34px -2% 0; }
+  @media (min-width: 900px) { .box img { margin-top: -3.4vw; } }
+  .cards { position: relative; margin-top: clamp(24px, 2.6vw, 44px); }
+  details { position: relative; margin-top: -14px; padding: 0 clamp(18px, 2.2vw, 34px) 14px; border-radius: 12px 12px 0 0; background: #EFE6D7 url("/images/sections/local-seo/bone.webp") center / 900px; box-shadow: inset 0 1px 0 #fffaf0, 0 -10px 22px -8px #0009; color: #17110b; interpolate-size: allow-keywords; }
+  details:first-child { margin-top: 0; }
+  details:last-child { padding-bottom: 34px; }
+  details::details-content { height: 0; overflow: clip; transition: height 420ms var(--ease-out), content-visibility 420ms allow-discrete; }
+  details[open]::details-content { height: auto; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 66px; padding: 12px 0; list-style: none; cursor: pointer; font-family: "Clash Display"; font-weight: 600; font-size: clamp(19px, 1.55vw, 25px); line-height: 1.2; letter-spacing: -0.01em; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid #b33306; outline-offset: -6px; border-radius: 10px; }
+  summary i { flex: none; position: relative; width: 22px; height: 22px; }
+  summary i::before, summary i::after { content: ""; position: absolute; left: 2px; right: 2px; top: 9.5px; height: 3px; border-radius: 1.5px; background: #d83c0a; transition: transform 300ms var(--ease-out); }
+  summary i::after { transform: rotate(90deg); }
+  details[open] summary i::after { transform: none; }
+  details p { padding: 0 40px 20px 0; max-width: 62ch; color: #2f251a; }
+
+  @media (min-width: 900px) {
+    .sc { --side: linear-gradient(90deg, #090807, #09080700 4%, #09080700 96%, #090807); }
+    .rail, .vow, .signs { --side: linear-gradient(#0000, #0000); }
+    .signs .on { left: 9.6%; right: 9.6%; top: 74.4%; display: grid; grid-template-columns: 1fr 1fr; gap: 14cqw; }
+    .signs h2 { font-size: clamp(24px, 2.5cqw, 46px); } .signs p { font-size: clamp(16px, 1.3cqw, 23px); line-height: 1.5; }
+    .vow p { right: 10%; width: 31%; bottom: 23.5%; font-size: clamp(17px, 1.62cqw, 30px); line-height: 1.45; }
+    .rail h2 { left: 7.5%; top: 9.5%; font-size: clamp(32px, 3.5cqw, 62px); }
+    .rail .fine { left: 57%; width: 34%; top: 10%; margin: 0; font-size: clamp(16px, 1.35cqw, 24px); color: var(--ink-2); }
+    .rail article { top: 38.6%; width: 23.4%; height: 41.2%; }
+    .rail article:nth-of-type(1) { left: 8.9%; height: 46%; } .rail article:nth-of-type(2) { left: 38.3%; } .rail article:nth-of-type(3) { left: 67.7%; }
+    .rail .sum { margin: 0.5cqw 0 1.1cqw; font-size: 2.72cqw; }
+    .rail article p:not(.sum) { font-size: clamp(15px, 1.5cqw, 27px); line-height: 1.42; }
+    .lane { left: 3.25%; width: 1.53%; } .lane + .lane { left: auto; right: 3.25%; }
+    .box { width: min(64%, 1060px); }
+    .box h2 { font-size: clamp(32px, 3.5cqw, 62px); }
+  }
+  @media (max-width: 899px) {
+    .signs { margin-top: -12vw; }
+    .signs picture, .signs canvas { -webkit-mask: linear-gradient(#0000, #000 12vw); mask: linear-gradient(#0000, #000 12vw); }
+    .signs .on { left: 11%; right: 11%; top: 51.5%; height: 41%; display: flex; flex-direction: column; justify-content: space-evenly; }
+    .signs h2 { font-size: 6.6cqw; } .signs p { margin-top: 2cqw; font-size: 4.5cqw; line-height: 1.45; }
+    .vow p { left: 11%; right: 10%; top: 55%; font-size: 5.1cqw; line-height: 1.42; }
+    
+    .rail h2 { left: 11.5%; top: 6.56%; font-size: 8cqw; }
+    .rail .fine { left: 14.5%; right: 14.5%; top: 90.8%; margin: 0; font-size: 4.4cqw; color: var(--ink-2); }
+    .rail article { left: 14.5%; right: 14.5%; }
+    .rail article:nth-of-type(1) { top: 16.49%; height: 18.97%; } .rail article:nth-of-type(2) { top: 42.74%; height: 19.86%; } .rail article:nth-of-type(3) { top: 69.69%; height: 17.73%; }
+    .rail h3 { font-size: 5cqw; white-space: nowrap; } .rail .sum { margin: 1.2cqw 0 2cqw; font-size: 8.2cqw; }
+    .rail article p:not(.sum) { font-size: 4.3cqw; line-height: 1.4; }
+    .lane:first-child { background-image: url("/images/sections/local-seo/lane-m0.webp"); } .lane + .lane { background-image: url("/images/sections/local-seo/lane-m1.webp"); }
+    .lane { left: 2.71%; width: 3.13%; } .lane + .lane { left: auto; right: 2.71%; }
+    .box { width: 84%; }
+    details p { padding-right: 0; }
+  }
+
+  /* ---- Close ---- */
+  .end { position: relative; max-width: 2000px; margin: clamp(70px, 8vw, 130px) auto 0; }
+  .end img { display: block; width: 100%; height: auto; -webkit-mask: linear-gradient(#0000, #000 22%, #000 78%, #0000); mask: linear-gradient(#0000, #000 22%, #000 78%, #0000); }
+  .end h2 { font-size: clamp(36px, 4.6vw, 76px); }
+  .end p { max-width: 36ch; }
+  .end a { margin-top: 28px; }
+  @media (min-width: 900px) { .end .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } }
+  @media (max-width: 899px) { .end { padding-bottom: 72px; } .end img { width: 190%; max-width: none; margin-left: -90%; margin-bottom: -4px; } }
+
+  @media (max-width: 480px) { .go .ns-key, .end .ns-key, .pull .ns-key { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ready .road path, .ready .lamp { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+    .gets b { transition: none !important; }
+  }
+</style>

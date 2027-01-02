@@ -1,3 +1,5 @@
+import { brand } from "../data/brand.mjs";
+
 /**
  * Production lives at the Cloudflare Pages root. BASE_URL already ends with
  * a slash in both dev and production, so these helpers keep every internal
@@ -17,7 +19,7 @@ export function homeHash(hash: string): string {
 }
 
 export function canonicalHref(pathname: string, site: URL | string | undefined): string {
-  const origin = typeof site === "string" ? site : site?.href ?? "https://niftyai-portfolio.pages.dev";
+  const origin = typeof site === "string" ? site : site?.href ?? brand.url;
   const url = new URL(pathname, origin);
   if (!url.pathname.endsWith("/")) url.pathname += "/";
   return url.href;

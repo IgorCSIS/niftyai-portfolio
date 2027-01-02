@@ -1,8 +1,9 @@
 /** Fills structured data with the prices in data/prices.ts, so search results always match the page. */
 import { custom, fixed, overall } from "../data/prices";
 import { readyMade } from "../data/site";
+import { brand } from "../data/brand.mjs";
 
-const BUSINESS = "https://niftystudio.pages.dev/#business";
+const BUSINESS = `${brand.url}/#business`;
 
 const ranges: Record<string, { min: number; max: number }> = {
   "Brand + Vector Logo Kit": custom.brand,
@@ -39,13 +40,13 @@ export function withPrices(graph: any[]): any[] {
   });
   const products = readyMade.items.map((item) => ({
     "@type": "Offer",
-    "@id": `https://niftystudio.pages.dev/#offer-${item.id}`,
+    "@id": `${brand.url}/#offer-${item.id}`,
     name: item.id === "trades-pair" ? "Instant Lead Response and Review Ask, installed together" : item.name,
     description: item.hook,
     price: readyMadePrice[item.id],
     priceCurrency: "USD",
     seller: { "@id": BUSINESS },
-    url: "https://niftystudio.pages.dev/#ready-made",
+    url: `${brand.url}/#ready-made`,
   }));
   return [...priced, ...products];
 }
