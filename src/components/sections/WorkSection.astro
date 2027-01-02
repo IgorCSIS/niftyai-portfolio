@@ -1,18 +1,41 @@
 ---
 import { work } from "../../data/site";
 // Selected work: real captures of the live projects on a modelled bronze display.
-const slides = work.projects.flatMap((p, g) => p.views.map((v) => ({ ...v, g, name: p.name })));
+const slides = work.projects.flatMap((p, g) => p.views.map((v: any) => ({ ...v, g, name: p.name, kind: g ? "tools" : "websites" })));
+const cap = (t: string) => `${t[0].toUpperCase()}${t.slice(1)}.`;
 const first = work.projects.map((_, g) => slides.findIndex((v) => v.g === g));
 const B = "/images/sections/work/v3";
 const set = (key: string, kind: "d" | "m") => (kind === "m" ? [480, 780, 1170] : [960, 1440, 1920, 2880]).map((w) => `${B}/${key}-${kind}-${w}.avif ${w}w`).join(", ");
 const wide = "(max-width: 899px) 70vw, 56vw";
 ---
 <div class="ns-sec ns-work">
-  <section class="wv" id="work" aria-labelledby="ns-work-title">
+  <section class="wv" id="work" aria-labelledby="ns-work-title" data-kind="websites">
+    <span class="wv-anchor" id="tools"></span>
     <header class="wv-head">
-      <h2 class="title" id="ns-work-title">{work.title}</h2>
-      <p class="intro">{work.intro}</p>
+      <div class="wv-tabs" role="tablist" aria-label="Choose websites or tools">
+        {work.kinds.map((k, i) => <button type="button" class="ns-tab" role="tab" data-kind-tab={k.id} aria-controls="ns-work-index" aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{k.tab}</button>)}
+      </div>
+      <div id="ns-work-title">
+        {work.kinds.map((k, i) => <h2 class="title" data-of={k.id} hidden={i > 0}>{k.title}</h2>)}
+      </div>
+      {work.kinds.map((k, i) => <p class="intro" data-of={k.id} hidden={i > 0}>{k.intro}</p>)}
     </header>
+
+    <div class="wv-sign">
+      <div class="says" aria-live="polite">
+        {slides.map((v, i) => (
+          <div class:list={["say", { on: i === 0 }]} data-of={v.kind} hidden={v.kind !== "websites"}>
+            <h3>{v.label}</h3>
+            <p>{v.sum}</p>
+            <a class="tlink" href={v.href} target="_blank" rel="noopener noreferrer">{v.open}<span class="sr-only">: {v.label}</span></a>
+          </div>
+        ))}
+      </div>
+      <div class="steps">
+        <button type="button" class="ns-key key--dark key--s" data-step="-1" aria-label="Previous"><span aria-hidden="true"></span></button>
+        <button type="button" class="ns-key key--dark key--s" data-step="1" aria-label="Next"><span aria-hidden="true"></span></button>
+      </div>
+    </div>
 
     <div class="wv-stage" id="ns-work-stage">
       <picture>
@@ -38,14 +61,14 @@ const wide = "(max-width: 899px) 70vw, 56vw";
 
     <ol class="wv-list" id="ns-work-index" aria-label="Projects">
       {work.projects.map((p, g) => (
-        <li class:list={{ on: g === 0 }}>
+        <li class:list={{ on: g === 0 }} data-of={g ? "tools" : "websites"} hidden={g > 0}>
           <button type="button" class="row" aria-expanded={g === 0 ? "true" : "false"} aria-controls={`ns-work-p${g}`}><span>{p.name}</span><i>{p.status}</i></button>
           <div class="more" id={`ns-work-p${g}`}><div>
             <p>{p.tagline}</p>
             <ul class="views">
-              {p.views.map((v, k) => (
+              {p.views.map((v: any, k: number) => (
                 <li>
-                  <button type="button" data-view={first[g] + k} aria-pressed={g === 0 && k === 0 ? "true" : "false"}>{v.label}</button>
+                  <button type="button" data-view={first[g] + k} aria-pressed={g === 0 && k === 0 ? "true" : "false"}>{v.label}{v.about && <small>{cap(v.about)}</small>}</button>
                   <a class="tlink" href={v.href} target="_blank" rel="noopener noreferrer">{v.open}<span class="sr-only">: {v.label}</span></a>
                 </li>
               ))}
@@ -68,7 +91,11 @@ const wide = "(max-width: 899px) 70vw, 56vw";
     display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); grid-template-rows: auto auto 1fr auto; column-gap: 0;
   }
   .wv > * { grid-column: 1; }
+  .wv [hidden] { display: none !important; }
+  .wv-anchor { position: absolute; top: 0; }
+  .wv-tabs { display: flex; gap: 12px; margin: 0 0 26px -4px; }
   .title { margin: 0; max-width: 11ch; }
+  .wv-sign { display: none; }
   .label { margin: 0 0 14px; }
   .intro { margin: 18px 0 0; max-width: 34ch; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
 
@@ -119,6 +146,9 @@ const wide = "(max-width: 899px) 70vw, 56vw";
   .views li::before { content: ""; position: absolute; left: 1px; top: 50%; width: 8px; height: 8px; margin-top: -5px; border-radius: 50%; background: #2a1d15; box-shadow: 0 0 0 1.5px #a87a59, inset 0 1px 2px #000; }
   .views li:has([aria-pressed="true"])::before { background: #ff6a3d; box-shadow: 0 0 0 1.5px #d9a47f, 0 0 10px 2px rgba(255, 77, 26, 0.6); }
   .views button { flex: 1; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font-family: "National Park"; font-size: 17px; font-weight: 500; color: var(--ink-2); }
+  .views button:has(small) { padding: 7px 0; }
+  .views small { display: block; margin-top: 2px; font-family: "Satoshi"; font-size: 15px; font-weight: 400; line-height: 1.4; color: var(--ink-2); }
+  .views li:has(small)::before { top: 19px; }
   .views button:hover, .views [aria-pressed="true"] { color: var(--ink-1); }
   .views .tlink { visibility: hidden; font-size: 16px; }
   .views li:has([aria-pressed="true"]) .tlink { visibility: visible; }
@@ -127,12 +157,26 @@ const wide = "(max-width: 899px) 70vw, 56vw";
   .wv-also p { margin: 0; }
   .wv-also b { margin-right: 8px; font-family: "National Park"; font-size: 16px; color: var(--ink-1); }
 
+  /* The display stays in view while the list beside it scrolls. */
+  @media (min-width: 900px) { .wv > .wv-stage { position: sticky; top: max(-40px, calc((100vh - 56vw) / 2)); } }
   @media (max-width: 1200px) and (min-width: 900px) {
     .wv { grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); }
   }
   @media (max-width: 899px) {
     .wv { display: block; padding-top: 104px; }
     .title, .intro { max-width: none; }
+    /* Phones: the name and what it does come first, then the picture. */
+    .wv-sign { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; margin-top: 26px; padding-top: 18px; border-top: 2px solid #ff6a3d; }
+    .says { display: grid; }
+    .say { grid-area: 1 / 1; visibility: hidden; }
+    .say.on { visibility: visible; }
+    .say h3 { margin: 0; min-height: 44px; display: flex; align-items: center; font-family: "Clash Display"; font-size: 25px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+    .say p { margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink-1); width: calc(100% + 120px); max-width: calc(100vw - 2 * var(--page-gutter)); }
+    .say .tlink { display: inline-flex; align-items: center; margin-top: 10px; min-height: 44px; font-size: 17px; }
+    .steps { display: flex; gap: 10px; align-self: start; }
+    .steps button { width: 46px; min-height: 42px; padding: 0; }
+    .steps span { width: 9px; height: 9px; border: solid var(--ink-1); border-width: 2px 2px 0 0; transform: translateX(-2px) rotate(45deg) !important; }
+    .steps [data-step="-1"] span { transform: translateX(2px) rotate(-135deg) !important; }
     .wv > .wv-stage {
       --l: 15.398%; --t: 5.994%; --w: 69.204%; --h: 77.824%;
       aspect-ratio: 1320 / 2540; width: min(100vw, 520px); margin: 8px 50% 0; transform: translateX(-50%);
@@ -161,6 +205,9 @@ const wide = "(max-width: 899px) 70vw, 56vw";
   const picks = [...document.querySelectorAll<HTMLButtonElement>("#ns-work-index [data-view]")];
   const groupOf = (n: number) => rows.findIndex((r) => r.contains(picks[n]));
   let cur = 0;
+  const says = [...root.querySelectorAll<HTMLElement>(".say")];
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-kind-tab]")];
+  const kindOf = (n: number) => says[n].dataset.of!;
 
   // Small copies for the reflection, taken from the captures already on the page.
   const fillMirror = () => {
@@ -168,6 +215,8 @@ const wide = "(max-width: 899px) 70vw, 56vw";
       const src = s.querySelector("img")!.getAttribute("src")!.replace("-d-1440.webp", phone.matches ? "-m-480.avif" : "-d-960.avif");
       return `<img src="${src}" alt="" loading="lazy" decoding="async">`;
     }).join("");
+    ([...mirror.children] as HTMLElement[]).forEach((k, i) => { k.style.display = i === cur ? "" : "none"; });
+    mirror.style.setProperty("--i", "0");
   };
   phone.addEventListener("change", fillMirror);
 
@@ -176,6 +225,7 @@ const wide = "(max-width: 899px) 70vw, 56vw";
     const dir = to > from ? 1 : -1;
     [reel, mirror].forEach((r) => {
       const kids = [...r.children] as HTMLElement[];
+      if (!kids[to]) return;   // the reflection fills in later
       kids.forEach((k, i) => { k.style.order = ""; k.style.display = i === from || i === to ? "" : "none"; });
       kids[to].style.order = dir > 0 ? "2" : "0";
       kids[from].style.order = "1";
@@ -186,6 +236,14 @@ const wide = "(max-width: 899px) 70vw, 56vw";
       r.style.setProperty("--i", dir > 0 ? "1" : "0");
     });
   };
+  const show = (kind: string) => {
+    if (root.dataset.kind === kind) return;
+    root.dataset.kind = kind;
+    root.querySelectorAll<HTMLElement>("[data-of]").forEach((e) => { e.hidden = e.dataset.of !== kind; });
+    tabs.forEach((t) => { const on = t.dataset.kindTab === kind; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    dispatchEvent(new Event("resize"));   // the menu lamp follows the side that is showing
+  };
+  const open = (kind: string) => { if (root.dataset.kind !== kind) select(says.findIndex((_, n) => kindOf(n) === kind)); };
   const select = async (i: number) => {
     if (i === cur) return;
     const from = cur;
@@ -194,6 +252,8 @@ const wide = "(max-width: 899px) 70vw, 56vw";
     rows.forEach((r, k) => { r.classList.toggle("on", k === g); r.querySelector("button")!.setAttribute("aria-expanded", String(k === g)); });
     picks.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
     slides.forEach((s, k) => { s.inert = k !== i; });
+    says.forEach((s, k) => s.classList.toggle("on", k === i));
+    show(kindOf(i));
     const img = slides[i].querySelector("img")!;
     img.loading = "eager";
     slides[i].style.display = "";
@@ -214,12 +274,25 @@ const wide = "(max-width: 899px) 70vw, 56vw";
       select(picks.findIndex((_, k) => groupOf(k) === n));
     });
   });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => open(t.dataset.kindTab!));
+    t.addEventListener("keydown", (e) => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); const n = tabs[1 - i]; open(n.dataset.kindTab!); n.focus(); });
+  });
+  root.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) => b.addEventListener("click", () => {
+    const same = says.map((_, n) => n).filter((n) => kindOf(n) === kindOf(cur));
+    select(same[(same.indexOf(cur) + Number(b.dataset.step) + same.length) % same.length]);
+  }));
+  // Menu links: #work opens the websites, #tools opens the tools.
+  const follow = (hash: string) => { if (hash === "#tools") open("tools"); else if (hash === "#work") open("websites"); };
+  addEventListener("hashchange", () => follow(location.hash));
+  document.addEventListener("click", (e) => { const a = (e.target as Element).closest?.("a"); if (a && a.pathname === location.pathname) follow(a.hash); });
+  follow(location.hash);
   // Swipe the screen itself on touch.
   let x0 = 0;
   reel.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   reel.addEventListener("touchend", (e) => {
     const d = e.changedTouches[0].clientX - x0;
-    if (Math.abs(d) > 45) { const n = cur + (d < 0 ? 1 : -1); if (slides[n]) select(n); }
+    if (Math.abs(d) > 45) { const n = cur + (d < 0 ? 1 : -1); if (slides[n] && kindOf(n) === kindOf(cur)) select(n); }
   });
   new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { o.disconnect(); fillMirror(); } }, { rootMargin: "300px" }).observe(root);
 </script>

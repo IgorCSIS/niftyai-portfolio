@@ -19,7 +19,7 @@ const body = `# ${brand.name}
 - Reply time: within one business day.
 - Quotes: fixed, agreed before work starts.
 - Ownership: logo files, site code, repository and documentation transfer to the client at handover. Hosting can be $0/mo on GitHub Pages or Cloudflare Pages.
-- Portfolio projects are studio demos and live tools, not client case studies. Ridgeview Remodeling is a demo brand.
+- Portfolio projects are studio demos and live tools, not client case studies. Cleave, Snapline, Lampblack, Amarelle and Ridgeview Remodeling are demo brands.
 
 ## Services and prices (USD)
 
@@ -53,7 +53,10 @@ Monthly plans for a website or a ready-made tool. Optional, month to month. Unus
 - [Showroom](${brand.url}/showroom/): working interface pieces visitors can touch, each designed and coded by Igor Lima.
 - [Local SEO and AI search](${brand.url}/local-seo/): what the setup includes and what it costs.
 - [Automation](${brand.url}/automation/): the audit, custom builds and ready-made tools for trades.
-- [Ridgeview Remodeling demo](https://ridgeview-demo.pages.dev/): a demo brand and website, not a client.
+
+## Demo websites (invented brands, not clients)
+
+${list("Demo sites")}
 
 ## Trades Lane, live tools for contractors (free to try)
 

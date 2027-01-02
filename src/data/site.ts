@@ -264,40 +264,45 @@ const onPage = (page: string, id: string, now: string) => (page ? `${page}#${id}
 
 export const work = {
   label: "Selected work",
-  title: "Live work you can open and judge.",
-  intro: "One remodeling brand, four tools that follow a trade job from the first call to the closed books, and a lab for everything else I build.",
-  note: "These are studio builds, not client work. Ridgeview Remodeling is a demo brand.",
+  /** The two sides of the display. */
+  kinds: [
+    { id: "websites", tab: "Websites", title: "Five websites you can open and judge.", intro: "Pick one to look at, then open the real thing and try everything that moves." },
+    { id: "tools", tab: "Tools", title: "Eight tools. Each one does one job.", intro: "These are working programs, not websites. Pick one to see what it does, then try it free in your browser." },
+  ],
+  note: "These are studio builds, not client work. Cleave, Snapline, Lampblack, Amarelle and Ridgeview Remodeling are demo brands.",
   projects: [
     {
-      name: "Ridgeview Remodeling",
-      status: "Demo brand",
-      tagline: "Logo, brand and website for a remodeler in East County San Diego.",
+      name: "Demo sites",
+      status: "5 demo brands",
+      tagline: "Invented businesses, real websites. Each one is built around its own trade.",
       views: [
-        { shot: "ridgeview", label: "The front page", alt: "Ridgeview Remodeling front page with a 3D model of a finished house", href: "https://ridgeview-demo.pages.dev/", open: "Open the site" },
-        { shot: "ridgeview1", label: "Before and after rooms", alt: "Ridgeview Remodeling kitchen shown half before and half after", href: "https://ridgeview-demo.pages.dev/#services", open: "Open the site" },
-        { shot: "ridgeview2", label: "Price estimator", alt: "Ridgeview Remodeling estimator showing a price range for a kitchen", href: "https://ridgeview-demo.pages.dev/#estimate", open: "Open the site" },
+        { shot: "cleave", label: "Cleave", sum: "An architecture studio. Scroll, and the house splits open to show the rooms.", about: "an architecture studio, with a house that splits open as you scroll", alt: "Cleave front page: a brick and timber house at dusk under the words One house, cut in two", href: "https://cleave-demo.pages.dev/", open: "Open the site" },
+        { shot: "snapline", label: "Snapline", sum: "Roof, air and water crews. Take the house apart to see what they do in each layer.", about: "roof, air and water crews, with a house that comes apart", alt: "Snapline front page: a model house with a pool on bright blue, under the words One call, from the ridge to the pool", href: "https://snapline-demo.pages.dev/", open: "Open the site" },
+        { shot: "lampblack", label: "Lampblack", sum: "A paint and detailing studio. Move the lamp to find the scratches, then polish them out.", about: "a paint and detailing studio, with a lamp that finds the scratches", alt: "Lampblack front page: a dark green sports car under one lamp, beside the words Park it under our lamp", href: "https://lampblack-demo.pages.dev/", open: "Open the site" },
+        { shot: "amarelle", label: "Amarelle", sum: "A dental and skin studio. Pick a shade of white and see it in morning or evening light.", about: "a dental and skin studio, with a shade picker", alt: "Amarelle front page: a porcelain smile on a stand with a row of shades to choose from", href: "https://amarelle-demo.pages.dev/", open: "Open the site" },
+        { shot: "ridgeview", label: "Ridgeview Remodeling", sum: "A remodeler. Turn the 3D home, compare rooms before and after, and get a price range.", about: "a remodeler, with a 3D home and a price estimator", alt: "Ridgeview Remodeling front page with a 3D model of a finished house", href: "https://ridgeview-demo.pages.dev/", open: "Open the site" },
       ],
     },
     {
       name: "Trades Lane",
-      status: "Four tools",
-      tagline: "Answer the lead, follow up, ask for the review, then check the job cost.",
+      status: "4 tools for contractors",
+      tagline: "From the first call to the closed books.",
       views: [
-        { shot: "trades1", label: "Instant Lead Response", about: "texts a missed caller back in seconds and sends you the name, job and city", alt: "Instant Lead Response: two phones on a dark wooden stage with a brass hand between them that counts the seconds until the caller gets a text", href: onPage(pages.trades, "reply", "https://nifty-lead-response.pages.dev/"), open: "Try it" },
-        { shot: "trades2", label: "Lead Follow-up", about: "drafts follow-up texts and emails from your list of leads", alt: "Lead Follow-up: a list of leads beside a written reply coming out of a blue envelope", href: onPage(pages.trades, "follow", "https://nifty-lead-followup.pages.dev/"), open: "Try it" },
-        { shot: "trades3", label: "Review Ask", about: "asks a happy customer for a Google review while the job is still fresh", alt: "Review Ask: a bronze star on a stand between a text message and a list of the five steps", href: onPage(pages.trades, "review", "https://nifty-review-ask.pages.dev/"), open: "Try it" },
-        { shot: "trades4", label: "Job Cost Check", about: "compares closed jobs and points at the cost that does not fit", alt: "Job Cost Check: a rack of steel plates, one for each closed job, beside a card with the middle value of each cost", href: onPage(pages.trades, "jobs", "https://nifty-job-cost.pages.dev/"), open: "Try it" },
+        { shot: "trades1", label: "Instant Lead Response", sum: "Someone calls while you are on a job. This texts them back in seconds and sends you their name, job and city.", about: "texts a missed caller back in seconds and sends you the name, job and city", alt: "Instant Lead Response: two phones on a dark wooden stage with a brass hand between them that counts the seconds until the caller gets a text", href: onPage(pages.trades, "reply", "https://nifty-lead-response.pages.dev/"), open: "Try it" },
+        { shot: "trades2", label: "Lead Follow-up", sum: "Give it your list of leads. It drafts the follow-up texts and emails, so nobody is forgotten.", about: "drafts follow-up texts and emails from your list of leads", alt: "Lead Follow-up: a list of leads beside a written reply coming out of a blue envelope", href: onPage(pages.trades, "follow", "https://nifty-lead-followup.pages.dev/"), open: "Try it" },
+        { shot: "trades3", label: "Review Ask", sum: "The job is done and the customer is happy. This asks them for a Google review before the moment passes.", about: "asks a happy customer for a Google review while the job is still fresh", alt: "Review Ask: a bronze star on a stand between a text message and a list of the five steps", href: onPage(pages.trades, "review", "https://nifty-review-ask.pages.dev/"), open: "Try it" },
+        { shot: "trades4", label: "Job Cost Check", sum: "Put in your closed jobs. It compares them and points at the cost that does not fit.", about: "compares closed jobs and points at the cost that does not fit", alt: "Job Cost Check: a rack of steel plates, one for each closed job, beside a card with the middle value of each cost", href: onPage(pages.trades, "jobs", "https://nifty-job-cost.pages.dev/"), open: "Try it" },
       ],
     },
     {
       name: "Lab Lane",
-      status: "Four tools",
-      tagline: "Four experiments that turned into working software. Each one runs in your browser.",
+      status: "4 tools for everything else",
+      tagline: "Books, numbers, security and writing.",
       views: [
-        { shot: "lab1", label: "Scripture RAG", about: "answers a question and shows the exact lines the answer came from", alt: "Scripture RAG: a question answered with highlighted lines from an open book", href: onPage(pages.lab, "book", "https://nifty-scripture-rag.pages.dev/"), open: "Try it" },
-        { shot: "lab2", label: "Stats Lane", about: "turns a pasted table into charts and statistics you can check", alt: "Stats Lane: a chart of marketing spend and revenue with the finding written out beside it", href: onPage(pages.lab, "stats", "https://niftystats.pages.dev/"), open: "Try it" },
-        { shot: "lab3", label: "PolicyGuard", about: "checks each log line against written rules and marks it alert, allow or ignore", alt: "PolicyGuard: log lines on a dark screen, each marked ignore, allow or alert, beside an open padlock", href: onPage(pages.lab, "gate", "https://nifty-policyguard.pages.dev/"), open: "Try it" },
-        { shot: "lab4", label: "Prompt Library", about: "shows how a strong prompt is built, layer by layer", alt: "Prompt Library: a prompt split into nine purple layers, with the full text beside it", href: onPage(pages.lab, "prompts", "https://nifty-prompt-library.pages.dev/"), open: "Try it" },
+        { shot: "lab1", label: "Ask the Book", sum: "Ask the Bible a question in plain words. It opens the passage and highlights the exact lines that answer you. It takes your own books too.", about: "answers a question and shows the exact lines the answer came from", alt: "Ask the Book: a question answered with highlighted lines from an open book", href: onPage(pages.lab, "book", "https://nifty-scripture-rag.pages.dev/"), open: "Try it" },
+        { shot: "lab2", label: "Stats Lane", sum: "Paste a table from a spreadsheet. It gives you the charts, the statistics and the finding in plain words.", about: "turns a pasted table into charts and statistics you can check", alt: "Stats Lane: a chart of marketing spend and revenue with the finding written out beside it", href: onPage(pages.lab, "stats", "https://niftystats.pages.dev/"), open: "Try it" },
+        { shot: "lab3", label: "PolicyGuard", sum: "Give it a computer log. It checks every line against written rules and marks it alert, allow or ignore.", about: "checks each log line against written rules and marks it alert, allow or ignore", alt: "PolicyGuard: log lines on a dark screen, each marked ignore, allow or alert, beside an open padlock", href: onPage(pages.lab, "gate", "https://nifty-policyguard.pages.dev/"), open: "Try it" },
+        { shot: "lab4", label: "Prompt Library", sum: "See how a strong AI prompt is built, layer by layer, with the full text beside it.", about: "shows how a strong prompt is built, layer by layer", alt: "Prompt Library: a prompt split into nine purple layers, with the full text beside it", href: onPage(pages.lab, "prompts", "https://nifty-prompt-library.pages.dev/"), open: "Try it" },
       ],
     },
   ],
@@ -445,7 +450,7 @@ export const faq = {
   },
   {
     "q": "What happens after I send the form?",
-    "a": "I read it myself and reply within one business day. If it looks like a fit, you get a fixed quote in writing within one business day. Want to talk it through? A short call is optional. Work starts when you say yes."
+    "a": "I read it myself and reply within one business day. If it looks like a fit, you get a fixed quote in writing within one business day. Want to talk it through? A 20-minute call is optional. Work starts when you say yes."
   },
   {
     "q": "Do I own what you build, and what do I pay each month?",
@@ -466,15 +471,27 @@ export const faq = {
 ],
 } as const;
 
+/** What happens after someone writes. The PDF is for the days when the calendar is full. */
+export const firstSteps = {
+  title: "What happens after you write",
+  pdf: "while-you-wait.pdf",
+  steps: [
+    { when: "Today", name: "You send a short note", text: "Say what your business does and what you need. A few lines are enough." },
+    { when: "Within one business day", name: "You hear back from me", text: "If it looks like a fit, your fixed quote comes in writing within one business day." },
+    { when: "20 minutes, optional", name: "We talk it through", text: "One phone call to go over the quote and your questions." },
+    { when: "When you say yes", name: "Work starts", text: "If I am booked, you still get a head start: eight things to get ready in the meantime.", link: "Open the to-do list (PDF)" },
+  ] as { when: string; name: string; text: string; link?: string }[],
+};
+
 export const contact = {
   label: "Contact",
   title: "Tell me what the business needs to look like, or what is eating the week.",
   intro:
-    "A short note is enough. I read everything myself and reply within one business day. If it looks like a fit, your fixed quote comes back in writing within one business day. Want to talk it through? A short call is optional.",
+    "A short note is enough. I read everything myself and reply within one business day. If it looks like a fit, your fixed quote comes back in writing within one business day. Want to talk it through? A 20-minute call is optional.",
   needs: Object.values(need),
   steps: [
     { n: "01", text: "You send a short note. I read it within one business day." },
-    { n: "02", text: "You get a fixed quote in writing within one business day. Want to talk it through? A short call is optional." },
+    { n: "02", text: "You get a fixed quote in writing within one business day. Want to talk it through? A 20-minute call is optional." },
     { n: "03", text: "Work starts when you say yes." },
   ],
   promises: [
@@ -570,7 +587,7 @@ export const websitesPage = {
   /** The meter on the wall. */
   meter: { big: "$0", small: "a month to host", label: "Tap the meter" },
   /** The turntable. */
-  turn: { hint: "Turn the model.", label: "Model house on a turntable. Drag it, or use the arrow keys, to turn it." },
+  turn: { hint: "Slide the orange ball to turn the house.", label: "Model house on a turntable. Drag it, or use the arrow keys, to turn it." },
   /** The counter bell. Each press sends out the next sample request. */
   bell: {
     label: "Ring the bell", hint: "Ring the bell.", again: "Ring it again.",

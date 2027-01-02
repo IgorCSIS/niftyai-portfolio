@@ -43,11 +43,11 @@ const canonicalUrl = canonicalHref(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(image ?? withBase("images/og-image.png"), Astro.site).href;
 const homeUrl = canonicalHref(withBase(), Astro.site);
 
-const live = work.projects.flatMap((p, i) => (i === 0 ? p.views.slice(0, 1) : p.views).map((v: any) => ({
+const live = work.projects.flatMap((p, i) => p.views.map((v: any) => ({
   "@type": i === 0 ? "WebSite" : "WebApplication",
-  name: i === 0 ? `${p.name} (demo brand)` : v.label,
+  name: i === 0 ? `${v.label} (demo brand)` : v.label,
   url: v.href,
-  description: i === 0 ? p.tagline : `${v.about[0].toUpperCase()}${v.about.slice(1)}.`,
+  description: `${v.about[0].toUpperCase()}${v.about.slice(1)}.`,
   creator: { "@id": `${brand.url}/#person` },
   ...(i === 0 ? {} : { applicationCategory: "BusinessApplication", operatingSystem: "Any (web browser)" }),
 })));

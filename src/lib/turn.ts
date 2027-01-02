@@ -2,11 +2,12 @@
 export function turn(root: HTMLElement | null, count: number): void {
   const canvas = root?.querySelector("canvas"), table = root?.querySelector<HTMLElement>(".table");
   if (!root || !canvas || !table) return;
+  const handle = root.querySelector<HTMLElement>(".handle"), knob = handle?.querySelector<HTMLElement>(".knob");
   const pen = canvas.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wrap = (i: number) => ((i % count) + count) % count;
   const url = (i: number) => `${canvas.dataset.dir}/${String(i).padStart(2, "0")}.webp`;
   const open = new Map<number, ImageBitmap | null>();
-  let files: Promise<Blob[]> | undefined, blobs: Blob[] = [], at = still ? 0 : 23, shown = -1, speed = 0, held = false, raf = 0, then = 0;
+  let files: Promise<Blob[]> | undefined, blobs: Blob[] = [], at = still ? 0 : 23, shown = -1, speed = 0, held = false, pulled = false, pull = 0, raf = 0, then = 0;
 
   const paint = (i: number) => {
     const p = open.get(i);
@@ -35,9 +36,13 @@ export function turn(root: HTMLElement | null, count: number): void {
   };
   const tick = (now: number) => {
     const dt = Math.min(0.05, (now - then) / 1000); then = now;
-    if (!held) { at += speed * dt; speed *= Math.exp(-dt * 2.1); }
+    if (pulled) speed = pull * 42;
+    if (!held) { at += speed * dt; if (!pulled) speed *= Math.exp(-dt * 2.1); }
     show();
-    if (held || Math.abs(speed) > 0.6) raf = requestAnimationFrame(tick); else raf = 0;
+    // The ball shows how fast the house is turning, and slides home as it slows down.
+    if (!pulled) { const to = Math.max(-1, Math.min(1, speed / 42)); pull += (to - pull) * (1 - Math.exp(-dt * 9)); if (Math.abs(pull) < 0.004) pull = 0; }
+    knob?.style.setProperty("--pull", pull.toFixed(3));
+    if (held || pulled || pull || Math.abs(speed) > 0.6) raf = requestAnimationFrame(tick); else raf = 0;
   };
   const go = () => { if (!raf) { then = performance.now(); raf = requestAnimationFrame(tick); } };
 
@@ -51,6 +56,13 @@ export function turn(root: HTMLElement | null, count: number): void {
   });
   const drop = (e: PointerEvent) => { if (!held) return; held = false; if (still || e.timeStamp - lt > 90) speed = 0; speed = Math.max(-90, Math.min(90, speed)); };
   table.addEventListener("pointerup", drop); table.addEventListener("pointercancel", drop);
+  if (handle) {
+    const reach = (e: PointerEvent) => { const r = handle.getBoundingClientRect(); pull = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width * 0.34))); };
+    handle.addEventListener("pointerdown", (e) => { if (e.button) return; pulled = true; reach(e); handle.setPointerCapture(e.pointerId); void load(); go(); });
+    handle.addEventListener("pointermove", (e) => { if (pulled) reach(e); });
+    const free = () => { if (!pulled) return; pulled = false; if (still) speed = 0; };
+    handle.addEventListener("pointerup", free); handle.addEventListener("pointercancel", free);
+  }
   table.addEventListener("keydown", (e) => {
     const d = { ArrowRight: 2, ArrowLeft: -2, ArrowUp: 2, ArrowDown: -2 }[e.key];
     if (!d) return;
@@ -58,6 +70,6 @@ export function turn(root: HTMLElement | null, count: number): void {
   });
   new IntersectionObserver(([s]) => { if (s.isIntersecting) void load(); }, { rootMargin: "700px" }).observe(root);
   if (still) return;
-  const seen = new IntersectionObserver(([s]) => { if (s.isIntersecting) { seen.disconnect(); void load().then(() => { if (!held) { speed = -48; go(); } }); } }, { threshold: 0.6 });
+  const seen = new IntersectionObserver(([s]) => { if (s.isIntersecting) { seen.disconnect(); void load().then(() => { if (!held && !pulled) { speed = -48; go(); } }); } }, { threshold: 0.6 });
   seen.observe(table);   // one slow push to show that it turns
 }
