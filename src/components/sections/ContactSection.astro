@@ -2623,6 +2623,14 @@ const sectionHref = (id: string) => isShowroom ? homeHash(id) : "#" + id;
   var needSel = document.getElementById("cf-need");
   if (needSel) needSel.addEventListener("change", writeSalesBrief);
 
+  /* Visitors sent here by Motion Lane arrive with their first line written. Only known names count. */
+  (function () {
+    var openers = { "motion-lane": "I tried Motion Lane and would like one of my own. " };
+    var about = new URLSearchParams(window.location.search).get("about");
+    var note = document.getElementById("cf-message");
+    if (note && !note.value && Object.prototype.hasOwnProperty.call(openers, about)) note.value = openers[about];
+  })();
+
   /* Prefill from links carrying data-need, as on the site */
   document.querySelectorAll("[data-need]").forEach(function (link) {
     link.addEventListener("click", function () {
