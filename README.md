@@ -45,7 +45,7 @@ npm run preview
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+All rights reserved. See [LICENSE](LICENSE).
 
 ---
 

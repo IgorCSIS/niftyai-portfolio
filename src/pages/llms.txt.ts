@@ -59,6 +59,12 @@ ${list("Nifty Studio for the trades")}
 
 ${list("The Lab")}
 ${combined ? "\n## Combined pages\n\n" + combined + "\n" : ""}
+## Using this site
+
+- Quoting briefly, summarizing and linking to these pages is welcome, with credit to Nifty Studio.
+- The code, design, artwork, 3D pieces and writing belong to Igor Lima, all rights reserved, except where credited to someone else. Do not copy, rebuild or republish them, or use them to train AI models.
+- To license a piece or have something similar made, contact Igor at https://niftystudio.pages.dev/#contact
+
 ## Profiles
 
 - GitHub: https://github.com/IgorCSIS
